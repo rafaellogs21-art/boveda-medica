@@ -106,7 +106,7 @@
       outline: none;
     }
     .lock-input:focus { border-color: var(--primary); }
-    .lock-err { font-size: 0.82rem; color: #e11d48; min-height: 18px; font-weight: 600; }
+    .lock-err { font-size: 0.82rem; color: var(--primary); min-height: 18px; font-weight: 600; }
 
     /* ---------- SIDEBAR ---------- */
     .backdrop {
@@ -119,13 +119,13 @@
     .backdrop.open { display: block; }
 
     .sidebar {
-      width: 256px;
+      width: 260px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 22px 16px calc(20px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -155,14 +155,14 @@
     .brand-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.2px; }
     .brand-sub { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
 
-    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
     .nav-label {
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--muted);
-      padding: 4px 10px 6px;
+      padding: 4px 10px 5px;
     }
 
     .nav-item {
@@ -170,9 +170,9 @@
       background: transparent;
       color: var(--text);
       text-align: left;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 11px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 550;
       cursor: pointer;
       display: flex;
@@ -190,7 +190,7 @@
     .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .nav-left span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .nav-pill {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -379,16 +379,44 @@
       box-shadow: none;
     }
 
-    /* ---------- SECTIONS ---------- */
+    /* ---------- SECTIONS & TOOLBAR ---------- */
     .sec-head {
       display: flex;
-      align-items: baseline;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 14px;
     }
-    .sec-title { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.2px; }
+    .sec-title { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.2px; }
     .sec-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .ctrl-select:focus { border-color: var(--primary); }
 
     .recent-grid {
       display: grid;
@@ -512,16 +540,16 @@
 
     .book-info { display: flex; flex-direction: column; gap: 4px; padding: 0 2px; }
     .book-name { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .book-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+    .book-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--muted); gap: 6px; }
     .nb-dot {
       font-size: 0.66rem;
       font-weight: 700;
-      color: #6d28d9;
-      background: #f3e8ff;
-      padding: 2px 7px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 1px 7px;
       border-radius: 999px;
     }
-    [data-theme="dark"] .nb-dot { background: rgba(124, 58, 237, 0.25); color: #ddd6fe; }
 
     /* ---------- DETAIL VIEW ---------- */
     .back-btn {
@@ -571,44 +599,97 @@
       border-radius: 9px;
       font-weight: 600;
     }
-    .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 11px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      border: none;
+      border: 1px solid var(--primary);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
-    .btn-primary:hover { background: var(--primary-2); }
+    .btn-primary:hover { background: var(--primary-2); border-color: var(--primary-2); }
 
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
     .sub-tab {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: all 0.14s;
     }
     .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
     .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* ---------- FILES ---------- */
+    /* ---------- UNIT GROUPS ---------- */
+    .unit-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .unit-group summary {
+      list-style: none;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 750;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .unit-group summary::-webkit-details-marker { display: none; }
+    .unit-group:not([open]) summary { border-bottom: none; }
+    .unit-group-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .unit-count {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* ---------- FILES & LINKS ---------- */
     .file-list { display: flex; flex-direction: column; gap: 9px; }
     .file-row {
       background: var(--surface);
@@ -623,8 +704,9 @@
       transition: border-color 0.15s;
     }
     .file-row:hover { border-color: var(--primary-border); }
-    .file-main { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; cursor: pointer; }
+    .file-main { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; cursor: pointer; text-decoration: none; color: inherit; }
     .file-text { min-width: 0; flex: 1; }
+    .file-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .file-name {
       color: var(--text);
       font-weight: 650;
@@ -632,9 +714,50 @@
       word-break: break-word;
     }
     .file-main:hover .file-name { color: var(--primary); }
-    .file-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-    .file-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .file-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .file-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .file-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
 
+    .src-badge {
+      font-size: 0.67rem;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 32px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      transition: all 0.14s;
+    }
+    .star-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .star-btn.fav {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Etiquetas respetando estrictamente la paleta existente */
     .tag {
       font-size: 0.68rem;
       padding: 3px 8px;
@@ -643,42 +766,46 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
       flex-shrink: 0;
+      margin-top: 1px;
     }
-    .tag.PDF    { background: #ffe4e6; color: #9f1239; }
-    .tag.Nota   { background: #e0f2fe; color: #075985; }
-    .tag.Imagen { background: #ffedd5; color: #9a3412; }
-    .tag.Audio  { background: #d1fae5; color: #065f46; }
-    .tag.Otros  { background: #e5e7eb; color: #374151; }
-    [data-theme="dark"] .tag.PDF    { background: rgba(244,63,94,0.2); color: #fda4af; }
-    [data-theme="dark"] .tag.Nota   { background: rgba(56,189,248,0.2); color: #7dd3fc; }
-    [data-theme="dark"] .tag.Imagen { background: rgba(251,146,60,0.2); color: #fdba74; }
-    [data-theme="dark"] .tag.Audio  { background: rgba(52,211,153,0.2); color: #6ee7b7; }
-    [data-theme="dark"] .tag.Otros  { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+    .tag.PDF          { background: #ffe4e6; color: #9f1239; }
+    .tag.Nota         { background: #e0f2fe; color: #075985; }
+    .tag.Diapositivas { background: #ffedd5; color: #9a3412; }
+    .tag.Audio        { background: #d1fae5; color: #065f46; }
+    .tag.Enlace       { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .tag.Tabla        { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .tag.Otros        { background: #e5e7eb; color: #374151; }
+    [data-theme="dark"] .tag.PDF          { background: rgba(244,63,94,0.2); color: #fda4af; }
+    [data-theme="dark"] .tag.Nota         { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    [data-theme="dark"] .tag.Diapositivas { background: rgba(251,146,60,0.2); color: #fdba74; }
+    [data-theme="dark"] .tag.Audio        { background: rgba(52,211,153,0.2); color: #6ee7b7; }
+    [data-theme="dark"] .tag.Otros        { background: rgba(148,163,184,0.2); color: #cbd5e1; }
 
     .empty {
       text-align: center;
-      padding: 44px 20px;
+      padding: 40px 20px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 16px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
-    /* ---------- PREVIEW MODAL ---------- */
-    .preview-modal {
+    /* ---------- MODALS (PREVIEW & FORMS) ---------- */
+    .preview-modal, .form-modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(15, 8, 11, 0.84);
+      background: rgba(15, 8, 11, 0.8);
       backdrop-filter: blur(6px);
       padding: 16px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .preview-modal.open { display: flex; }
+    .preview-modal.open, .form-modal.open { display: flex; }
+
     .preview-box {
       width: 100%;
       max-width: 1040px;
@@ -709,12 +836,43 @@
       text-overflow: ellipsis;
     }
     .preview-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .preview-frame {
-      flex: 1;
+    .preview-frame { flex: 1; width: 100%; border: none; background: #141414; }
+
+    .form-card {
       width: 100%;
-      border: none;
-      background: #141414;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
     }
+    .form-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .form-head h3 { font-size: 1.1rem; font-weight: 800; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .form-field textarea { resize: vertical; min-height: 76px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
     /* ---------- TOAST ---------- */
     .toast {
@@ -739,7 +897,7 @@
     @media (max-width: 860px) {
       .sidebar {
         position: fixed;
-        left: -270px;
+        left: -275px;
         z-index: 50;
         transition: left 0.22s ease;
         box-shadow: var(--shadow-lg);
@@ -788,6 +946,10 @@
         <span class="nav-left"><span>&#128218;</span><span>Estantería</span></span>
         <span class="nav-pill" id="cntMaterias">0</span>
       </button>
+      <button class="nav-item" data-nav="favs">
+        <span class="nav-left"><span>&#9733;</span><span>Favoritos</span></span>
+        <span class="nav-pill" id="cntFavs">0</span>
+      </button>
       <button class="nav-item" data-nav="all">
         <span class="nav-left"><span>&#128194;</span><span>Todos los archivos</span></span>
         <span class="nav-pill" id="cntTotal">0</span>
@@ -804,13 +966,25 @@
         <span class="nav-left"><span>&#128221;</span><span>Mis Notas</span></span>
         <span class="nav-pill" id="cntNota">0</span>
       </button>
-      <button class="nav-item" data-cat="Imagen">
+      <button class="nav-item" data-cat="Diapositivas">
         <span class="nav-left"><span>&#128444;</span><span>Diapositivas / Fotos</span></span>
-        <span class="nav-pill" id="cntImagen">0</span>
+        <span class="nav-pill" id="cntDiapositivas">0</span>
       </button>
       <button class="nav-item" data-cat="Audio">
         <span class="nav-left"><span>&#127911;</span><span>Audios</span></span>
         <span class="nav-pill" id="cntAudio">0</span>
+      </button>
+      <button class="nav-item" data-cat="Enlace">
+        <span class="nav-left"><span>&#128279;</span><span>Enlaces</span></span>
+        <span class="nav-pill" id="cntEnlace">0</span>
+      </button>
+      <button class="nav-item" data-cat="Tabla">
+        <span class="nav-left"><span>&#128202;</span><span>Tablas y Datos</span></span>
+        <span class="nav-pill" id="cntTabla">0</span>
+      </button>
+      <button class="nav-item" data-cat="Otros">
+        <span class="nav-left"><span>&#128196;</span><span>Otros / Documentos</span></span>
+        <span class="nav-pill" id="cntOtros">0</span>
       </button>
     </div>
 
@@ -835,11 +1009,12 @@
       <button class="btn-icon menu-toggle" id="btnMenu" title="Menú">&#9776;</button>
       <div class="search-wrap">
         <span class="search-ico">&#128269;</span>
-        <input type="text" id="q" placeholder="Buscar libro, tema, materia o apunte..." autocomplete="off" />
+        <input type="text" id="q" placeholder="Buscar libro, tema, enlace, materia o apunte..." autocomplete="off" />
         <span class="kbd">Ctrl K</span>
       </div>
       <div class="top-actions">
         <div class="stat-chip" id="topStats">Cargando…</div>
+        <button class="btn-icon" id="btnQuickLink" title="Agregar enlace">&#128279;</button>
         <button class="btn-icon" id="btnSync" title="Sincronizar con Drive">&#8635;</button>
         <button class="btn-icon" id="btnTheme" title="Cambiar tema claro/oscuro">&#9789;</button>
         <button class="btn-icon" id="btnLock" title="Bloquear / cambiar clave">&#128274;</button>
@@ -851,6 +1026,7 @@
     </main>
   </div>
 
+  <!-- Visor de archivos -->
   <div class="preview-modal" id="previewModal">
     <div class="preview-box">
       <div class="preview-head">
@@ -867,19 +1043,109 @@
     </div>
   </div>
 
+  <!-- Modal Agregar / Editar Enlace -->
+  <div class="form-modal" id="linkModal">
+    <form class="form-card" id="linkForm">
+      <div class="form-head">
+        <h3 id="linkModalTitle">Agregar enlace</h3>
+        <button type="button" class="btn-icon" id="btnCloseLinkModal" style="width:34px;height:34px;">&#10005;</button>
+      </div>
+      <input type="hidden" id="lnkEditId" />
+      <div class="form-field">
+        <label for="lnkMateria">Materia</label>
+        <select id="lnkMateria" required></select>
+      </div>
+      <div class="form-field">
+        <label for="lnkTitulo">Título del recurso</label>
+        <input type="text" id="lnkTitulo" placeholder="Ej. Dietary Reference Intakes (DRIs)" required />
+      </div>
+      <div class="form-field">
+        <label for="lnkUrl">URL (enlace web)</label>
+        <input type="url" id="lnkUrl" placeholder="https://..." required />
+      </div>
+      <div class="form-field">
+        <label for="lnkUnidad">Unidad o carpeta (opcional)</label>
+        <input type="text" id="lnkUnidad" list="unidadesSugeridas" placeholder="Ej. UNIDAD I. Nutrimentos (o déjalo vacío)" />
+        <datalist id="unidadesSugeridas"></datalist>
+      </div>
+      <div class="form-field">
+        <label for="lnkDesc">Descripción o referencia bibliográfica (opcional)</label>
+        <textarea id="lnkDesc" placeholder="Ej. Institute of Medicine, 2006. Guía esencial de requerimientos de nutrimentos..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btnCancelLink">Cancelar</button>
+        <button type="submit" class="btn-primary" id="btnSaveLink">Guardar enlace</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Recursos de Materia (NotebookLM + Drive compartido / Campus) -->
+  <div class="form-modal" id="matLinksModal">
+    <form class="form-card" id="matLinksForm">
+      <div class="form-head">
+        <h3>Accesos de la materia</h3>
+        <button type="button" class="btn-icon" id="btnCloseMatModal" style="width:34px;height:34px;">&#10005;</button>
+      </div>
+      <div class="form-field">
+        <label for="matNbUrl">Enlace de NotebookLM (opcional)</label>
+        <input type="url" id="matNbUrl" placeholder="https://notebooklm.google.com/..." />
+      </div>
+      <div class="form-field">
+        <label for="matExtUrl">Drive compartido / Campus Virtual (opcional)</label>
+        <input type="url" id="matExtUrl" placeholder="https://drive.google.com/... o Virtual UAQ" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btnCancelMat">Cancelar</button>
+        <button type="submit" class="btn-primary" id="btnSaveMatLinks">Guardar</button>
+      </div>
+    </form>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL   = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
-    const KEY_STORE = "boveda_med_key_v1";
-    const DATA_STORE = "boveda_med_cache_v1";
+    const API_URL    = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
+    const KEY_STORE  = "boveda_med_key_v1";
+    const DATA_STORE = "boveda_med_cache_v2";
 
     let DATA = [];
     let ALL_FILES = [];
     let FILE_MAP = {};
-    let view = { mode: "home", periodo: "", cat: "", matId: null, sub: "" };
+    let FAVORITES = new Set();
+
+    let view = {
+      mode: "home",    // home | favs | all | detail
+      periodo: "",
+      cat: "",         // PDF | Nota | Diapositivas | Audio | Enlace | Tabla | Otros
+      matId: null,
+      matCat: "",      // filtro de formato dentro de una materia
+      sub: "",         // filtro de unidad dentro de una materia
+      filterMat: "",   // filtro rápido de materia dentro de una colección global
+      sort: "recent",  // recent | name | materia
+      groupUnit: false // vista agrupada por unidad
+    };
 
     const $ = (id) => document.getElementById(id);
+
+    const CAT_LABELS = {
+      PDF: "PDF",
+      Nota: "Nota",
+      Diapositivas: "Diapos",
+      Audio: "Audio",
+      Enlace: "Link",
+      Tabla: "Tabla",
+      Otros: "Doc"
+    };
+
+    const CAT_TITLES = {
+      PDF: "PDFs / Libros",
+      Nota: "Mis Notas",
+      Diapositivas: "Diapositivas / Fotos",
+      Audio: "Audios",
+      Enlace: "Enlaces y Recursos Web",
+      Tabla: "Tablas y Datos",
+      Otros: "Otros / Documentos"
+    };
 
     const COVER_PALETTES = [
       "linear-gradient(145deg, #881337, #4c0519)",
@@ -936,14 +1202,81 @@
       return "\u{1FA7A}";
     }
 
+    function detectarTipoEnlace(url) {
+      const u = String(url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("drive.google.com") || u.includes("docs.google.com")) return "Drive";
+      if (u.includes("pubmed") || u.includes("ncbi.nlm") || u.includes("scielo") || u.includes("dialnet") || u.includes("doi.org") || u.includes("elsevier") || u.includes("nejm")) return "Artículo";
+      if (u.includes("nap.edu") || u.includes("nationalacademies") || u.includes("accessmedicina") || u.includes("clinicalkey") || u.includes("uptodate")) return "Libro / Guía";
+      if (u.includes("uaq") || u.includes("campus") || u.includes("moodle") || u.includes("classroom")) return "Campus";
+      if (u.includes("notebooklm")) return "NotebookLM";
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch (_) {
+        return "Web";
+      }
+    }
+
+    function etiquetaRecursoExterno(url) {
+      const u = String(url || "").toLowerCase();
+      if (u.includes("drive.google.com")) return "Drive compartido";
+      if (u.includes("uaq") || u.includes("campus") || u.includes("moodle") || u.includes("classroom")) return "Campus Virtual";
+      return "Recurso externo";
+    }
+
+    function normalizarCategoria(cat) {
+      if (cat === "Imagen") return "Diapositivas";
+      return cat || "Otros";
+    }
+
+    function guardarCacheLocal(actualizado) {
+      try {
+        const payload = {
+          ok: true,
+          actualizado: actualizado || $("lastSync").textContent.replace(/^Act\.:\s*/, ""),
+          favoritos: [...FAVORITES],
+          materias: DATA.map(m => ({
+            periodo: m.periodo,
+            materia: m.materia,
+            notebooklm: m.notebooklm,
+            externo: m.externo,
+            archivos: m.archivos
+          }))
+        };
+        localStorage.setItem(DATA_STORE, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function actualizarContadores() {
+      $("cntMaterias").textContent = DATA.length;
+      $("cntTotal").textContent = ALL_FILES.length;
+      $("cntFavs").textContent = ALL_FILES.filter(f => FAVORITES.has(f.fid)).length;
+      $("cntPDF").textContent = ALL_FILES.filter(f => f.categoria === "PDF").length;
+      $("cntNota").textContent = ALL_FILES.filter(f => f.categoria === "Nota").length;
+      $("cntDiapositivas").textContent = ALL_FILES.filter(f => f.categoria === "Diapositivas").length;
+      $("cntAudio").textContent = ALL_FILES.filter(f => f.categoria === "Audio").length;
+      $("cntEnlace").textContent = ALL_FILES.filter(f => f.categoria === "Enlace").length;
+      $("cntTabla").textContent = ALL_FILES.filter(f => f.categoria === "Tabla").length;
+      $("cntOtros").textContent = ALL_FILES.filter(f => f.categoria === "Otros").length;
+      $("topStats").textContent = DATA.length + " materias · " + ALL_FILES.length + " elementos";
+    }
+
     function cargarDatosEnMemoria(payload) {
       const raw = Array.isArray(payload.materias) ? payload.materias : [];
+      if (Array.isArray(payload.favoritos)) {
+        FAVORITES = new Set(payload.favoritos.map(String));
+      }
+
       DATA = raw.map((m, idx) => ({
         id: idx,
         periodo: m.periodo || "General",
         materia: m.materia || "Sin nombre",
         notebooklm: m.notebooklm || "",
-        archivos: Array.isArray(m.archivos) ? m.archivos : []
+        externo: m.externo || "",
+        archivos: (Array.isArray(m.archivos) ? m.archivos : []).map(a => Object.assign({}, a, {
+          categoria: normalizarCategoria(a.categoria),
+          unidad: a.unidad || ((a.subcarpeta && !/^0[1-5]_/.test(a.subcarpeta)) ? a.subcarpeta : "General")
+        }))
       }));
 
       ALL_FILES = [];
@@ -951,20 +1284,14 @@
       let seq = 0;
       DATA.forEach((m) => {
         m.archivos.forEach((f) => {
-          const fid = f.id || ("f_" + (++seq));
+          const fid = String(f.id || ("f_" + (++seq)));
           const item = Object.assign({}, f, { fid: fid, materia: m.materia, periodo: m.periodo, matId: m.id });
           ALL_FILES.push(item);
           FILE_MAP[fid] = item;
         });
       });
 
-      $("cntMaterias").textContent = DATA.length;
-      $("cntTotal").textContent = ALL_FILES.length;
-      $("cntPDF").textContent = ALL_FILES.filter(f => f.categoria === "PDF").length;
-      $("cntNota").textContent = ALL_FILES.filter(f => f.categoria === "Nota").length;
-      $("cntImagen").textContent = ALL_FILES.filter(f => f.categoria === "Imagen").length;
-      $("cntAudio").textContent = ALL_FILES.filter(f => f.categoria === "Audio").length;
-      $("topStats").textContent = DATA.length + " materias · " + ALL_FILES.length + " archivos";
+      actualizarContadores();
       $("lastSync").textContent = "Act.: " + (payload.actualizado || "Reciente");
 
       const periodos = [...new Set(DATA.map(d => d.periodo))];
@@ -977,6 +1304,21 @@
       }).join("");
 
       render();
+    }
+
+    async function apiPost(payload) {
+      const key = localStorage.getItem(KEY_STORE) || "";
+      if (!key) throw new Error("Sin clave de acceso");
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ key: key }, payload)),
+        redirect: "follow"
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      if (!json || json.ok === false) throw new Error((json && json.error) || "Error al guardar");
+      return json;
     }
 
     async function sincronizar(forzar, claveManual) {
@@ -1033,10 +1375,23 @@
       document.querySelectorAll(".nav-item").forEach((el) => {
         el.classList.remove("active");
         if (view.mode === "home" && !view.periodo && !view.cat && el.dataset.nav === "home") el.classList.add("active");
+        else if (view.mode === "favs" && el.dataset.nav === "favs") el.classList.add("active");
         else if (view.mode === "all" && !view.cat && el.dataset.nav === "all") el.classList.add("active");
         else if (view.cat && el.dataset.cat === view.cat) el.classList.add("active");
         else if (view.periodo && el.dataset.periodo === view.periodo) el.classList.add("active");
       });
+    }
+
+    function ordenarLista(files) {
+      const list = files.slice();
+      if (view.sort === "name") {
+        list.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+      } else if (view.sort === "materia") {
+        list.sort((a, b) => pretty(a.materia).localeCompare(pretty(b.materia), "es") || a.nombre.localeCompare(b.nombre, "es"));
+      } else {
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || a.nombre.localeCompare(b.nombre, "es"));
+      }
+      return list;
     }
 
     function renderBookCard(m) {
@@ -1055,7 +1410,7 @@
           <div class="book-info">
             <div class="book-name">${esc(pretty(m.materia))}</div>
             <div class="book-meta">
-              <span>${count} ${count === 1 ? "archivo" : "archivos"}</span>
+              <span>${count} ${count === 1 ? "elemento" : "elementos"}</span>
               ${m.notebooklm ? '<span class="nb-dot">NotebookLM</span>' : ""}
             </div>
           </div>
@@ -1064,23 +1419,111 @@
     }
 
     function renderFileRow(f, showMateria) {
+      const isLink = f.categoria === "Enlace";
+      const isFav = FAVORITES.has(f.fid);
+      const tagLabel = CAT_LABELS[f.categoria] || f.categoria;
       const subParts = [];
       if (showMateria) subParts.push(pretty(f.materia));
-      if (f.subcarpeta && f.subcarpeta !== "General") subParts.push(pretty(f.subcarpeta));
+      if (f.unidad && f.unidad !== "General") subParts.push(pretty(f.unidad));
+      else if (!isLink && f.subcarpeta && f.subcarpeta !== "General" && !/^0[1-5]_/.test(f.subcarpeta)) subParts.push(pretty(f.subcarpeta));
       if (f.fecha) subParts.push(f.fecha);
+
+      if (isLink) {
+        const src = detectarTipoEnlace(f.url);
+        const editable = f.origenEnlace === "json";
+        const borrable = f.origenEnlace === "json" || f.origenEnlace === "file";
+        return `
+          <div class="file-row">
+            <a class="file-main" href="${esc(f.url)}" target="_blank" rel="noopener">
+              <span class="tag Enlace">${esc(tagLabel)}</span>
+              <div class="file-text">
+                <div class="file-title-line">
+                  <span class="file-name">${esc(f.nombre)}</span>
+                  <span class="src-badge">${esc(src)}</span>
+                </div>
+                ${f.descripcion ? `<div class="file-desc">${esc(f.descripcion)}</div>` : ""}
+                <div class="file-sub">${esc(subParts.join(" · "))}</div>
+              </div>
+            </a>
+            <div class="file-right">
+              <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${esc(f.fid)}" title="${isFav ? "Quitar de favoritos" : "Guardar en favoritos"}">${isFav ? "&#9733;" : "&#9734;"}</button>
+              <button class="sub-tab" data-copy-url="${esc(f.url)}" title="Copiar enlace (útil para NotebookLM)">Copiar</button>
+              <a class="sub-tab" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir &#8599;</a>
+              ${editable ? `<button class="sub-tab" data-edit-link="${esc(f.fid)}" title="Editar enlace">&#9998;</button>` : ""}
+              ${borrable ? `<button class="sub-tab" data-del-link="${esc(f.fid)}" title="Eliminar enlace">&#10005;</button>` : ""}
+            </div>
+          </div>
+        `;
+      }
 
       return `
         <div class="file-row">
           <div class="file-main" data-preview="${esc(f.fid)}">
-            <span class="tag ${esc(f.categoria)}">${esc(f.categoria)}</span>
+            <span class="tag ${esc(f.categoria)}">${esc(tagLabel)}</span>
             <div class="file-text">
               <div class="file-name">${esc(f.nombre)}</div>
               <div class="file-sub">${esc(subParts.join(" · "))}</div>
             </div>
           </div>
           <div class="file-right">
+            <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${esc(f.fid)}" title="${isFav ? "Quitar de favoritos" : "Guardar en favoritos"}">${isFav ? "&#9733;" : "&#9734;"}</button>
             <button class="sub-tab" data-preview="${esc(f.fid)}">Ver</button>
             <a class="sub-tab" href="${esc(f.url)}" target="_blank" rel="noopener" title="Abrir en Google Drive">&#8599;</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderListaOAgrupada(files, showMateria) {
+      if (!files.length) return `<div class="empty">No hay elementos en esta vista.</div>`;
+      const sorted = ordenarLista(files);
+
+      if (!view.groupUnit) {
+        return `<div class="file-list">${sorted.map(f => renderFileRow(f, showMateria)).join("")}</div>`;
+      }
+
+      const grupos = new Map();
+      sorted.forEach(f => {
+        const key = showMateria
+          ? (pretty(f.materia) + " · " + pretty(f.unidad || "General"))
+          : pretty(f.unidad || "General");
+        if (!grupos.has(key)) grupos.set(key, []);
+        grupos.get(key).push(f);
+      });
+
+      const keys = [...grupos.keys()].sort((a, b) => {
+        if (a.endsWith("General") && !b.endsWith("General")) return 1;
+        if (!a.endsWith("General") && b.endsWith("General")) return -1;
+        return a.localeCompare(b, "es");
+      });
+
+      return keys.map(k => {
+        const arr = grupos.get(k);
+        return `
+          <details class="unit-group" open>
+            <summary>
+              <span>${esc(k)}</span>
+              <span class="unit-count">${arr.length}</span>
+            </summary>
+            <div class="unit-group-body">
+              ${arr.map(f => renderFileRow(f, false)).join("")}
+            </div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function renderToolbar(showSortMateria, extraLeftHtml) {
+      return `
+        <div class="toolbar">
+          <div class="sub-tabs">${extraLeftHtml || ""}</div>
+          <div class="toolbar-controls">
+            <select class="ctrl-select" id="selSort" title="Ordenar elementos">
+              <option value="recent" ${view.sort === "recent" ? "selected" : ""}>Más recientes</option>
+              <option value="name" ${view.sort === "name" ? "selected" : ""}>Nombre (A–Z)</option>
+              ${showSortMateria ? `<option value="materia" ${view.sort === "materia" ? "selected" : ""}>Por Materia</option>` : ""}
+            </select>
+            <button class="sub-tab ${view.groupUnit ? "active" : ""}" id="btnGroupUnit">Por Unidad</button>
           </div>
         </div>
       `;
@@ -1096,15 +1539,16 @@
         const mats = DATA.filter(m => (pretty(m.materia) + " " + pretty(m.periodo)).toLowerCase().includes(term));
         const files = ALL_FILES.filter(f =>
           f.nombre.toLowerCase().includes(term) ||
+          (f.descripcion || "").toLowerCase().includes(term) ||
           pretty(f.materia).toLowerCase().includes(term) ||
-          pretty(f.subcarpeta).toLowerCase().includes(term) ||
+          pretty(f.unidad || "").toLowerCase().includes(term) ||
           f.categoria.toLowerCase().includes(term)
         );
         let html = `
           <section>
             <div class="sec-head">
               <h2 class="sec-title">Resultados para “${esc(qInput.value.trim())}”</h2>
-              <span class="sec-sub">${mats.length} materias · ${files.length} archivos</span>
+              <span class="sec-sub">${mats.length} materias · ${files.length} elementos</span>
             </div>
         `;
         if (mats.length) html += `<div class="book-grid" style="margin-bottom:22px;">${mats.map(renderBookCard).join("")}</div>`;
@@ -1115,6 +1559,7 @@
         return;
       }
 
+      /* ---------- VISTA DETALLE DE MATERIA ---------- */
       if (view.mode === "detail" && view.matId !== null) {
         const m = DATA.find(x => x.id === view.matId);
         if (!m) { view.mode = "home"; return render(); }
@@ -1122,13 +1567,45 @@
         const icon = getMateriaIcon(m.materia);
         const grad = getCoverGradient(m.materia);
         const matFiles = ALL_FILES.filter(f => f.matId === m.id);
-        const subs = [...new Set(matFiles.map(f => f.subcarpeta))];
-        const files = view.sub ? matFiles.filter(f => f.subcarpeta === view.sub) : matFiles;
 
         const cPDF = matFiles.filter(f => f.categoria === "PDF").length;
         const cNota = matFiles.filter(f => f.categoria === "Nota").length;
-        const cImg = matFiles.filter(f => f.categoria === "Imagen").length;
+        const cDia = matFiles.filter(f => f.categoria === "Diapositivas").length;
         const cAud = matFiles.filter(f => f.categoria === "Audio").length;
+        const cEnl = matFiles.filter(f => f.categoria === "Enlace").length;
+        const cTab = matFiles.filter(f => f.categoria === "Tabla").length;
+        const cOtr = matFiles.filter(f => f.categoria === "Otros").length;
+
+        const catsDisponibles = ["PDF", "Nota", "Diapositivas", "Audio", "Enlace", "Tabla", "Otros"]
+          .filter(c => c === "Enlace" || matFiles.some(f => f.categoria === c));
+
+        let files = view.matCat ? matFiles.filter(f => f.categoria === view.matCat) : matFiles;
+        const unidades = [...new Set(files.map(f => f.unidad || "General"))].sort((a, b) => {
+          if (a === "General") return 1;
+          if (b === "General") return -1;
+          return a.localeCompare(b, "es");
+        });
+        if (view.sub && unidades.includes(view.sub)) {
+          files = files.filter(f => (f.unidad || "General") === view.sub);
+        } else {
+          view.sub = "";
+        }
+
+        const catTabsHtml = `
+          <button class="sub-tab ${!view.matCat ? "active" : ""}" data-mat-cat="">Todo (${matFiles.length})</button>
+          ${catsDisponibles.map(c => {
+            const cnt = matFiles.filter(f => f.categoria === c).length;
+            const label = c === "Enlace" ? "Enlaces" : (CAT_LABELS[c] || c);
+            return `<button class="sub-tab ${view.matCat === c ? "active" : ""}" data-mat-cat="${esc(c)}">${esc(label)} (${cnt})</button>`;
+          }).join("")}
+        `;
+
+        const unitTabsHtml = unidades.length > 1 ? `
+          <div class="sub-tabs" style="margin-bottom:14px;">
+            <button class="sub-tab ${!view.sub ? "active" : ""}" data-sub="">Todas las unidades</button>
+            ${unidades.map(u => `<button class="sub-tab ${view.sub === u ? "active" : ""}" data-sub="${esc(u)}">${esc(pretty(u))}</button>`).join("")}
+          </div>
+        ` : "";
 
         content.innerHTML = `
           <button class="back-btn" id="btnBack">&larr; Volver a la estantería</button>
@@ -1142,59 +1619,74 @@
               <span class="detail-sem">${esc(pretty(m.periodo))}</span>
               <h1 class="detail-title">${esc(pretty(m.materia))}</h1>
               <div class="detail-pills">
-                <span class="mini-stat">${matFiles.length} archivos</span>
+                <span class="mini-stat">${matFiles.length} elementos</span>
                 ${cPDF ? `<span class="mini-stat">${cPDF} PDFs</span>` : ""}
                 ${cNota ? `<span class="mini-stat">${cNota} Notas</span>` : ""}
-                ${cImg ? `<span class="mini-stat">${cImg} Imágenes</span>` : ""}
+                ${cDia ? `<span class="mini-stat">${cDia} Diapositivas</span>` : ""}
                 ${cAud ? `<span class="mini-stat">${cAud} Audios</span>` : ""}
+                ${cEnl ? `<span class="mini-stat">${cEnl} Enlaces</span>` : ""}
+                ${cTab ? `<span class="mini-stat">${cTab} Tablas</span>` : ""}
+                ${cOtr ? `<span class="mini-stat">${cOtr} Otros</span>` : ""}
               </div>
               <div class="detail-actions">
                 ${m.notebooklm ? `<a class="btn-primary" href="${esc(m.notebooklm)}" target="_blank" rel="noopener">Abrir NotebookLM &#8599;</a>` : ""}
+                ${m.externo ? `<a class="btn-secondary" href="${esc(m.externo)}" target="_blank" rel="noopener">${esc(etiquetaRecursoExterno(m.externo))} &#8599;</a>` : ""}
+                <button class="btn-secondary" id="btnAddLinkMat">+ Agregar enlace</button>
+                <button class="btn-secondary" id="btnEditMatLinks" title="Configurar NotebookLM o Drive compartido">&#9881; Accesos</button>
               </div>
             </div>
           </section>
 
-          ${subs.length > 1 ? `
-            <div class="sub-tabs">
-              <button class="sub-tab ${!view.sub ? "active" : ""}" data-sub="">Todos (${matFiles.length})</button>
-              ${subs.map(s => {
-                const c = matFiles.filter(f => f.subcarpeta === s).length;
-                return `<button class="sub-tab ${view.sub === s ? "active" : ""}" data-sub="${esc(s)}">${esc(pretty(s))} (${c})</button>`;
-              }).join("")}
-            </div>
-          ` : ""}
-
           <section>
-            ${files.length
-              ? `<div class="file-list">${files.map(f => renderFileRow(f, false)).join("")}</div>`
-              : `<div class="empty">Esta materia aún no tiene archivos en esta sección.</div>`
-            }
+            ${renderToolbar(false, catTabsHtml)}
+            ${unitTabsHtml}
+            ${renderListaOAgrupada(files, false)}
           </section>
         `;
         return;
       }
 
-      if (view.mode === "all" || view.cat) {
-        const files = (view.cat ? ALL_FILES.filter(f => f.categoria === view.cat) : ALL_FILES)
-          .slice()
-          .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-        const title = view.cat ? ("Colección: " + view.cat) : "Todos los archivos";
+      /* ---------- VISTA FAVORITOS / TODOS / COLECCIONES ---------- */
+      if (view.mode === "favs" || view.mode === "all" || view.cat) {
+        let baseFiles = ALL_FILES;
+        let title = "Todos los archivos";
+        if (view.mode === "favs") {
+          baseFiles = ALL_FILES.filter(f => FAVORITES.has(f.fid));
+          title = "Favoritos";
+        } else if (view.cat) {
+          baseFiles = ALL_FILES.filter(f => f.categoria === view.cat);
+          title = "Colección: " + (CAT_TITLES[view.cat] || view.cat);
+        }
+
+        const matsEnLista = [...new Set(baseFiles.map(f => f.materia))].sort((a, b) => a.localeCompare(b, "es"));
+        if (view.filterMat && !matsEnLista.includes(view.filterMat)) view.filterMat = "";
+        const files = view.filterMat ? baseFiles.filter(f => f.materia === view.filterMat) : baseFiles;
+
+        const matPillsHtml = matsEnLista.length > 1 ? `
+          <button class="sub-tab ${!view.filterMat ? "active" : ""}" data-filter-mat="">Todas (${baseFiles.length})</button>
+          ${matsEnLista.map(mn => {
+            const c = baseFiles.filter(f => f.materia === mn).length;
+            return `<button class="sub-tab ${view.filterMat === mn ? "active" : ""}" data-filter-mat="${esc(mn)}">${esc(pretty(mn))} (${c})</button>`;
+          }).join("")}
+        ` : "";
 
         content.innerHTML = `
           <section>
             <div class="sec-head">
-              <h2 class="sec-title">${esc(title)}</h2>
-              <span class="sec-sub">${files.length} elementos ordenados por fecha</span>
+              <div>
+                <h2 class="sec-title">${esc(title)}</h2>
+                <span class="sec-sub">${files.length} ${files.length === 1 ? "elemento" : "elementos"}</span>
+              </div>
+              ${view.cat === "Enlace" ? `<button class="btn-primary" id="btnAddLinkGlobal">+ Agregar enlace</button>` : ""}
             </div>
-            ${files.length
-              ? `<div class="file-list">${files.map(f => renderFileRow(f, true)).join("")}</div>`
-              : `<div class="empty">No hay archivos en esta categoría.</div>`
-            }
+            ${renderToolbar(true, matPillsHtml)}
+            ${renderListaOAgrupada(files, true)}
           </section>
         `;
         return;
       }
 
+      /* ---------- VISTA INICIO / ESTANTERÍA ---------- */
       const mats = view.periodo ? DATA.filter(m => m.periodo === view.periodo) : DATA;
       const recientes = ALL_FILES.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 6);
 
@@ -1205,7 +1697,7 @@
             <div>
               <span class="hero-tag">Biblioteca Médica en la Nube</span>
               <h1>Bóveda Médica</h1>
-              <p>Tus libros, apuntes, diapositivas y audios sincronizados con Google Drive en todos tus dispositivos.</p>
+              <p>Tus libros, apuntes, diapositivas, tablas, enlaces y audios sincronizados con Google Drive en todos tus dispositivos.</p>
             </div>
             <div class="hero-cta">
               <a class="hero-btn" href="https://rafaellogs21-art.github.io/estudio-medico/" target="_blank" rel="noopener">Repaso Espaciado &#8599;</a>
@@ -1219,19 +1711,25 @@
             <section>
               <div class="sec-head">
                 <h2 class="sec-title">Agregados recientemente</h2>
-                <span class="sec-sub">Últimos ${recientes.length} archivos</span>
+                <span class="sec-sub">Últimos ${recientes.length} elementos</span>
               </div>
               <div class="recent-grid">
-                ${recientes.map(f => `
-                  <button class="recent-card" data-preview="${esc(f.fid)}">
-                    <div class="recent-top">
-                      <span class="tag ${esc(f.categoria)}">${esc(f.categoria)}</span>
-                      <span class="recent-meta">${esc(f.fecha)}</span>
-                    </div>
-                    <div class="recent-name">${esc(f.nombre)}</div>
-                    <div class="recent-meta">${esc(pretty(f.materia))}</div>
-                  </button>
-                `).join("")}
+                ${recientes.map(f => {
+                  const tagLabel = CAT_LABELS[f.categoria] || f.categoria;
+                  const clickAttr = f.categoria === "Enlace"
+                    ? `data-open-url="${esc(f.url)}"`
+                    : `data-preview="${esc(f.fid)}"`;
+                  return `
+                    <button class="recent-card" ${clickAttr}>
+                      <div class="recent-top">
+                        <span class="tag ${esc(f.categoria)}">${esc(tagLabel)}</span>
+                        <span class="recent-meta">${esc(f.fecha)}</span>
+                      </div>
+                      <div class="recent-name">${esc(f.nombre)}</div>
+                      <div class="recent-meta">${esc(pretty(f.materia))}</div>
+                    </button>
+                  `;
+                }).join("")}
               </div>
             </section>
           `;
@@ -1254,11 +1752,90 @@
       content.innerHTML = html;
     }
 
+    /* ---------- FAVORITOS OPTIMISTAS ---------- */
+    let favSyncTimer = null;
+    function toggleFavorito(fid) {
+      if (FAVORITES.has(fid)) {
+        FAVORITES.delete(fid);
+        showToast("Quitado de favoritos");
+      } else {
+        FAVORITES.add(fid);
+        showToast("Guardado en favoritos");
+      }
+      actualizarContadores();
+      guardarCacheLocal();
+      render();
+
+      clearTimeout(favSyncTimer);
+      favSyncTimer = setTimeout(async () => {
+        try {
+          await apiPost({ action: "save_favorites", favoritos: [...FAVORITES] });
+        } catch (err) {
+          showToast("No se pudo sincronizar favoritos: " + err.message);
+        }
+      }, 450);
+    }
+
+    /* ---------- MODAL ENLACES ---------- */
+    function actualizarSugerenciasUnidades(matIdx) {
+      const m = DATA.find(x => x.id === Number(matIdx));
+      const dl = $("unidadesSugeridas");
+      if (!m) { dl.innerHTML = ""; return; }
+      const unis = [...new Set(m.archivos.map(a => a.unidad).filter(u => u && u !== "General"))].sort();
+      dl.innerHTML = unis.map(u => `<option value="${esc(u)}"></option>`).join("");
+    }
+
+    function abrirModalEnlace(matIdOpcional, editItem) {
+      if (!DATA.length) { showToast("Primero sincroniza tus materias"); return; }
+      $("lnkMateria").innerHTML = DATA.map(m =>
+        `<option value="${m.id}">${esc(pretty(m.materia))} (${esc(pretty(m.periodo))})</option>`
+      ).join("");
+
+      if (editItem) {
+        $("linkModalTitle").textContent = "Editar enlace";
+        $("lnkEditId").value = editItem.fid;
+        $("lnkMateria").value = String(editItem.matId);
+        $("lnkMateria").disabled = true;
+        $("lnkTitulo").value = editItem.nombre || "";
+        $("lnkUrl").value = editItem.url || "";
+        $("lnkUnidad").value = (editItem.unidad && editItem.unidad !== "General") ? editItem.unidad : "";
+        $("lnkDesc").value = editItem.descripcion || "";
+      } else {
+        $("linkModalTitle").textContent = "Agregar enlace";
+        $("lnkEditId").value = "";
+        $("lnkMateria").disabled = false;
+        const targetMat = matIdOpcional != null ? matIdOpcional : DATA[0].id;
+        $("lnkMateria").value = String(targetMat);
+        $("lnkTitulo").value = "";
+        $("lnkUrl").value = "";
+        $("lnkUnidad").value = view.sub || "";
+        $("lnkDesc").value = "";
+      }
+
+      actualizarSugerenciasUnidades($("lnkMateria").value);
+      $("linkModal").classList.add("open");
+      setTimeout(() => $("lnkTitulo").focus(), 60);
+    }
+
+    function cerrarModalEnlace() { $("linkModal").classList.remove("open"); }
+
+    function abrirModalAccesosMateria() {
+      const m = DATA.find(x => x.id === view.matId);
+      if (!m) return;
+      $("matNbUrl").value = m.notebooklm || "";
+      $("matExtUrl").value = m.externo || "";
+      $("matLinksModal").classList.add("open");
+    }
+
+    function cerrarModalAccesosMateria() { $("matLinksModal").classList.remove("open"); }
+
+    /* ---------- VISOR ---------- */
     function abrirPreview(fid) {
       const f = FILE_MAP[fid];
       if (!f) return;
+      if (f.categoria === "Enlace") { window.open(f.url, "_blank", "noopener"); return; }
       const tag = $("previewTag");
-      tag.textContent = f.categoria;
+      tag.textContent = CAT_LABELS[f.categoria] || f.categoria;
       tag.className = "tag " + f.categoria;
       $("previewTitle").textContent = f.nombre;
       $("previewDrive").href = f.url;
@@ -1276,13 +1853,69 @@
       $("backdrop").classList.remove("open");
     }
 
-    document.addEventListener("click", (e) => {
+    /* ---------- EVENTOS ---------- */
+    document.addEventListener("click", async (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        return toggleFavorito(favBtn.dataset.fav);
+      }
+
+      const copyBtn = e.target.closest("[data-copy-url]");
+      if (copyBtn) {
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.copyUrl);
+          showToast("Enlace copiado al portapapeles");
+        } catch (_) {
+          showToast("No se pudo copiar");
+        }
+        return;
+      }
+
+      const editLnk = e.target.closest("[data-edit-link]");
+      if (editLnk) {
+        const item = FILE_MAP[editLnk.dataset.editLink];
+        if (item) abrirModalEnlace(item.matId, item);
+        return;
+      }
+
+      const delLnk = e.target.closest("[data-del-link]");
+      if (delLnk) {
+        const item = FILE_MAP[delLnk.dataset.delLink];
+        if (!item) return;
+        if (!confirm("¿Eliminar el enlace \"" + item.nombre + "\"?")) return;
+        try {
+          showToast("Eliminando enlace…");
+          await apiPost({
+            action: "delete_link",
+            periodo: item.periodo,
+            materia: item.materia,
+            id: item.fid,
+            origenEnlace: item.origenEnlace || "json"
+          });
+          await sincronizar(true);
+          showToast("Enlace eliminado");
+        } catch (err) {
+          showToast("Error: " + err.message);
+        }
+        return;
+      }
+
+      const openUrl = e.target.closest("[data-open-url]");
+      if (openUrl) { window.open(openUrl.dataset.openUrl, "_blank", "noopener"); return; }
+
       const prev = e.target.closest("[data-preview]");
       if (prev) return abrirPreview(prev.dataset.preview);
 
       const book = e.target.closest("[data-open-mat]");
       if (book) {
-        view = { mode: "detail", periodo: view.periodo, cat: "", matId: Number(book.dataset.openMat), sub: "" };
+        view.mode = "detail";
+        view.cat = "";
+        view.matId = Number(book.dataset.openMat);
+        view.matCat = "";
+        view.sub = "";
         $("q").value = "";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1290,19 +1923,34 @@
       }
 
       if (e.target.closest("#btnBack") || e.target.closest("#brandHome")) {
-        view = { mode: "home", periodo: "", cat: "", matId: null, sub: "" };
+        view.mode = "home"; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
         $("q").value = "";
         cerrarMenu();
         render();
         return;
       }
 
+      if (e.target.closest("#btnAddLinkMat")) return abrirModalEnlace(view.matId, null);
+      if (e.target.closest("#btnAddLinkGlobal")) return abrirModalEnlace(null, null);
+      if (e.target.closest("#btnEditMatLinks")) return abrirModalAccesosMateria();
+
+      if (e.target.closest("#btnGroupUnit")) {
+        view.groupUnit = !view.groupUnit;
+        return render();
+      }
+
+      const matCatBtn = e.target.closest("[data-mat-cat]");
+      if (matCatBtn) { view.matCat = matCatBtn.dataset.matCat; view.sub = ""; return render(); }
+
       const subBtn = e.target.closest("[data-sub]");
       if (subBtn) { view.sub = subBtn.dataset.sub; return render(); }
 
+      const fMatBtn = e.target.closest("[data-filter-mat]");
+      if (fMatBtn) { view.filterMat = fMatBtn.dataset.filterMat; return render(); }
+
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) {
-        view = { mode: navBtn.dataset.nav, periodo: "", cat: "", matId: null, sub: "" };
+        view.mode = navBtn.dataset.nav; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
         $("q").value = "";
         cerrarMenu();
         return render();
@@ -1310,7 +1958,7 @@
 
       const catBtn = e.target.closest("[data-cat]");
       if (catBtn) {
-        view = { mode: "all", periodo: "", cat: catBtn.dataset.cat, matId: null, sub: "" };
+        view.mode = "all"; view.periodo = ""; view.cat = catBtn.dataset.cat; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
         $("q").value = "";
         cerrarMenu();
         return render();
@@ -1318,10 +1966,85 @@
 
       const perBtn = e.target.closest("[data-periodo]");
       if (perBtn) {
-        view = { mode: "home", periodo: perBtn.dataset.periodo, cat: "", matId: null, sub: "" };
+        view.mode = "home"; view.periodo = perBtn.dataset.periodo; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
         $("q").value = "";
         cerrarMenu();
         return render();
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "selSort") {
+        view.sort = e.target.value;
+        render();
+      }
+      if (e.target && e.target.id === "lnkMateria") {
+        actualizarSugerenciasUnidades(e.target.value);
+      }
+    });
+
+    $("btnQuickLink").addEventListener("click", () => abrirModalEnlace(view.mode === "detail" ? view.matId : null, null));
+    $("btnCloseLinkModal").addEventListener("click", cerrarModalEnlace);
+    $("btnCancelLink").addEventListener("click", cerrarModalEnlace);
+    $("linkModal").addEventListener("click", (e) => { if (e.target === $("linkModal")) cerrarModalEnlace(); });
+
+    $("linkForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const m = DATA.find(x => x.id === Number($("lnkMateria").value));
+      if (!m) return;
+      const editId = $("lnkEditId").value.trim();
+      const btn = $("btnSaveLink");
+      btn.disabled = true;
+      btn.textContent = "Guardando…";
+      try {
+        await apiPost({
+          action: editId ? "edit_link" : "add_link",
+          id: editId || undefined,
+          periodo: m.periodo,
+          materia: m.materia,
+          titulo: $("lnkTitulo").value.trim(),
+          url: $("lnkUrl").value.trim(),
+          unidad: $("lnkUnidad").value.trim() || "General",
+          descripcion: $("lnkDesc").value.trim()
+        });
+        cerrarModalEnlace();
+        await sincronizar(true);
+        showToast(editId ? "Enlace actualizado" : "Enlace guardado en Drive");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar enlace";
+      }
+    });
+
+    $("btnCloseMatModal").addEventListener("click", cerrarModalAccesosMateria);
+    $("btnCancelMat").addEventListener("click", cerrarModalAccesosMateria);
+    $("matLinksModal").addEventListener("click", (e) => { if (e.target === $("matLinksModal")) cerrarModalAccesosMateria(); });
+
+    $("matLinksForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const m = DATA.find(x => x.id === view.matId);
+      if (!m) return;
+      const btn = $("btnSaveMatLinks");
+      btn.disabled = true;
+      btn.textContent = "Guardando…";
+      try {
+        await apiPost({
+          action: "set_materia_links",
+          periodo: m.periodo,
+          materia: m.materia,
+          notebooklm: $("matNbUrl").value.trim(),
+          externo: $("matExtUrl").value.trim()
+        });
+        cerrarModalAccesosMateria();
+        await sincronizar(true);
+        showToast("Accesos actualizados");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar";
       }
     });
 
@@ -1354,6 +2077,7 @@
       DATA = [];
       ALL_FILES = [];
       FILE_MAP = {};
+      FAVORITES = new Set();
       mostrarBloqueo("");
     });
 
@@ -1378,6 +2102,8 @@
       }
       if (e.key === "Escape") {
         cerrarPreview();
+        cerrarModalEnlace();
+        cerrarModalAccesosMateria();
         cerrarMenu();
       }
     });
@@ -1386,7 +2112,6 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Arranque: si ya hay clave, pinta caché al instante y actualiza en segundo plano
     const savedKey = localStorage.getItem(KEY_STORE);
     if (!savedKey) {
       mostrarBloqueo("");

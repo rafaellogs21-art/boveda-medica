@@ -418,6 +418,23 @@
     }
     .ctrl-select:focus { border-color: var(--primary); }
 
+    /* Barra de modo Numerar Rápido */
+    .quick-num-bar {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quick-num-text { font-size: 0.83rem; color: var(--text); line-height: 1.35; }
+    .quick-num-text strong { color: var(--primary); }
+    .quick-num-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
     .recent-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -704,7 +721,8 @@
       transition: border-color 0.15s;
     }
     .file-row:hover { border-color: var(--primary-border); }
-    .file-main { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; cursor: pointer; text-decoration: none; color: inherit; }
+    .file-left-wrap { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+    .file-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; cursor: pointer; text-decoration: none; color: inherit; }
     .file-text { min-width: 0; flex: 1; }
     .file-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .file-name {
@@ -726,6 +744,48 @@
     }
     .file-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
     .file-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+    /* Distintivo numérico e input rápido (100% paleta actual) */
+    .num-badge {
+      min-width: 34px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-badge.auto {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .num-quick-input {
+      width: 62px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-quick-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
 
     .src-badge {
       font-size: 0.67rem;
@@ -757,7 +817,6 @@
       color: var(--primary);
     }
 
-    /* Etiquetas respetando estrictamente la paleta existente */
     .tag {
       font-size: 0.68rem;
       padding: 3px 8px;
@@ -840,7 +899,7 @@
 
     .form-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -854,8 +913,19 @@
     }
     .form-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .form-head h3 { font-size: 1.1rem; font-weight: 800; }
+    .form-row-2 { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 5px; }
     .form-field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .form-hint { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+    .form-ref {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      word-break: break-word;
+    }
     .form-field input, .form-field select, .form-field textarea {
       width: 100%;
       padding: 10px 12px;
@@ -911,6 +981,7 @@
       .book-cover { height: 146px; }
       .preview-modal { padding: 8px; }
       .preview-box { height: 92vh; border-radius: 14px; }
+      .form-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1009,7 +1080,7 @@
       <button class="btn-icon menu-toggle" id="btnMenu" title="Menú">&#9776;</button>
       <div class="search-wrap">
         <span class="search-ico">&#128269;</span>
-        <input type="text" id="q" placeholder="Buscar libro, tema, enlace, materia o apunte..." autocomplete="off" />
+        <input type="text" id="q" placeholder="Buscar libro, tema, descripción, enlace o apunte..." autocomplete="off" />
         <span class="kbd">Ctrl K</span>
       </div>
       <div class="top-actions">
@@ -1043,6 +1114,37 @@
     </div>
   </div>
 
+  <!-- Modal Editar Documento (Número, Título visible, Descripción) -->
+  <div class="form-modal" id="docModal">
+    <form class="form-card" id="docForm">
+      <div class="form-head">
+        <h3>Editar documento</h3>
+        <button type="button" class="btn-icon" id="btnCloseDocModal" style="width:34px;height:34px;">&#10005;</button>
+      </div>
+      <input type="hidden" id="docEditId" />
+      <div class="form-ref" id="docOrigName">Archivo en Drive</div>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="docNumero">Número (opcional)</label>
+          <input type="text" id="docNumero" inputmode="decimal" placeholder="Ej. 1 o 1.2" />
+        </div>
+        <div class="form-field">
+          <label for="docAlias">Título visible (opcional)</label>
+          <input type="text" id="docAlias" placeholder="Nombre limpio en la Bóveda" />
+        </div>
+      </div>
+      <div class="form-hint" id="docNumHint">No renombra tu archivo real en Google Drive.</div>
+      <div class="form-field">
+        <label for="docDesc">Descripción breve (opcional)</label>
+        <textarea id="docDesc" placeholder="Resumen o palabras clave del contenido (también sirve para el buscador)..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btnCancelDoc">Cancelar</button>
+        <button type="submit" class="btn-primary" id="btnSaveDoc">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+
   <!-- Modal Agregar / Editar Enlace -->
   <div class="form-modal" id="linkModal">
     <form class="form-card" id="linkForm">
@@ -1063,10 +1165,16 @@
         <label for="lnkUrl">URL (enlace web)</label>
         <input type="url" id="lnkUrl" placeholder="https://..." required />
       </div>
-      <div class="form-field">
-        <label for="lnkUnidad">Unidad o carpeta (opcional)</label>
-        <input type="text" id="lnkUnidad" list="unidadesSugeridas" placeholder="Ej. UNIDAD I. Nutrimentos (o déjalo vacío)" />
-        <datalist id="unidadesSugeridas"></datalist>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="lnkNumero">Número (opc.)</label>
+          <input type="text" id="lnkNumero" inputmode="decimal" placeholder="Ej. 1 o 1.2" />
+        </div>
+        <div class="form-field">
+          <label for="lnkUnidad">Unidad o carpeta (opcional)</label>
+          <input type="text" id="lnkUnidad" list="unidadesSugeridas" placeholder="Ej. UNIDAD I. Nutrimentos" />
+          <datalist id="unidadesSugeridas"></datalist>
+        </div>
       </div>
       <div class="form-field">
         <label for="lnkDesc">Descripción o referencia bibliográfica (opcional)</label>
@@ -1106,23 +1214,25 @@
   <script>
     const API_URL    = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
     const KEY_STORE  = "boveda_med_key_v1";
-    const DATA_STORE = "boveda_med_cache_v2";
+    const DATA_STORE = "boveda_med_cache_v3";
 
     let DATA = [];
     let ALL_FILES = [];
     let FILE_MAP = {};
     let FAVORITES = new Set();
+    let quickNumDraft = {};
 
     let view = {
       mode: "home",    // home | favs | all | detail
       periodo: "",
       cat: "",         // PDF | Nota | Diapositivas | Audio | Enlace | Tabla | Otros
       matId: null,
-      matCat: "",      // filtro de formato dentro de una materia
-      sub: "",         // filtro de unidad dentro de una materia
-      filterMat: "",   // filtro rápido de materia dentro de una colección global
-      sort: "recent",  // recent | name | materia
-      groupUnit: false // vista agrupada por unidad
+      matCat: "",
+      sub: "",
+      filterMat: "",
+      sort: "recent",  // number | recent | name | materia
+      groupUnit: false,
+      quickNum: false
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1168,6 +1278,39 @@
     }
 
     function pretty(s) { return String(s || "").replace(/_/g, " "); }
+
+    function tituloVisible(f) {
+      return (f.alias && f.alias.trim()) ? f.alias.trim() : f.nombre;
+    }
+
+    function normalizarNumero(val) {
+      const s = String(val == null ? "" : val).trim().replace(/,/g, ".").replace(/^\.+|\.+$/g, "");
+      if (!s) return "";
+      return /^\d+(?:\.\d+)*$/.test(s) ? s : "";
+    }
+
+    function parseNumParts(numStr) {
+      const s = normalizarNumero(numStr);
+      if (!s) return null;
+      return s.split(".").map(n => parseInt(n, 10));
+    }
+
+    function compararNumeroNatural(a, b) {
+      const pa = parseNumParts(a.numero);
+      const pb = parseNumParts(b.numero);
+      if (pa && pb) {
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          if (i >= pa.length) return -1;
+          if (i >= pb.length) return 1;
+          if (pa[i] !== pb[i]) return pa[i] - pb[i];
+        }
+        return tituloVisible(a).localeCompare(tituloVisible(b), "es");
+      }
+      if (pa && !pb) return -1;
+      if (!pa && pb) return 1;
+      return tituloVisible(a).localeCompare(tituloVisible(b), "es");
+    }
 
     function showToast(msg) {
       const t = $("toast");
@@ -1261,6 +1404,24 @@
       $("topStats").textContent = DATA.length + " materias · " + ALL_FILES.length + " elementos";
     }
 
+    function reconstruirMapaArchivos() {
+      ALL_FILES = [];
+      FILE_MAP = {};
+      let seq = 0;
+      DATA.forEach((m) => {
+        m.archivos.forEach((f) => {
+          const fid = String(f.id || ("f_" + (++seq)));
+          f.fid = fid;
+          f.materia = m.materia;
+          f.periodo = m.periodo;
+          f.matId = m.id;
+          ALL_FILES.push(f);
+          FILE_MAP[fid] = f;
+        });
+      });
+      actualizarContadores();
+    }
+
     function cargarDatosEnMemoria(payload) {
       const raw = Array.isArray(payload.materias) ? payload.materias : [];
       if (Array.isArray(payload.favoritos)) {
@@ -1275,23 +1436,16 @@
         externo: m.externo || "",
         archivos: (Array.isArray(m.archivos) ? m.archivos : []).map(a => Object.assign({}, a, {
           categoria: normalizarCategoria(a.categoria),
-          unidad: a.unidad || ((a.subcarpeta && !/^0[1-5]_/.test(a.subcarpeta)) ? a.subcarpeta : "General")
+          unidad: a.unidad || ((a.subcarpeta && !/^0[1-5]_/.test(a.subcarpeta)) ? a.subcarpeta : "General"),
+          numero: a.numero || "",
+          numeroManual: a.numeroManual || "",
+          numeroAuto: a.numeroAuto || "",
+          alias: a.alias || "",
+          descripcion: a.descripcion || ""
         }))
       }));
 
-      ALL_FILES = [];
-      FILE_MAP = {};
-      let seq = 0;
-      DATA.forEach((m) => {
-        m.archivos.forEach((f) => {
-          const fid = String(f.id || ("f_" + (++seq)));
-          const item = Object.assign({}, f, { fid: fid, materia: m.materia, periodo: m.periodo, matId: m.id });
-          ALL_FILES.push(item);
-          FILE_MAP[fid] = item;
-        });
-      });
-
-      actualizarContadores();
+      reconstruirMapaArchivos();
       $("lastSync").textContent = "Act.: " + (payload.actualizado || "Reciente");
 
       const periodos = [...new Set(DATA.map(d => d.periodo))];
@@ -1384,12 +1538,14 @@
 
     function ordenarLista(files) {
       const list = files.slice();
-      if (view.sort === "name") {
-        list.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+      if (view.sort === "number") {
+        list.sort(compararNumeroNatural);
+      } else if (view.sort === "name") {
+        list.sort((a, b) => tituloVisible(a).localeCompare(tituloVisible(b), "es"));
       } else if (view.sort === "materia") {
-        list.sort((a, b) => pretty(a.materia).localeCompare(pretty(b.materia), "es") || a.nombre.localeCompare(b.nombre, "es"));
+        list.sort((a, b) => pretty(a.materia).localeCompare(pretty(b.materia), "es") || compararNumeroNatural(a, b));
       } else {
-        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || a.nombre.localeCompare(b.nombre, "es"));
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || tituloVisible(a).localeCompare(tituloVisible(b), "es"));
       }
       return list;
     }
@@ -1418,38 +1574,59 @@
       `;
     }
 
+    function renderNumeroControl(f) {
+      if (view.quickNum && view.mode === "detail") {
+        const val = Object.prototype.hasOwnProperty.call(quickNumDraft, f.fid)
+          ? quickNumDraft[f.fid]
+          : (f.numeroManual || "");
+        const ph = f.numeroAuto || "#";
+        return `<input type="text" class="num-quick-input" data-quick-num="${esc(f.fid)}" value="${esc(val)}" placeholder="${esc(ph)}" inputmode="decimal" autocomplete="off" title="Número (ej. 1, 1.2)" />`;
+      }
+      if (f.numero) {
+        const isAuto = !f.numeroManual && !!f.numeroAuto;
+        return `<span class="num-badge ${isAuto ? "auto" : ""}" title="${isAuto ? "Detectado del nombre del archivo" : "Número asignado"}">${esc(f.numero)}</span>`;
+      }
+      return "";
+    }
+
     function renderFileRow(f, showMateria) {
       const isLink = f.categoria === "Enlace";
       const isFav = FAVORITES.has(f.fid);
       const tagLabel = CAT_LABELS[f.categoria] || f.categoria;
+      const displayTitle = tituloVisible(f);
       const subParts = [];
       if (showMateria) subParts.push(pretty(f.materia));
       if (f.unidad && f.unidad !== "General") subParts.push(pretty(f.unidad));
       else if (!isLink && f.subcarpeta && f.subcarpeta !== "General" && !/^0[1-5]_/.test(f.subcarpeta)) subParts.push(pretty(f.subcarpeta));
       if (f.fecha) subParts.push(f.fecha);
 
+      const numHtml = renderNumeroControl(f);
+
       if (isLink) {
         const src = detectarTipoEnlace(f.url);
-        const editable = f.origenEnlace === "json";
-        const borrable = f.origenEnlace === "json" || f.origenEnlace === "file";
+        const esJson = f.origenEnlace === "json";
+        const borrable = esJson || f.origenEnlace === "file";
         return `
           <div class="file-row">
-            <a class="file-main" href="${esc(f.url)}" target="_blank" rel="noopener">
-              <span class="tag Enlace">${esc(tagLabel)}</span>
-              <div class="file-text">
-                <div class="file-title-line">
-                  <span class="file-name">${esc(f.nombre)}</span>
-                  <span class="src-badge">${esc(src)}</span>
+            <div class="file-left-wrap">
+              ${numHtml}
+              <a class="file-main" href="${esc(f.url)}" target="_blank" rel="noopener">
+                <span class="tag Enlace">${esc(tagLabel)}</span>
+                <div class="file-text">
+                  <div class="file-title-line">
+                    <span class="file-name">${esc(displayTitle)}</span>
+                    <span class="src-badge">${esc(src)}</span>
+                  </div>
+                  ${f.descripcion ? `<div class="file-desc">${esc(f.descripcion)}</div>` : ""}
+                  <div class="file-sub">${esc(subParts.join(" · "))}</div>
                 </div>
-                ${f.descripcion ? `<div class="file-desc">${esc(f.descripcion)}</div>` : ""}
-                <div class="file-sub">${esc(subParts.join(" · "))}</div>
-              </div>
-            </a>
+              </a>
+            </div>
             <div class="file-right">
               <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${esc(f.fid)}" title="${isFav ? "Quitar de favoritos" : "Guardar en favoritos"}">${isFav ? "&#9733;" : "&#9734;"}</button>
               <button class="sub-tab" data-copy-url="${esc(f.url)}" title="Copiar enlace (útil para NotebookLM)">Copiar</button>
               <a class="sub-tab" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir &#8599;</a>
-              ${editable ? `<button class="sub-tab" data-edit-link="${esc(f.fid)}" title="Editar enlace">&#9998;</button>` : ""}
+              <button class="sub-tab" ${esJson ? `data-edit-link="${esc(f.fid)}"` : `data-edit-doc="${esc(f.fid)}"`} title="Editar">&#9998;</button>
               ${borrable ? `<button class="sub-tab" data-del-link="${esc(f.fid)}" title="Eliminar enlace">&#10005;</button>` : ""}
             </div>
           </div>
@@ -1458,15 +1635,20 @@
 
       return `
         <div class="file-row">
-          <div class="file-main" data-preview="${esc(f.fid)}">
-            <span class="tag ${esc(f.categoria)}">${esc(tagLabel)}</span>
-            <div class="file-text">
-              <div class="file-name">${esc(f.nombre)}</div>
-              <div class="file-sub">${esc(subParts.join(" · "))}</div>
+          <div class="file-left-wrap">
+            ${numHtml}
+            <div class="file-main" data-preview="${esc(f.fid)}">
+              <span class="tag ${esc(f.categoria)}">${esc(tagLabel)}</span>
+              <div class="file-text">
+                <div class="file-name">${esc(displayTitle)}</div>
+                ${f.descripcion ? `<div class="file-desc">${esc(f.descripcion)}</div>` : ""}
+                <div class="file-sub">${esc(subParts.join(" · "))}</div>
+              </div>
             </div>
           </div>
           <div class="file-right">
             <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${esc(f.fid)}" title="${isFav ? "Quitar de favoritos" : "Guardar en favoritos"}">${isFav ? "&#9733;" : "&#9734;"}</button>
+            <button class="sub-tab" data-edit-doc="${esc(f.fid)}" title="Editar número, título o descripción">&#9998;</button>
             <button class="sub-tab" data-preview="${esc(f.fid)}">Ver</button>
             <a class="sub-tab" href="${esc(f.url)}" target="_blank" rel="noopener" title="Abrir en Google Drive">&#8599;</a>
           </div>
@@ -1498,7 +1680,7 @@
       });
 
       return keys.map(k => {
-        const arr = grupos.get(k);
+        const arr = ordenarLista(grupos.get(k));
         return `
           <details class="unit-group" open>
             <summary>
@@ -1513,17 +1695,19 @@
       }).join("");
     }
 
-    function renderToolbar(showSortMateria, extraLeftHtml) {
+    function renderToolbar(showSortMateria, extraLeftHtml, showQuickNumBtn) {
       return `
         <div class="toolbar">
           <div class="sub-tabs">${extraLeftHtml || ""}</div>
           <div class="toolbar-controls">
             <select class="ctrl-select" id="selSort" title="Ordenar elementos">
+              <option value="number" ${view.sort === "number" ? "selected" : ""}>Por Número</option>
               <option value="recent" ${view.sort === "recent" ? "selected" : ""}>Más recientes</option>
               <option value="name" ${view.sort === "name" ? "selected" : ""}>Nombre (A–Z)</option>
               ${showSortMateria ? `<option value="materia" ${view.sort === "materia" ? "selected" : ""}>Por Materia</option>` : ""}
             </select>
             <button class="sub-tab ${view.groupUnit ? "active" : ""}" id="btnGroupUnit">Por Unidad</button>
+            ${showQuickNumBtn ? `<button class="sub-tab ${view.quickNum ? "active" : ""}" id="btnToggleQuickNum"># Numerar</button>` : ""}
           </div>
         </div>
       `;
@@ -1539,7 +1723,9 @@
         const mats = DATA.filter(m => (pretty(m.materia) + " " + pretty(m.periodo)).toLowerCase().includes(term));
         const files = ALL_FILES.filter(f =>
           f.nombre.toLowerCase().includes(term) ||
+          (f.alias || "").toLowerCase().includes(term) ||
           (f.descripcion || "").toLowerCase().includes(term) ||
+          (f.numero || "").toLowerCase().includes(term) ||
           pretty(f.materia).toLowerCase().includes(term) ||
           pretty(f.unidad || "").toLowerCase().includes(term) ||
           f.categoria.toLowerCase().includes(term)
@@ -1607,6 +1793,18 @@
           </div>
         ` : "";
 
+        const quickBarHtml = view.quickNum ? `
+          <div class="quick-num-bar">
+            <div class="quick-num-text">
+              <strong>Modo numeración rápida:</strong> escribe el número en cada fila (ej. <code>1</code>, <code>1.1</code>, <code>2</code>) y usa <strong>Tab</strong> o <strong>Enter</strong> para pasar al siguiente.
+            </div>
+            <div class="quick-num-actions">
+              <button class="btn-secondary" id="btnCancelQuickNum">Cancelar</button>
+              <button class="btn-primary" id="btnSaveQuickNum">Guardar números</button>
+            </div>
+          </div>
+        ` : "";
+
         content.innerHTML = `
           <button class="back-btn" id="btnBack">&larr; Volver a la estantería</button>
 
@@ -1638,8 +1836,9 @@
           </section>
 
           <section>
-            ${renderToolbar(false, catTabsHtml)}
+            ${renderToolbar(false, catTabsHtml, matFiles.length > 0)}
             ${unitTabsHtml}
+            ${quickBarHtml}
             ${renderListaOAgrupada(files, false)}
           </section>
         `;
@@ -1679,7 +1878,7 @@
               </div>
               ${view.cat === "Enlace" ? `<button class="btn-primary" id="btnAddLinkGlobal">+ Agregar enlace</button>` : ""}
             </div>
-            ${renderToolbar(true, matPillsHtml)}
+            ${renderToolbar(true, matPillsHtml, false)}
             ${renderListaOAgrupada(files, true)}
           </section>
         `;
@@ -1725,7 +1924,7 @@
                         <span class="tag ${esc(f.categoria)}">${esc(tagLabel)}</span>
                         <span class="recent-meta">${esc(f.fecha)}</span>
                       </div>
-                      <div class="recent-name">${esc(f.nombre)}</div>
+                      <div class="recent-name">${esc(tituloVisible(f))}</div>
                       <div class="recent-meta">${esc(pretty(f.materia))}</div>
                     </button>
                   `;
@@ -1776,6 +1975,24 @@
       }, 450);
     }
 
+    /* ---------- MODAL DOCUMENTO (NÚMERO / ALIAS / DESCRIPCIÓN) ---------- */
+    function abrirModalDoc(fid) {
+      const f = FILE_MAP[fid];
+      if (!f) return;
+      $("docEditId").value = f.fid;
+      $("docOrigName").textContent = "Original en Drive: " + f.nombre;
+      $("docNumero").value = f.numeroManual || "";
+      $("docAlias").value = f.alias || "";
+      $("docDesc").value = f.descripcion || "";
+      $("docNumHint").textContent = f.numeroAuto
+        ? ("Número detectado automáticamente del archivo: " + f.numeroAuto + ". Escribe otro arriba si quieres cambiarlo (no renombra el archivo en Drive).")
+        : "Acepta enteros y subtemas (ej. 1, 1.1, 2). No renombra tu archivo real en Google Drive.";
+      $("docModal").classList.add("open");
+      setTimeout(() => $("docNumero").focus(), 60);
+    }
+
+    function cerrarModalDoc() { $("docModal").classList.remove("open"); }
+
     /* ---------- MODAL ENLACES ---------- */
     function actualizarSugerenciasUnidades(matIdx) {
       const m = DATA.find(x => x.id === Number(matIdx));
@@ -1798,6 +2015,7 @@
         $("lnkMateria").disabled = true;
         $("lnkTitulo").value = editItem.nombre || "";
         $("lnkUrl").value = editItem.url || "";
+        $("lnkNumero").value = editItem.numeroManual || editItem.numero || "";
         $("lnkUnidad").value = (editItem.unidad && editItem.unidad !== "General") ? editItem.unidad : "";
         $("lnkDesc").value = editItem.descripcion || "";
       } else {
@@ -1808,6 +2026,7 @@
         $("lnkMateria").value = String(targetMat);
         $("lnkTitulo").value = "";
         $("lnkUrl").value = "";
+        $("lnkNumero").value = "";
         $("lnkUnidad").value = view.sub || "";
         $("lnkDesc").value = "";
       }
@@ -1837,7 +2056,7 @@
       const tag = $("previewTag");
       tag.textContent = CAT_LABELS[f.categoria] || f.categoria;
       tag.className = "tag " + f.categoria;
-      $("previewTitle").textContent = f.nombre;
+      $("previewTitle").textContent = tituloVisible(f);
       $("previewDrive").href = f.url;
       $("previewFrame").src = f.preview || f.url;
       $("previewModal").classList.add("open");
@@ -1853,8 +2072,54 @@
       $("backdrop").classList.remove("open");
     }
 
+    /* ---------- GUARDAR NUMERACIÓN RÁPIDA ---------- */
+    async function guardarNumeracionRapida() {
+      const ids = Object.keys(quickNumDraft);
+      if (!ids.length) {
+        view.quickNum = false;
+        render();
+        return;
+      }
+
+      const items = [];
+      for (const fid of ids) {
+        const raw = String(quickNumDraft[fid] || "").trim();
+        const norm = normalizarNumero(raw);
+        if (raw && !norm) {
+          showToast("Número inválido: \"" + raw + "\" (usa ej. 1, 1.2, 10)");
+          return;
+        }
+        items.push({ id: fid, numero: norm });
+      }
+
+      const btn = $("btnSaveQuickNum");
+      if (btn) { btn.disabled = true; btn.textContent = "Guardando…"; }
+
+      try {
+        await apiPost({ action: "save_metadata_batch", items: items });
+        items.forEach(it => {
+          const f = FILE_MAP[it.id];
+          if (f) {
+            f.numeroManual = it.numero;
+            f.numero = it.numero || f.numeroAuto || "";
+          }
+        });
+        quickNumDraft = {};
+        view.quickNum = false;
+        view.sort = "number";
+        guardarCacheLocal();
+        render();
+        showToast("Numeración guardada en Drive");
+      } catch (err) {
+        showToast("Error: " + err.message);
+        if (btn) { btn.disabled = false; btn.textContent = "Guardar números"; }
+      }
+    }
+
     /* ---------- EVENTOS ---------- */
     document.addEventListener("click", async (e) => {
+      if (e.target.closest(".num-quick-input")) return;
+
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
         e.preventDefault();
@@ -1874,6 +2139,12 @@
         return;
       }
 
+      const editDoc = e.target.closest("[data-edit-doc]");
+      if (editDoc) {
+        e.preventDefault();
+        return abrirModalDoc(editDoc.dataset.editDoc);
+      }
+
       const editLnk = e.target.closest("[data-edit-link]");
       if (editLnk) {
         const item = FILE_MAP[editLnk.dataset.editLink];
@@ -1885,7 +2156,7 @@
       if (delLnk) {
         const item = FILE_MAP[delLnk.dataset.delLink];
         if (!item) return;
-        if (!confirm("¿Eliminar el enlace \"" + item.nombre + "\"?")) return;
+        if (!confirm("¿Eliminar el enlace \"" + tituloVisible(item) + "\"?")) return;
         try {
           showToast("Eliminando enlace…");
           await apiPost({
@@ -1916,6 +2187,9 @@
         view.matId = Number(book.dataset.openMat);
         view.matCat = "";
         view.sub = "";
+        view.sort = "number"; // Orden por número predeterminado dentro de cada materia
+        view.quickNum = false;
+        quickNumDraft = {};
         $("q").value = "";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1923,7 +2197,8 @@
       }
 
       if (e.target.closest("#btnBack") || e.target.closest("#brandHome")) {
-        view.mode = "home"; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
+        view.mode = "home"; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+        quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
         render();
@@ -1939,6 +2214,27 @@
         return render();
       }
 
+      if (e.target.closest("#btnToggleQuickNum")) {
+        view.quickNum = !view.quickNum;
+        if (!view.quickNum) quickNumDraft = {};
+        render();
+        if (view.quickNum) {
+          const first = document.querySelector(".num-quick-input");
+          if (first) first.focus();
+        }
+        return;
+      }
+
+      if (e.target.closest("#btnCancelQuickNum")) {
+        view.quickNum = false;
+        quickNumDraft = {};
+        return render();
+      }
+
+      if (e.target.closest("#btnSaveQuickNum")) {
+        return guardarNumeracionRapida();
+      }
+
       const matCatBtn = e.target.closest("[data-mat-cat]");
       if (matCatBtn) { view.matCat = matCatBtn.dataset.matCat; view.sub = ""; return render(); }
 
@@ -1950,7 +2246,8 @@
 
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) {
-        view.mode = navBtn.dataset.nav; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
+        view.mode = navBtn.dataset.nav; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+        quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
         return render();
@@ -1958,7 +2255,8 @@
 
       const catBtn = e.target.closest("[data-cat]");
       if (catBtn) {
-        view.mode = "all"; view.periodo = ""; view.cat = catBtn.dataset.cat; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
+        view.mode = "all"; view.periodo = ""; view.cat = catBtn.dataset.cat; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+        quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
         return render();
@@ -1966,10 +2264,45 @@
 
       const perBtn = e.target.closest("[data-periodo]");
       if (perBtn) {
-        view.mode = "home"; view.periodo = perBtn.dataset.periodo; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = "";
+        view.mode = "home"; view.periodo = perBtn.dataset.periodo; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.quickNum = false;
+        quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
         return render();
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target && e.target.matches(".num-quick-input")) {
+        quickNumDraft[e.target.dataset.quickNum] = e.target.value;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && e.target.matches(".num-quick-input") && e.key === "Enter") {
+        e.preventDefault();
+        const inputs = [...document.querySelectorAll(".num-quick-input")];
+        const i = inputs.indexOf(e.target);
+        if (i !== -1 && i + 1 < inputs.length) {
+          inputs[i + 1].focus();
+          inputs[i + 1].select();
+        } else {
+          guardarNumeracionRapida();
+        }
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        $("q").focus();
+        $("q").select();
+      }
+      if (e.key === "Escape") {
+        cerrarPreview();
+        cerrarModalDoc();
+        cerrarModalEnlace();
+        cerrarModalAccesosMateria();
+        cerrarMenu();
       }
     });
 
@@ -1983,6 +2316,53 @@
       }
     });
 
+    $("btnCloseDocModal").addEventListener("click", cerrarModalDoc);
+    $("btnCancelDoc").addEventListener("click", cerrarModalDoc);
+    $("docModal").addEventListener("click", (e) => { if (e.target === $("docModal")) cerrarModalDoc(); });
+
+    $("docForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fid = $("docEditId").value.trim();
+      const f = FILE_MAP[fid];
+      if (!f) return;
+
+      const rawNum = $("docNumero").value.trim();
+      const normNum = normalizarNumero(rawNum);
+      if (rawNum && !normNum) {
+        showToast("Número inválido (usa formato como 1, 1.1 o 10)");
+        return;
+      }
+
+      const alias = $("docAlias").value.trim();
+      const desc = $("docDesc").value.trim();
+      const btn = $("btnSaveDoc");
+      btn.disabled = true;
+      btn.textContent = "Guardando…";
+
+      try {
+        await apiPost({
+          action: "save_metadata",
+          id: fid,
+          numero: normNum,
+          alias: alias,
+          descripcion: desc
+        });
+        f.numeroManual = normNum;
+        f.numero = normNum || f.numeroAuto || "";
+        f.alias = alias;
+        f.descripcion = desc;
+        cerrarModalDoc();
+        guardarCacheLocal();
+        render();
+        showToast("Documento actualizado");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar cambios";
+      }
+    });
+
     $("btnQuickLink").addEventListener("click", () => abrirModalEnlace(view.mode === "detail" ? view.matId : null, null));
     $("btnCloseLinkModal").addEventListener("click", cerrarModalEnlace);
     $("btnCancelLink").addEventListener("click", cerrarModalEnlace);
@@ -1992,6 +2372,14 @@
       e.preventDefault();
       const m = DATA.find(x => x.id === Number($("lnkMateria").value));
       if (!m) return;
+
+      const rawNum = $("lnkNumero").value.trim();
+      const normNum = normalizarNumero(rawNum);
+      if (rawNum && !normNum) {
+        showToast("Número inválido (usa formato como 1, 1.1 o 10)");
+        return;
+      }
+
       const editId = $("lnkEditId").value.trim();
       const btn = $("btnSaveLink");
       btn.disabled = true;
@@ -2002,6 +2390,7 @@
           id: editId || undefined,
           periodo: m.periodo,
           materia: m.materia,
+          numero: normNum,
           titulo: $("lnkTitulo").value.trim(),
           url: $("lnkUrl").value.trim(),
           unidad: $("lnkUnidad").value.trim() || "General",
@@ -2091,20 +2480,6 @@
       } else {
         document.documentElement.setAttribute("data-theme", "dark");
         localStorage.setItem("boveda_theme", "dark");
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        $("q").focus();
-        $("q").select();
-      }
-      if (e.key === "Escape") {
-        cerrarPreview();
-        cerrarModalEnlace();
-        cerrarModalAccesosMateria();
-        cerrarMenu();
       }
     });
 

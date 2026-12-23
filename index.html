@@ -23,6 +23,18 @@
       --primary-2: #680d29;
       --primary-soft: #fdf2f4;
       --primary-border: #f4cdd6;
+      /* Jerarquía visual de carpetas respetando la misma paleta vino */
+      --lvl0-bg: #f5dde4;
+      --lvl0-bg-hover: #efd0d9;
+      --lvl0-border: #e5b2c1;
+      --lvl0-text: #5b0c24;
+      --lvl1-bg: #fdf2f5;
+      --lvl1-bg-hover: #fae5eb;
+      --lvl1-border: #f2cfd9;
+      --lvl1-accent: #b84a69;
+      --lvl2-bg: #faf7f8;
+      --lvl2-bg-hover: #f3edf0;
+      --lvl2-border: #e9dfe3;
       --shadow: 0 6px 22px rgba(45, 14, 24, 0.06);
       --shadow-lg: 0 14px 32px rgba(45, 14, 24, 0.14);
       --radius: 16px;
@@ -40,6 +52,17 @@
       --primary-2: #9f1239;
       --primary-soft: rgba(190, 18, 60, 0.16);
       --primary-border: rgba(251, 113, 133, 0.32);
+      --lvl0-bg: rgba(190, 18, 60, 0.25);
+      --lvl0-bg-hover: rgba(190, 18, 60, 0.34);
+      --lvl0-border: rgba(251, 113, 133, 0.42);
+      --lvl0-text: #ffe4eb;
+      --lvl1-bg: rgba(190, 18, 60, 0.12);
+      --lvl1-bg-hover: rgba(190, 18, 60, 0.19);
+      --lvl1-border: rgba(251, 113, 133, 0.24);
+      --lvl1-accent: #fb7185;
+      --lvl2-bg: #22181c;
+      --lvl2-bg-hover: #2b1e23;
+      --lvl2-border: #38272e;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
     }
@@ -425,10 +448,115 @@
       font-weight: 600;
       outline: none;
       cursor: pointer;
-      max-width: 270px;
+      max-width: 280px;
       text-overflow: ellipsis;
     }
     .ctrl-select:focus, .ctrl-select:hover { border-color: var(--primary); }
+
+    /* ---------- SELECTOR VISUAL JERÁRQUICO DE SECCIÓN ---------- */
+    .unit-picker-wrap { position: relative; }
+    .unit-picker-btn {
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 310px;
+      transition: all 0.14s;
+    }
+    .unit-picker-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .unit-picker-btn .up-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .unit-picker-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 330px;
+      max-width: calc(100vw - 32px);
+      max-height: 62vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .unit-picker-menu.open { display: flex; }
+    .up-opt {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 11px;
+      text-align: left;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.13s, border-color 0.13s;
+    }
+    .up-opt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .up-opt-cnt {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .up-opt.all-opt {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 750;
+    }
+    .up-opt.all-opt .up-opt-cnt { background: var(--primary-soft); color: var(--primary); }
+    .up-opt.lvl-0 {
+      background: var(--lvl0-bg);
+      border-color: var(--lvl0-border);
+      border-left: 4px solid var(--primary);
+      color: var(--lvl0-text);
+      font-weight: 750;
+    }
+    .up-opt.lvl-0:hover { background: var(--lvl0-bg-hover); }
+    .up-opt.lvl-0 .up-opt-cnt { background: var(--primary); color: #fff; }
+    .up-opt.lvl-1 {
+      margin-left: 12px;
+      width: calc(100% - 12px);
+      background: var(--lvl1-bg);
+      border-color: var(--lvl1-border);
+      border-left: 3px solid var(--lvl1-accent);
+      color: var(--text);
+      font-weight: 650;
+    }
+    .up-opt.lvl-1:hover { background: var(--lvl1-bg-hover); }
+    .up-opt.lvl-1 .up-opt-cnt { background: var(--surface); color: var(--primary); border: 1px solid var(--primary-border); }
+    .up-opt.lvl-2 {
+      margin-left: 24px;
+      width: calc(100% - 24px);
+      background: var(--lvl2-bg);
+      border-color: var(--lvl2-border);
+      border-left: 2px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.79rem;
+    }
+    .up-opt.lvl-2:hover { background: var(--lvl2-bg-hover); color: var(--text); }
+    .up-opt.lvl-2 .up-opt-cnt { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .up-opt.active {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
 
     .quick-num-bar {
       background: var(--primary-soft);
@@ -479,7 +607,7 @@
     }
     .recent-meta { font-size: 0.74rem; color: var(--muted); }
 
-    /* ---------- BOOK SHELF ---------- */
+    /* ---------- BOOK SHELF & PATTERNS ---------- */
     .book-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
@@ -524,7 +652,7 @@
       width: 1px;
       background: rgba(255, 255, 255, 0.25);
     }
-    .book-cover::after {
+    .book-cover.pat-clasico::after {
       content: "";
       position: absolute;
       right: -24px;
@@ -532,8 +660,33 @@
       width: 110px;
       height: 110px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.11);
+      pointer-events: none;
     }
+    .book-cover.pat-cuadricula::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .book-cover.pat-diagonal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.07) 0px,
+        rgba(255,255,255,0.07) 2px,
+        transparent 2px,
+        transparent 12px
+      );
+      pointer-events: none;
+    }
+    .book-cover.pat-liso::after { content: none; }
 
     .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; z-index: 1; }
     .cover-ico {
@@ -546,14 +699,14 @@
       font-size: 1.3rem;
     }
     .cover-sem {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.26);
       padding: 3px 7px;
       border-radius: 999px;
-      max-width: 100px;
+      max-width: 102px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -567,7 +720,7 @@
     }
     .cover-sub {
       font-size: 0.69rem;
-      color: rgba(255,255,255,0.84);
+      color: rgba(255,255,255,0.86);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -641,7 +794,6 @@
     }
     .detail-title { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.18; }
 
-    /* Botón lápiz + menú desplegable de edición */
     .edit-menu-wrap { position: relative; flex-shrink: 0; }
     .edit-popover {
       display: none;
@@ -676,7 +828,6 @@
     }
     .edit-opt:hover { background: var(--primary-soft); color: var(--primary); }
 
-    /* Filtros de formato con emoji + número dentro de la cabecera */
     .emoji-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
     .emoji-tab {
       border: 1px solid var(--border);
@@ -755,48 +906,128 @@
     .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
     .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* ---------- UNIT GROUPS ---------- */
+    /* ---------- ÁRBOL PLEGABLE POR UNIDAD (JERARQUÍA VISUAL) ---------- */
+    .unit-tree { display: flex; flex-direction: column; gap: 10px; }
+
     .unit-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 12px;
+      transition: border-color 0.15s;
     }
-    .unit-group summary {
+    .unit-group > summary {
       list-style: none;
-      padding: 12px 16px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-weight: 750;
-      font-size: 0.89rem;
-      color: var(--text);
+      user-select: none;
+      transition: background 0.14s;
     }
-    .unit-group summary::-webkit-details-marker { display: none; }
-    .unit-group:not([open]) summary { border-bottom: none; }
-    .unit-group-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .unit-group > summary::-webkit-details-marker { display: none; }
+    .unit-sum-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .unit-chevron {
+      font-size: 0.76rem;
+      display: inline-block;
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    .unit-group[open] > summary .unit-chevron { transform: rotate(90deg); }
+    .unit-title-txt { word-break: break-word; }
     .unit-count {
       font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
+      font-weight: 750;
       padding: 2px 9px;
       border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .unit-group-body {
+      padding: 10px 10px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    /* Nivel 0: Carpetas / Unidades principales (tono vino más fuerte) */
+    .unit-group.unit-lvl-0 {
+      background: var(--surface);
+      border: 1px solid var(--lvl0-border);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .unit-group.unit-lvl-0 > summary {
+      background: var(--lvl0-bg);
+      color: var(--lvl0-text);
+      font-size: 0.93rem;
+      font-weight: 800;
+    }
+    .unit-group.unit-lvl-0 > summary:hover { background: var(--lvl0-bg-hover); }
+    .unit-group.unit-lvl-0[open] > summary { border-bottom: 1px solid var(--lvl0-border); }
+    .unit-group.unit-lvl-0 > summary .unit-count {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Nivel 1: Subcarpetas intermedias (tono vino suave) */
+    .unit-group.unit-lvl-1 {
+      background: var(--surface);
+      border: 1px solid var(--lvl1-border);
+      border-left: 3px solid var(--lvl1-accent);
+      border-radius: 12px;
+    }
+    .unit-group.unit-lvl-1 > summary {
+      background: var(--lvl1-bg);
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 700;
+      padding: 10px 13px;
+    }
+    .unit-group.unit-lvl-1 > summary:hover { background: var(--lvl1-bg-hover); }
+    .unit-group.unit-lvl-1[open] > summary { border-bottom: 1px solid var(--lvl1-border); }
+    .unit-group.unit-lvl-1 > summary .unit-count {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Nivel 2+: Subcarpetas más específicas (tono neutro ligero) */
+    .unit-group.unit-lvl-2 {
+      background: var(--surface);
+      border: 1px solid var(--lvl2-border);
+      border-left: 2px solid var(--border);
+      border-radius: 11px;
+    }
+    .unit-group.unit-lvl-2 > summary {
+      background: var(--lvl2-bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 650;
+      padding: 9px 12px;
+    }
+    .unit-group.unit-lvl-2 > summary:hover { background: var(--lvl2-bg-hover); }
+    .unit-group.unit-lvl-2[open] > summary { border-bottom: 1px solid var(--lvl2-border); }
+    .unit-group.unit-lvl-2 > summary .unit-count {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     /* ---------- FILES & LINKS ---------- */
-    .file-list { display: flex; flex-direction: column; gap: 9px; }
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
     .file-row {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 11px 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -812,12 +1043,12 @@
     .file-name {
       color: var(--text);
       font-weight: 650;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       word-break: break-word;
     }
     .file-main:hover .file-name { color: var(--primary); }
     .file-desc {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       margin-top: 4px;
       line-height: 1.4;
@@ -826,8 +1057,19 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .file-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .file-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
     .file-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .book-mat-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .book-mat-chip {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
 
     .num-badge {
       min-width: 34px;
@@ -931,6 +1173,7 @@
       border-radius: 16px;
       color: var(--muted);
       font-size: 0.91rem;
+      line-height: 1.55;
     }
 
     /* ---------- MODALS (PREVIEW & FORMS) ---------- */
@@ -982,7 +1225,7 @@
 
     .form-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -997,6 +1240,7 @@
     .form-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .form-head h3 { font-size: 1.1rem; font-weight: 800; }
     .form-row-2 { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+    .form-row-half { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
     .form-hint { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
@@ -1030,13 +1274,41 @@
     .form-field textarea { resize: vertical; min-height: 76px; }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
 
-    /* Selector de color y emoji en modal de libreta */
+    /* Selector de materias para Libros */
+    .mat-check-box {
+      max-height: 165px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-2);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+    }
+    .mat-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .mat-check-item:hover { border-color: var(--primary); }
+    .mat-check-item input { accent-color: var(--primary); flex-shrink: 0; }
+    .mat-check-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Selector de color, patrón y emojis en modal de libreta */
     .style-preview-wrap { display: flex; justify-content: center; padding: 4px 0; }
-    .style-preview-card { width: 132px; height: 150px; pointer-events: none; }
-    .swatch-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .style-preview-card { width: 136px; height: 154px; pointer-events: none; }
+    .swatch-grid { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .swatch-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       border: 2px solid transparent;
       cursor: pointer;
@@ -1046,21 +1318,31 @@
     .swatch-btn.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
     .color-picker-native {
       width: 34px;
-      height: 30px;
+      height: 28px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface-2);
       cursor: pointer;
       padding: 2px;
     }
-    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .emoji-pick {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+    .pattern-tabs, .emoji-cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      max-height: 148px;
+      overflow-y: auto;
+      padding: 4px;
       border: 1px solid var(--border);
+      border-radius: 11px;
       background: var(--surface-2);
-      font-size: 1.05rem;
+    }
+    .emoji-pick {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      font-size: 1.1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -1116,10 +1398,11 @@
       .book-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
       .book-cover { height: 146px; }
       .detail-cover { width: 112px; height: 148px; }
-      .ctrl-select { max-width: 100%; flex: 1; }
+      .ctrl-select, .unit-picker-btn { max-width: 100%; }
+      .unit-picker-menu { left: 0; right: auto; width: calc(100vw - 28px); }
       .preview-modal { padding: 8px; }
       .preview-box { height: 92vh; border-radius: 14px; }
-      .form-row-2 { grid-template-columns: 1fr; }
+      .form-row-2, .form-row-half { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1233,9 +1516,10 @@
       </div>
 
       <div class="style-preview-wrap">
-        <div class="book-cover style-preview-card" id="stylePreviewCover">
+        <div class="book-cover style-preview-card pat-clasico" id="stylePreviewCover">
           <div class="cover-top">
             <div class="cover-ico" id="stylePreviewIco">&#129658;</div>
+            <span class="cover-sem" id="stylePreviewBadge"></span>
           </div>
           <div class="cover-bottom">
             <div class="cover-title" id="stylePreviewTitle">Materia</div>
@@ -1250,19 +1534,38 @@
       </div>
 
       <div class="form-field">
-        <label for="styleIcono">Emoji o símbolo</label>
+        <label>Diseño de portada</label>
+        <div class="pattern-tabs" id="stylePatterns"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="styleIcono">Emoji o símbolo (100% compatible)</label>
+        <div class="emoji-cat-tabs" id="styleEmojiCats"></div>
         <div class="emoji-grid" id="styleEmojis"></div>
-        <input type="text" id="styleIcono" placeholder="O pega cualquier emoji aquí" maxlength="12" />
+        <input type="text" id="styleIcono" placeholder="O escribe/pega cualquier otro emoji aquí" maxlength="12" />
+      </div>
+
+      <div class="form-row-half">
+        <div class="form-field">
+          <label for="styleAlias">Nombre visible (opcional)</label>
+          <input type="text" id="styleAlias" placeholder="No renombra en Drive" />
+        </div>
+        <div class="form-field">
+          <label for="styleEstado">Estado (opcional)</label>
+          <select id="styleEstado">
+            <option value="">Ninguno</option>
+            <option value="En curso">En curso</option>
+            <option value="Parcial">Parcial</option>
+            <option value="Final">Final</option>
+            <option value="Prioridad">Prioridad</option>
+            <option value="Completada">Completada</option>
+          </select>
+        </div>
       </div>
 
       <div class="form-field">
-        <label for="styleAlias">Nombre visible en la Bóveda (opcional)</label>
-        <input type="text" id="styleAlias" placeholder="No cambia el nombre real de tu carpeta en Drive" />
-      </div>
-
-      <div class="form-field">
-        <label for="styleSub">Subtítulo o etiqueta corta (opcional)</label>
-        <input type="text" id="styleSub" placeholder="Ej. Dr. López · En curso · Final" />
+        <label for="styleSub">Subtítulo o nota corta en portada (opcional)</label>
+        <input type="text" id="styleSub" placeholder="Ej. Dr. López · Bloque Clínico" />
       </div>
 
       <label class="check-row">
@@ -1278,11 +1581,11 @@
     </form>
   </div>
 
-  <!-- Modal Editar Documento (Número, Título visible, Descripción) -->
+  <!-- Modal Editar Documento / Libro -->
   <div class="form-modal" id="docModal">
     <form class="form-card" id="docForm">
       <div class="form-head">
-        <h3>Editar documento</h3>
+        <h3 id="docModalTitle">Editar documento</h3>
         <button type="button" class="btn-icon" id="btnCloseDocModal" style="width:34px;height:34px;">&#10005;</button>
       </div>
       <input type="hidden" id="docEditId" />
@@ -1300,7 +1603,13 @@
       <div class="form-hint" id="docNumHint">No renombra tu archivo real en Google Drive.</div>
       <div class="form-field">
         <label for="docDesc">Descripción breve (opcional)</label>
-        <textarea id="docDesc" placeholder="Resumen o palabras clave del contenido (también sirve para el buscador)..."></textarea>
+        <textarea id="docDesc" placeholder="Resumen, edición o palabras clave (también sirve para el buscador)..."></textarea>
+      </div>
+      <div class="form-field" id="docLibroMatsWrap" style="display:none;">
+        <label>Materias a las que pertenece este libro</label>
+        <input type="text" id="docMatFilter" placeholder="Filtrar materia..." autocomplete="off" />
+        <div class="mat-check-box" id="docMatChecks"></div>
+        <div class="form-hint">También puedes crear subcarpetas con el nombre de cada materia dentro de <code>00_Libros</code> en Drive.</div>
       </div>
       <div class="form-actions">
         <button type="button" class="btn-secondary" id="btnCancelDoc">Cancelar</button>
@@ -1351,7 +1660,7 @@
     </form>
   </div>
 
-  <!-- Modal Recursos de Materia (NotebookLM + Drive compartido / Campus) -->
+  <!-- Modal Recursos de Materia -->
   <div class="form-modal" id="matLinksModal">
     <form class="form-card" id="matLinksForm">
       <div class="form-head">
@@ -1378,7 +1687,7 @@
   <script>
     const API_URL    = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
     const KEY_STORE  = "boveda_med_key_v1";
-    const DATA_STORE = "boveda_med_cache_v4";
+    const DATA_STORE = "boveda_med_cache_v5";
 
     let DATA = [];
     let LIBROS_GEN = [];
@@ -1387,23 +1696,26 @@
     let FAVORITES = new Set();
     let quickNumDraft = {};
     let styleSelectedColor = "";
+    let styleSelectedPattern = "clasico";
+    let styleEmojiCat = "Anatomía";
+    let docSelectedMats = new Set();
 
     let view = {
       mode: "home",    // home | favs | books | all | detail
       periodo: "",
       matId: null,
       matCat: "",      // "" | PDF | Nota | Diapositivas | Audio | Enlace | Tabla | Otros
-      sub: "",         // ruta de unidad seleccionada en el desplegable
+      sub: "",         // ruta de unidad seleccionada
       filterMat: "",   // materia seleccionada en Libros / Favoritos / Todos
-      sort: "recent",  // number | unit | recent | name | materia
-      quickNum: false
+      quickNum: false,
+      allExpanded: false
     };
 
     const $ = (id) => document.getElementById(id);
 
     const CAT_META = {
       "":           { emoji: "\u{1F4C2}", label: "Todo",               full: "Todos los archivos" },
-      PDF:          { emoji: "\u{1F4D5}", label: "PDF",                full: "PDFs / Libros" },
+      PDF:          { emoji: "\u{1F4D5}", label: "PDF",                full: "PDFs" },
       Nota:         { emoji: "\u{1F4DD}", label: "Nota",               full: "Mis Notas" },
       Diapositivas: { emoji: "\u{1F5BC}\u{FE0F}", label: "Diapos",     full: "Diapositivas / Fotos" },
       Audio:        { emoji: "\u{1F3A7}", label: "Audio",              full: "Audios" },
@@ -1413,24 +1725,46 @@
     };
 
     const COVER_PALETTES = [
-      "#881337",
-      "#1e3a5f",
-      "#115e59",
-      "#6b21a8",
-      "#9a3412",
-      "#1d4ed8",
-      "#3f6212",
-      "#9d174d",
-      "#854d0e",
-      "#334155"
+      "#881337", "#9d174d", "#7f1d1d", "#9a3412",
+      "#92400e", "#854d0e", "#3f6212", "#166534",
+      "#115e59", "#155e75", "#1e3a5f", "#1d4ed8",
+      "#3730a3", "#581c87", "#6b21a8", "#334155"
     ];
 
-    const QUICK_EMOJIS = [
-      "\u{1FA7A}", "\u{1FAC0}", "\u{1F9E0}", "\u{1FAC1}", "\u{1F48A}",
-      "\u{1F441}\u{FE0F}", "\u{1F9EC}", "\u{1F9B4}", "\u{1F52C}", "\u{1FA79}",
-      "\u{1F691}", "\u{1F34E}", "\u{1F476}", "\u{2696}\u{FE0F}", "\u{1F3E5}",
-      "\u{1FA78}", "\u{1F9A0}", "\u{1F9EA}", "\u{1F4DA}", "\u{1F9B7}"
+    const COVER_PATTERNS = [
+      { id: "clasico",    label: "Clásico" },
+      { id: "cuadricula", label: "Cuadrícula" },
+      { id: "diagonal",   label: "Diagonal" },
+      { id: "liso",       label: "Liso" }
     ];
+
+    // Todos estrictamente Unicode <= 12.0 (cero cuadros rotos en Windows 10 y Android)
+    const EMOJI_BANK = {
+      "Anatomía": [
+        "\u{1F9E0}", "\u{2764}\u{FE0F}", "\u{1F493}", "\u{1F494}", "\u{1F441}\u{FE0F}", "\u{1F440}",
+        "\u{1F442}", "\u{1F443}", "\u{1F444}", "\u{1F445}", "\u{1F9B7}", "\u{1F9B4}",
+        "\u{1FA78}", "\u{1F4AA}", "\u{1F9B5}", "\u{1F9B6}", "\u{1F590}\u{FE0F}", "\u{1F930}",
+        "\u{1F476}", "\u{1F9D2}", "\u{1F474}", "\u{1F9EC}"
+      ],
+      "Clínica": [
+        "\u{1FA7A}", "\u{1F48A}", "\u{1F489}", "\u{1FA79}", "\u{1F321}\u{FE0F}", "\u{1F3E5}",
+        "\u{1F691}", "\u{2695}\u{FE0F}", "\u{267F}", "\u{1F6CF}\u{FE0F}", "\u{1F9FC}", "\u{1F637}",
+        "\u{1F912}", "\u{1F915}", "\u{1F922}", "\u{1F927}", "\u{1F976}", "\u{1F975}",
+        "\u{1F634}", "\u{1F4A8}"
+      ],
+      "Ciencia": [
+        "\u{1F52C}", "\u{1F9EA}", "\u{1F9EB}", "\u{1F9A0}", "\u{2697}\u{FE0F}", "\u{269B}\u{FE0F}",
+        "\u{26A1}", "\u{1F4A7}", "\u{1F525}", "\u{2744}\u{FE0F}", "\u{1F34E}", "\u{1F957}",
+        "\u{1F951}", "\u{1F966}", "\u{1F95B}", "\u{1F33F}", "\u{1F344}", "\u{1F40D}",
+        "\u{1F41D}", "\u{1F401}"
+      ],
+      "Estudio": [
+        "\u{2696}\u{FE0F}", "\u{1F4DA}", "\u{1F4D6}", "\u{1F4D3}", "\u{1F4DD}", "\u{1F4CB}",
+        "\u{1F4CA}", "\u{1F4C8}", "\u{1F5C2}\u{FE0F}", "\u{1F393}", "\u{1F3DB}\u{FE0F}", "\u{1F30D}",
+        "\u{1F4A1}", "\u{1F3AF}", "\u{1F6E1}\u{FE0F}", "\u{1F9ED}", "\u{23F1}\u{FE0F}", "\u{1F50D}",
+        "\u{2B50}", "\u{1F4CC}"
+      ]
+    };
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -1442,6 +1776,16 @@
     }
 
     function pretty(s) { return String(s || "").replace(/_/g, " "); }
+
+    function normKey(s) {
+      return String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
 
     function nombreMateriaVisible(m) {
       return (m && m.estilo && m.estilo.alias && m.estilo.alias.trim())
@@ -1478,17 +1822,21 @@
       return colorToGradient(hex);
     }
 
+    function getMateriaPattern(m) {
+      return (m.estilo && m.estilo.patron) ? m.estilo.patron : "clasico";
+    }
+
     function getDefaultMateriaIcon(nombre) {
-      const n = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const n = normKey(nombre);
       if (n.includes("farmaco")) return "\u{1F48A}";
       if (n.includes("oftalmo") || n.includes("ojo")) return "\u{1F441}\u{FE0F}";
       if (n.includes("urgencia") || n.includes("atls") || n.includes("emergencia")) return "\u{1F691}";
-      if (n.includes("cardio") || n.includes("corazon")) return "\u{1FAC0}";
+      if (n.includes("cardio") || n.includes("corazon")) return "\u{2764}\u{FE0F}";
       if (n.includes("neuro") || n.includes("cerebro")) return "\u{1F9E0}";
       if (n.includes("dermato") || n.includes("piel")) return "\u{1FA79}";
       if (n.includes("histo") || n.includes("pato") || n.includes("micro") || n.includes("lab")) return "\u{1F52C}";
       if (n.includes("anato") || n.includes("trauma") || n.includes("osteo")) return "\u{1F9B4}";
-      if (n.includes("neumo") || n.includes("pulmon") || n.includes("respirat")) return "\u{1FAC1}";
+      if (n.includes("neumo") || n.includes("pulmon") || n.includes("respirat")) return "\u{1F4A8}";
       if (n.includes("hemato") || n.includes("inmuno") || n.includes("sangre")) return "\u{1FA78}";
       if (n.includes("genetica") || n.includes("bioquim") || n.includes("molecular")) return "\u{1F9EC}";
       if (n.includes("nutri")) return "\u{1F34E}";
@@ -1545,6 +1893,16 @@
       showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    async function fetchConTimeout(url, options, ms) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms || 15000);
+      try {
+        return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function detectarTipoEnlace(url) {
       const u = String(url || "").toLowerCase();
       if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
@@ -1568,8 +1926,43 @@
       return cat || "Otros";
     }
 
-    function obtenerTodosLosLibros() {
-      return ALL_FILES.filter(f => f.esLibroGeneral || f.categoria === "PDF");
+    /* ---------- RESOLUCIÓN DE MATERIAS PARA LIBROS DE 00_Libros ---------- */
+    function obtenerMateriasUnicasBoveda() {
+      const map = new Map();
+      DATA.forEach(m => {
+        const label = nombreMateriaVisible(m);
+        const k = normKey(label);
+        if (!map.has(k)) {
+          map.set(k, { key: k, label: label, rawNames: new Set([normKey(m.materia), k]) });
+        } else {
+          map.get(k).rawNames.add(normKey(m.materia));
+        }
+      });
+      return [...map.values()].sort((a, b) => cmpNatural(a.label, b.label));
+    }
+
+    function obtenerEtiquetasMateriaLibro(f) {
+      const matsBoveda = obtenerMateriasUnicasBoveda();
+      const result = [];
+      const seen = new Set();
+
+      const candidatos = [];
+      if (Array.isArray(f.materiasLibro)) candidatos.push(...f.materiasLibro);
+      if (f.carpetaLibro) candidatos.push(f.carpetaLibro);
+
+      candidatos.forEach(raw => {
+        const nk = normKey(raw);
+        if (!nk) return;
+        const match = matsBoveda.find(m => m.rawNames.has(nk));
+        const finalLabel = match ? match.label : pretty(raw);
+        const finalKey = normKey(finalLabel);
+        if (!seen.has(finalKey)) {
+          seen.add(finalKey);
+          result.push({ key: finalKey, label: finalLabel });
+        }
+      });
+
+      return result;
     }
 
     function guardarCacheLocal(actualizado) {
@@ -1596,7 +1989,7 @@
       $("cntMaterias").textContent = DATA.length;
       $("cntTotal").textContent = ALL_FILES.length;
       $("cntFavs").textContent = ALL_FILES.filter(f => FAVORITES.has(f.fid)).length;
-      $("cntBooks").textContent = obtenerTodosLosLibros().length;
+      $("cntBooks").textContent = LIBROS_GEN.length;
       $("topStats").textContent = DATA.length + " materias · " + ALL_FILES.length + " elementos";
     }
 
@@ -1620,8 +2013,8 @@
       LIBROS_GEN.forEach((f) => {
         const fid = String(f.id || ("lg_" + (++seq)));
         f.fid = fid;
-        f.materia = "Biblioteca General";
-        f.materiaVisible = "Biblioteca General";
+        f.materia = f.carpetaLibro || "Biblioteca de Libros";
+        f.materiaVisible = f.carpetaLibro ? pretty(f.carpetaLibro) : "Biblioteca de Libros";
         f.periodo = "00_Libros";
         f.matId = -1;
         f.esLibroGeneral = true;
@@ -1644,7 +2037,7 @@
         materia: m.materia || "Sin nombre",
         notebooklm: m.notebooklm || "",
         externo: m.externo || "",
-        estilo: Object.assign({ color: "", icono: "", alias: "", subtitulo: "", fijada: false }, m.estilo || {}),
+        estilo: Object.assign({ color: "", icono: "", alias: "", subtitulo: "", patron: "clasico", estado: "", fijada: false }, m.estilo || {}),
         archivos: (Array.isArray(m.archivos) ? m.archivos : []).map(a => Object.assign({}, a, {
           categoria: normalizarCategoria(a.categoria),
           unidad: a.unidad || ((a.subcarpeta && !/^0[1-5]_/.test(a.subcarpeta)) ? a.subcarpeta : "General"),
@@ -1659,6 +2052,8 @@
       LIBROS_GEN = rawLib.map(a => Object.assign({}, a, {
         categoria: normalizarCategoria(a.categoria || "PDF"),
         unidad: a.unidad || "General",
+        carpetaLibro: a.carpetaLibro || "",
+        materiasLibro: Array.isArray(a.materiasLibro) ? a.materiasLibro : [],
         numero: a.numero || "",
         numeroManual: a.numeroManual || "",
         numeroAuto: a.numeroAuto || "",
@@ -1685,12 +2080,12 @@
     async function apiPost(payload) {
       const key = localStorage.getItem(KEY_STORE) || "";
       if (!key) throw new Error("Sin clave de acceso");
-      const res = await fetch(API_URL, {
+      const res = await fetchConTimeout(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(Object.assign({ key: key }, payload)),
         redirect: "follow"
-      });
+      }, 15000);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const json = await res.json();
       if (!json || json.ok === false) throw new Error((json && json.error) || "Error al guardar");
@@ -1704,7 +2099,7 @@
       $("btnSync").classList.add("spinning");
       try {
         const url = API_URL + "?key=" + encodeURIComponent(key) + (forzar ? "&refresh=1" : "");
-        const res = await fetch(url, { method: "GET", redirect: "follow" });
+        const res = await fetchConTimeout(url, { method: "GET", redirect: "follow" }, 15000);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
 
@@ -1726,10 +2121,11 @@
         if (forzar) showToast("Biblioteca actualizada desde Drive");
         return true;
       } catch (err) {
+        const msg = err.name === "AbortError" ? "Tiempo de espera agotado" : err.message;
         if (!DATA.length) {
-          $("content").innerHTML = `<div class="empty">No se pudo conectar con Google Drive (${esc(err.message)}). Revisa tu conexión y toca ↻.</div>`;
+          $("content").innerHTML = `<div class="empty">No se pudo conectar con Google Drive (${esc(msg)}). Revisa tus datos o Wi-Fi y toca &#8635;.</div>`;
         } else {
-          showToast("Sin conexión · mostrando copia guardada");
+          showToast("Red lenta o sin conexión · mostrando copia guardada");
         }
         return false;
       } finally {
@@ -1755,86 +2151,87 @@
       });
     }
 
-    /* ---------- ÁRBOL JERÁRQUICO DE UNIDADES PARA EL DESPLEGABLE ---------- */
-    function construirOpcionesUnidades(files) {
-      const rootNode = { children: new Map(), count: 0 };
-      let generalCount = 0;
+    /* ---------- ÁRBOL JERÁRQUICO REAL DE UNIDADES ---------- */
+    function construirArbolUnidades(files) {
+      const root = { name: "", path: "", children: new Map(), files: [], total: 0 };
+      const generalFiles = [];
 
       files.forEach(f => {
         const uni = (f.unidad || "General").trim();
         if (!uni || uni === "General") {
-          generalCount++;
+          generalFiles.push(f);
           return;
         }
         const parts = uni.split(" / ").map(x => x.trim()).filter(Boolean);
-        let cur = rootNode;
+        let cur = root;
         let pathAcc = "";
         parts.forEach(part => {
           pathAcc = pathAcc ? (pathAcc + " / " + part) : part;
           if (!cur.children.has(part)) {
-            cur.children.set(part, { name: part, path: pathAcc, count: 0, children: new Map() });
+            cur.children.set(part, { name: part, path: pathAcc, children: new Map(), files: [], total: 0 });
           }
           cur = cur.children.get(part);
-          cur.count++;
+          cur.total++;
         });
+        cur.files.push(f);
       });
 
+      return { root: root, generalFiles: generalFiles };
+    }
+
+    function aplanarOpcionesArbol(treeObj) {
       const options = [];
       function walk(node, depth) {
-        const sortedChildren = [...node.children.values()].sort((a, b) => cmpNatural(a.name, b.name));
-        sortedChildren.forEach(ch => {
-          const indent = depth === 0 ? "" : ("\u00A0\u00A0".repeat(depth) + "\u21B3 ");
+        const kids = [...node.children.values()].sort((a, b) => cmpNatural(a.name, b.name));
+        kids.forEach(ch => {
           options.push({
             value: ch.path,
-            label: indent + pretty(ch.name) + " (" + ch.count + ")"
+            name: pretty(ch.name),
+            count: ch.total,
+            depth: depth
           });
           walk(ch, depth + 1);
         });
       }
-      walk(rootNode, 0);
-
-      if (generalCount > 0 && options.length > 0) {
-        options.push({ value: "General", label: "General (" + generalCount + ")" });
+      walk(treeObj.root, 0);
+      if (treeObj.generalFiles.length > 0 && options.length > 0) {
+        options.push({
+          value: "General",
+          name: "General",
+          count: treeObj.generalFiles.length,
+          depth: 0
+        });
       }
       return options;
     }
 
-    function filtrarPorUnidad(files, subSeleccionada) {
-      if (!subSeleccionada) return files;
-      if (subSeleccionada === "General") {
-        return files.filter(f => !f.unidad || f.unidad === "General");
+    function buscarNodoEnArbol(root, targetPath) {
+      const parts = targetPath.split(" / ").map(x => x.trim()).filter(Boolean);
+      let cur = root;
+      for (const p of parts) {
+        if (!cur.children.has(p)) return null;
+        cur = cur.children.get(p);
       }
-      const pref = subSeleccionada + " / ";
-      return files.filter(f => f.unidad === subSeleccionada || (f.unidad && f.unidad.startsWith(pref)));
-    }
-
-    function ordenarLista(files) {
-      const list = files.slice();
-      if (view.sort === "number" || view.sort === "unit") {
-        list.sort(compararNumeroNatural);
-      } else if (view.sort === "name") {
-        list.sort((a, b) => cmpNatural(tituloVisible(a), tituloVisible(b)));
-      } else if (view.sort === "materia") {
-        list.sort((a, b) => cmpNatural(a.materiaVisible || pretty(a.materia), b.materiaVisible || pretty(b.materia)) || compararNumeroNatural(a, b));
-      } else {
-        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || cmpNatural(tituloVisible(a), tituloVisible(b)));
-      }
-      return list;
+      return cur;
     }
 
     function renderBookCard(m) {
       const icon = getMateriaIcon(m);
       const grad = getMateriaGradient(m);
+      const pat = getMateriaPattern(m);
       const visName = nombreMateriaVisible(m);
       const sub = (m.estilo && m.estilo.subtitulo) ? m.estilo.subtitulo : "";
+      const estado = (m.estilo && m.estilo.estado) ? m.estilo.estado : "";
       const fijada = !!(m.estilo && m.estilo.fijada);
       const count = m.archivos.length;
+      const topBadge = estado || pretty(m.periodo);
+
       return `
         <article class="book-card" data-open-mat="${m.id}">
-          <div class="book-cover" style="background:${grad};">
+          <div class="book-cover pat-${esc(pat)}" style="background:${grad};">
             <div class="cover-top">
               <div class="cover-ico">${esc(icon)}</div>
-              <span class="cover-sem">${fijada ? "&#128204; " : ""}${esc(pretty(m.periodo))}</span>
+              <span class="cover-sem">${fijada ? "&#128204; " : ""}${esc(topBadge)}</span>
             </div>
             <div class="cover-bottom">
               <div class="cover-title">${esc(visName)}</div>
@@ -1867,14 +2264,14 @@
       return "";
     }
 
-    function renderFileRow(f, showMateria) {
+    function renderFileRow(f, showMateria, showBookChips) {
       const isLink = f.categoria === "Enlace";
       const isFav = FAVORITES.has(f.fid);
       const tagLabel = (CAT_META[f.categoria] && CAT_META[f.categoria].label) || f.categoria;
       const displayTitle = tituloVisible(f);
       const subParts = [];
-      if (showMateria) subParts.push(f.materiaVisible || pretty(f.materia));
-      if (f.unidad && f.unidad !== "General") subParts.push(pretty(f.unidad));
+      if (showMateria && !f.esLibroGeneral) subParts.push(f.materiaVisible || pretty(f.materia));
+      if (f.unidad && f.unidad !== "General" && showMateria) subParts.push(pretty(f.unidad));
       if (f.fecha) subParts.push(f.fecha);
 
       const numHtml = renderNumeroControl(f);
@@ -1910,6 +2307,14 @@
         `;
       }
 
+      let chipsHtml = "";
+      if (showBookChips && f.esLibroGeneral) {
+        const tags = obtenerEtiquetasMateriaLibro(f);
+        if (tags.length) {
+          chipsHtml = `<div class="book-mat-chips">${tags.map(t => `<span class="book-mat-chip">${esc(t.label)}</span>`).join("")}</div>`;
+        }
+      }
+
       return `
         <div class="file-row">
           <div class="file-left-wrap">
@@ -1919,13 +2324,14 @@
               <div class="file-text">
                 <div class="file-name">${esc(displayTitle)}</div>
                 ${f.descripcion ? `<div class="file-desc">${esc(f.descripcion)}</div>` : ""}
+                ${chipsHtml}
                 <div class="file-sub">${esc(subParts.join(" · "))}</div>
               </div>
             </div>
           </div>
           <div class="file-right">
             <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${esc(f.fid)}" title="${isFav ? "Quitar de favoritos" : "Guardar en favoritos"}">${isFav ? "&#9733;" : "&#9734;"}</button>
-            <button class="sub-tab" data-edit-doc="${esc(f.fid)}" title="Editar número, título o descripción">&#9998;</button>
+            <button class="sub-tab" data-edit-doc="${esc(f.fid)}" title="${f.esLibroGeneral ? "Editar libro o asignar materias" : "Editar número, título o descripción"}">&#9998;</button>
             <button class="sub-tab" data-preview="${esc(f.fid)}">Ver</button>
             <a class="sub-tab" href="${esc(f.url)}" target="_blank" rel="noopener" title="Abrir en Google Drive">&#8599;</a>
           </div>
@@ -1933,54 +2339,113 @@
       `;
     }
 
-    function renderListaOAgrupada(files, showMateria) {
-      if (!files.length) return `<div class="empty">No hay elementos en esta vista.</div>`;
-      const sorted = ordenarLista(files);
+    /* ---------- RENDER RECURSIVO DEL ÁRBOL DE UNIDADES ---------- */
+    function renderNodoUnidad(node, depth, openByDefault) {
+      const lvlClass = "unit-lvl-" + Math.min(depth, 2);
+      const kids = [...node.children.values()].sort((a, b) => cmpNatural(a.name, b.name));
+      const directFiles = node.files.slice().sort(compararNumeroNatural);
+      const isOpen = openByDefault || view.allExpanded || view.quickNum;
 
-      if (view.sort !== "unit") {
-        return `<div class="file-list">${sorted.map(f => renderFileRow(f, showMateria)).join("")}</div>`;
+      const bodyParts = [];
+      if (kids.length) {
+        bodyParts.push(kids.map(k => renderNodoUnidad(k, depth + 1, false)).join(""));
+      }
+      if (directFiles.length) {
+        bodyParts.push(`<div class="file-list">${directFiles.map(f => renderFileRow(f, false, false)).join("")}</div>`);
       }
 
-      const grupos = new Map();
-      sorted.forEach(f => {
-        const key = showMateria
-          ? ((f.materiaVisible || pretty(f.materia)) + " · " + pretty(f.unidad || "General"))
-          : pretty(f.unidad || "General");
-        if (!grupos.has(key)) grupos.set(key, []);
-        grupos.get(key).push(f);
-      });
+      return `
+        <details class="unit-group ${lvlClass}" ${isOpen ? "open" : ""}>
+          <summary>
+            <span class="unit-sum-left">
+              <span class="unit-chevron">&#9656;</span>
+              <span class="unit-title-txt">${esc(pretty(node.name))}</span>
+            </span>
+            <span class="unit-count">${node.total}</span>
+          </summary>
+          <div class="unit-group-body">
+            ${bodyParts.join("")}
+          </div>
+        </details>
+      `;
+    }
 
-      const keys = [...grupos.keys()].sort((a, b) => {
-        if (a.endsWith("General") && !b.endsWith("General")) return 1;
-        if (!a.endsWith("General") && b.endsWith("General")) return -1;
-        return cmpNatural(a, b);
-      });
+    function renderArbolMateria(filesByCat) {
+      if (!filesByCat.length) return `<div class="empty">No hay elementos en esta sección.</div>`;
 
-      return keys.map(k => {
-        const arr = grupos.get(k).slice().sort(compararNumeroNatural);
-        return `
-          <details class="unit-group" open>
+      const treeObj = construirArbolUnidades(filesByCat);
+      const topKids = [...treeObj.root.children.values()].sort((a, b) => cmpNatural(a.name, b.name));
+      const genFiles = treeObj.generalFiles.slice().sort(compararNumeroNatural);
+
+      // Si hay filtro de sección seleccionado
+      if (view.sub) {
+        if (view.sub === "General") {
+          return `<div class="file-list">${genFiles.map(f => renderFileRow(f, false, false)).join("")}</div>`;
+        }
+        const targetNode = buscarNodoEnArbol(treeObj.root, view.sub);
+        if (targetNode) {
+          return `<div class="unit-tree">${renderNodoUnidad(targetNode, 0, true)}</div>`;
+        }
+      }
+
+      // Si solo hay archivos en General (sin subcarpetas), mostrarlos directo
+      if (!topKids.length) {
+        return `<div class="file-list">${genFiles.map(f => renderFileRow(f, false, false)).join("")}</div>`;
+      }
+
+      // Varias unidades: inician plegadas (de general a específico) igual que en tu captura
+      const autoOpenSingle = topKids.length === 1 && !genFiles.length;
+      let html = `<div class="unit-tree">`;
+      html += topKids.map(k => renderNodoUnidad(k, 0, autoOpenSingle)).join("");
+      if (genFiles.length) {
+        const openGen = view.allExpanded || view.quickNum;
+        html += `
+          <details class="unit-group unit-lvl-0" ${openGen ? "open" : ""}>
             <summary>
-              <span>${esc(k)}</span>
-              <span class="unit-count">${arr.length}</span>
+              <span class="unit-sum-left">
+                <span class="unit-chevron">&#9656;</span>
+                <span class="unit-title-txt">General</span>
+              </span>
+              <span class="unit-count">${genFiles.length}</span>
             </summary>
             <div class="unit-group-body">
-              ${arr.map(f => renderFileRow(f, false)).join("")}
+              <div class="file-list">${genFiles.map(f => renderFileRow(f, false, false)).join("")}</div>
             </div>
           </details>
         `;
-      }).join("");
+      }
+      html += `</div>`;
+      return html;
     }
 
-    function renderSortSelect(includeMateria) {
+    function renderSelectorSeccionVisual(options, totalCount) {
+      if (!options.length) return "";
+      const activeOpt = options.find(o => o.value === view.sub);
+      const btnText = activeOpt ? ("Sección: " + activeOpt.name) : ("Sección: Todas (" + totalCount + ")");
+
       return `
-        <select class="ctrl-select" id="selSort" title="Orden y vista">
-          <option value="number" ${view.sort === "number" ? "selected" : ""}>Orden: Por Número</option>
-          <option value="unit" ${view.sort === "unit" ? "selected" : ""}>Vista: Por Unidad</option>
-          <option value="recent" ${view.sort === "recent" ? "selected" : ""}>Orden: Más recientes</option>
-          <option value="name" ${view.sort === "name" ? "selected" : ""}>Orden: Nombre (A–Z)</option>
-          ${includeMateria ? `<option value="materia" ${view.sort === "materia" ? "selected" : ""}>Orden: Por Materia</option>` : ""}
-        </select>
+        <div class="unit-picker-wrap">
+          <button type="button" class="unit-picker-btn" id="btnUnitPicker">
+            <span class="up-label">${esc(btnText)}</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="unit-picker-menu" id="unitPickerMenu">
+            <button type="button" class="up-opt all-opt ${!view.sub ? "active" : ""}" data-unit-pick="">
+              <span class="up-opt-name">Todas las secciones</span>
+              <span class="up-opt-cnt">${totalCount}</span>
+            </button>
+            ${options.map(o => {
+              const lvl = Math.min(o.depth, 2);
+              const pref = o.depth > 0 ? "\u21B3 " : "";
+              return `
+                <button type="button" class="up-opt lvl-${lvl} ${view.sub === o.value ? "active" : ""}" data-unit-pick="${esc(o.value)}">
+                  <span class="up-opt-name">${esc(pref + o.name)}</span>
+                  <span class="up-opt-cnt">${o.count}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
       `;
     }
 
@@ -1995,15 +2460,19 @@
         const mats = DATA.filter(m =>
           (nombreMateriaVisible(m) + " " + pretty(m.materia) + " " + pretty(m.periodo) + " " + (m.estilo.subtitulo || "")).toLowerCase().includes(term)
         );
-        const files = ALL_FILES.filter(f =>
-          f.nombre.toLowerCase().includes(term) ||
-          (f.alias || "").toLowerCase().includes(term) ||
-          (f.descripcion || "").toLowerCase().includes(term) ||
-          (f.numero || "").toLowerCase().includes(term) ||
-          (f.materiaVisible || pretty(f.materia)).toLowerCase().includes(term) ||
-          pretty(f.unidad || "").toLowerCase().includes(term) ||
-          f.categoria.toLowerCase().includes(term)
-        );
+        const files = ALL_FILES.filter(f => {
+          const libMats = f.esLibroGeneral ? obtenerEtiquetasMateriaLibro(f).map(t => t.label).join(" ") : "";
+          return (
+            f.nombre.toLowerCase().includes(term) ||
+            (f.alias || "").toLowerCase().includes(term) ||
+            (f.descripcion || "").toLowerCase().includes(term) ||
+            (f.numero || "").toLowerCase().includes(term) ||
+            (f.materiaVisible || pretty(f.materia)).toLowerCase().includes(term) ||
+            libMats.toLowerCase().includes(term) ||
+            pretty(f.unidad || "").toLowerCase().includes(term) ||
+            f.categoria.toLowerCase().includes(term)
+          );
+        });
         let html = `
           <section>
             <div class="sec-head">
@@ -2012,33 +2481,34 @@
             </div>
         `;
         if (mats.length) html += `<div class="book-grid" style="margin-bottom:22px;">${mats.map(renderBookCard).join("")}</div>`;
-        if (files.length) html += `<div class="file-list">${files.map(f => renderFileRow(f, true)).join("")}</div>`;
+        if (files.length) html += `<div class="file-list">${files.map(f => renderFileRow(f, true, f.esLibroGeneral)).join("")}</div>`;
         if (!mats.length && !files.length) html += `<div class="empty">No se encontraron materias ni archivos con ese término.</div>`;
         html += `</section>`;
         content.innerHTML = html;
         return;
       }
 
-      /* ---------- VISTA DETALLE DE MATERIA ---------- */
+      /* ---------- VISTA DETALLE DE MATERIA (SIEMPRE POR UNIDAD) ---------- */
       if (view.mode === "detail" && view.matId !== null) {
         const m = DATA.find(x => x.id === view.matId);
         if (!m) { view.mode = "home"; return render(); }
 
         const icon = getMateriaIcon(m);
         const grad = getMateriaGradient(m);
+        const pat = getMateriaPattern(m);
         const visName = nombreMateriaVisible(m);
         const subTitle = (m.estilo && m.estilo.subtitulo) ? m.estilo.subtitulo : "";
+        const estado = (m.estilo && m.estilo.estado) ? m.estilo.estado : "";
         const matFiles = ALL_FILES.filter(f => f.matId === m.id);
 
         const catsDisponibles = ["PDF", "Nota", "Diapositivas", "Audio", "Enlace", "Tabla", "Otros"]
           .filter(c => c === "Enlace" || matFiles.some(f => f.categoria === c));
 
         const filesByCat = view.matCat ? matFiles.filter(f => f.categoria === view.matCat) : matFiles;
-        const unitOptions = construirOpcionesUnidades(filesByCat);
+        const treeObj = construirArbolUnidades(filesByCat);
+        const unitOptions = aplanarOpcionesArbol(treeObj);
         const validPaths = new Set(unitOptions.map(o => o.value));
         if (view.sub && !validPaths.has(view.sub)) view.sub = "";
-
-        const files = filtrarPorUnidad(filesByCat, view.sub);
 
         const emojiTabsHtml = `
           <button class="emoji-tab ${!view.matCat ? "active" : ""}" data-mat-cat="" title="Todos los archivos (${matFiles.length})">
@@ -2053,14 +2523,8 @@
           }).join("")}
         `;
 
-        const unitSelectHtml = unitOptions.length > 0 ? `
-          <select class="ctrl-select" id="selUnit" title="Filtrar por sección o unidad">
-            <option value="">Sección: Todas (${filesByCat.length})</option>
-            ${unitOptions.map(o => `<option value="${esc(o.value)}" ${view.sub === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
-          </select>
-        ` : "";
-
-        const secInfoLabel = ((CAT_META[view.matCat] && CAT_META[view.matCat].full) || "Archivos") + " · " + files.length;
+        const secInfoLabel = ((CAT_META[view.matCat] && CAT_META[view.matCat].full) || "Archivos") + " · " + filesByCat.length;
+        const hasUnits = unitOptions.length > 0;
 
         const quickBarHtml = view.quickNum ? `
           <div class="quick-num-bar">
@@ -2078,8 +2542,11 @@
           <button class="back-btn" id="btnBack">&larr; Volver a la estantería</button>
 
           <section class="detail-hero">
-            <div class="book-cover detail-cover" id="coverQuickEdit" title="Clic para personalizar libreta" style="background:${grad};">
-              <div class="cover-top"><div class="cover-ico">${esc(icon)}</div></div>
+            <div class="book-cover detail-cover pat-${esc(pat)}" id="coverQuickEdit" title="Clic para personalizar libreta" style="background:${grad};">
+              <div class="cover-top">
+                <div class="cover-ico">${esc(icon)}</div>
+                ${estado ? `<span class="cover-sem">${esc(estado)}</span>` : ""}
+              </div>
               <div class="cover-bottom">
                 <div class="cover-title">${esc(visName)}</div>
                 ${subTitle ? `<div class="cover-sub">${esc(subTitle)}</div>` : ""}
@@ -2090,12 +2557,13 @@
                 <div>
                   <div class="detail-tags">
                     <span class="detail-sem">${esc(pretty(m.periodo))}</span>
+                    ${estado ? `<span class="detail-sem">${esc(estado)}</span>` : ""}
                     ${subTitle ? `<span class="detail-sub-pill">${esc(subTitle)}</span>` : ""}
                   </div>
                   <h1 class="detail-title">${esc(visName)}</h1>
                 </div>
                 <div class="edit-menu-wrap">
-                  <button class="btn-icon" id="btnMatEditMenu" title="Editar materia, accesos o numeración">&#9998;</button>
+                  <button class="btn-icon" id="btnMatEditMenu" title="Editar libreta, accesos o numeración">&#9998;</button>
                   <div class="edit-popover" id="matEditPopover">
                     <button class="edit-opt" id="optStyleMat"><span>&#127912;</span><span>Personalizar libreta</span></button>
                     <button class="edit-opt" id="optAccessMat"><span>&#128279;</span><span>Accesos de la materia</span></button>
@@ -2121,76 +2589,121 @@
                 ${view.sub ? `<button class="sub-tab" id="btnClearUnit" style="padding:3px 9px;font-size:0.74rem;">${esc(pretty(view.sub))} &times;</button>` : ""}
               </div>
               <div class="toolbar-controls">
-                ${unitSelectHtml}
-                ${renderSortSelect(false)}
+                ${renderSelectorSeccionVisual(unitOptions, filesByCat.length)}
+                ${hasUnits ? `<button type="button" class="sub-tab" id="btnToggleAllUnits">${view.allExpanded ? "Contraer todo" : "Expandir todo"}</button>` : ""}
               </div>
             </div>
             ${quickBarHtml}
-            ${renderListaOAgrupada(files, false)}
+            ${renderArbolMateria(filesByCat)}
           </section>
         `;
         return;
       }
 
-      /* ---------- VISTA LIBROS / FAVORITOS / TODOS ---------- */
-      if (view.mode === "books" || view.mode === "favs" || view.mode === "all") {
-        let baseFiles = ALL_FILES;
-        let title = "Todos los archivos";
-        if (view.mode === "books") {
-          baseFiles = obtenerTodosLosLibros();
-          title = "Libros";
-        } else if (view.mode === "favs") {
-          baseFiles = ALL_FILES.filter(f => FAVORITES.has(f.fid));
-          title = "Favoritos";
-        }
+      /* ---------- VISTA DEDICADA DE LIBROS (CARPETA 00_Libros) ---------- */
+      if (view.mode === "books") {
+        const matsBoveda = obtenerMateriasUnicasBoveda();
+        const extraMap = new Map();
+        const countByKey = new Map();
+        let sinMateriaCount = 0;
 
-        // Lista de materias disponibles para el desplegable
+        LIBROS_GEN.forEach(f => {
+          const tags = obtenerEtiquetasMateriaLibro(f);
+          if (!tags.length) {
+            sinMateriaCount++;
+          } else {
+            tags.forEach(t => {
+              countByKey.set(t.key, (countByKey.get(t.key) || 0) + 1);
+              if (!matsBoveda.some(m => m.key === t.key)) {
+                extraMap.set(t.key, t.label);
+              }
+            });
+          }
+        });
+
+        const opcionesMat = matsBoveda.map(m => ({
+          key: m.key,
+          label: m.label,
+          count: countByKey.get(m.key) || 0
+        }));
+        extraMap.forEach((label, key) => {
+          opcionesMat.push({ key: key, label: label, count: countByKey.get(key) || 0 });
+        });
+        opcionesMat.sort((a, b) => cmpNatural(a.label, b.label));
+
+        let filteredBooks = LIBROS_GEN;
+        if (view.filterMat === "__UNASSIGNED__") {
+          filteredBooks = LIBROS_GEN.filter(f => obtenerEtiquetasMateriaLibro(f).length === 0);
+        } else if (view.filterMat) {
+          filteredBooks = LIBROS_GEN.filter(f => obtenerEtiquetasMateriaLibro(f).some(t => t.key === view.filterMat));
+        }
+        filteredBooks = filteredBooks.slice().sort(compararNumeroNatural);
+
+        const matSelectHtml = `
+          <select class="ctrl-select" id="selFilterMat" title="Filtrar libros por materia">
+            <option value="">Materia: Todas (${LIBROS_GEN.length})</option>
+            ${opcionesMat.map(m => `<option value="${esc(m.key)}" ${view.filterMat === m.key ? "selected" : ""}>${esc(m.label)} (${m.count})</option>`).join("")}
+            ${sinMateriaCount ? `<option value="__UNASSIGNED__" ${view.filterMat === "__UNASSIGNED__" ? "selected" : ""}>Sin materia asignada (${sinMateriaCount})</option>` : ""}
+          </select>
+        `;
+
+        content.innerHTML = `
+          <section>
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-title">Biblioteca de Libros</h2>
+                <span class="sec-sub">${filteredBooks.length} ${filteredBooks.length === 1 ? "libro" : "libros"} en carpeta 00_Libros</span>
+              </div>
+              <div class="toolbar-controls">
+                ${matSelectHtml}
+              </div>
+            </div>
+            ${!LIBROS_GEN.length
+              ? `<div class="empty">
+                   <strong>Tu biblioteca independiente de libros está lista.</strong><br><br>
+                   Crea una carpeta llamada <code>00_Libros</code> en la raíz de <code>Boveda_Medicina</code> en Google Drive y sube ahí todos tus libros.<br>
+                   Puedes organizarlos en subcarpetas por materia (ej. <code>00_Libros/Cardiología</code>) o dejarlos sueltos y asignarles una o varias materias con el botón <strong>&#9998;</strong>.
+                 </div>`
+              : (filteredBooks.length
+                  ? `<div class="file-list">${filteredBooks.map(f => renderFileRow(f, false, true)).join("")}</div>`
+                  : `<div class="empty">Aún no hay libros asignados a esta materia. Toca <strong>&#9998;</strong> en cualquier libro para vincularlo.</div>`)
+            }
+          </section>
+        `;
+        return;
+      }
+
+      /* ---------- VISTA FAVORITOS / TODOS ---------- */
+      if (view.mode === "favs" || view.mode === "all") {
+        const baseFiles = view.mode === "favs"
+          ? ALL_FILES.filter(f => FAVORITES.has(f.fid))
+          : ALL_FILES;
+        const title = view.mode === "favs" ? "Favoritos" : "Todos los archivos";
+
         const matMap = new Map();
         baseFiles.forEach(f => {
-          const key = f.esLibroGeneral ? "__GENERAL__" : (f.periodo + "/" + f.materia);
+          const key = f.esLibroGeneral ? "__LIBROS__" : (f.periodo + "/" + f.materia);
           if (!matMap.has(key)) {
             matMap.set(key, {
               key: key,
-              label: f.esLibroGeneral ? "Biblioteca General (00_Libros)" : (f.materiaVisible || pretty(f.materia)),
-              count: 0,
-              isGen: !!f.esLibroGeneral
+              label: f.esLibroGeneral ? "Biblioteca de Libros (00_Libros)" : (f.materiaVisible || pretty(f.materia)),
+              count: 0
             });
           }
           matMap.get(key).count++;
         });
-        const matList = [...matMap.values()].sort((a, b) => {
-          if (a.isGen && !b.isGen) return -1;
-          if (!a.isGen && b.isGen) return 1;
-          return cmpNatural(a.label, b.label);
-        });
-
+        const matList = [...matMap.values()].sort((a, b) => cmpNatural(a.label, b.label));
         if (view.filterMat && !matMap.has(view.filterMat)) view.filterMat = "";
-        const filesByMat = view.filterMat
-          ? baseFiles.filter(f => (f.esLibroGeneral ? "__GENERAL__" : (f.periodo + "/" + f.materia)) === view.filterMat)
-          : baseFiles;
 
-        let unitOptions = [];
-        let files = filesByMat;
-        if (view.filterMat) {
-          unitOptions = construirOpcionesUnidades(filesByMat);
-          const validP = new Set(unitOptions.map(o => o.value));
-          if (view.sub && !validP.has(view.sub)) view.sub = "";
-          files = filtrarPorUnidad(filesByMat, view.sub);
-        } else {
-          view.sub = "";
-        }
+        const files = (view.filterMat
+          ? baseFiles.filter(f => (f.esLibroGeneral ? "__LIBROS__" : (f.periodo + "/" + f.materia)) === view.filterMat)
+          : baseFiles
+        ).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0) || compararNumeroNatural(a, b));
 
         const matSelectHtml = matList.length > 1 ? `
           <select class="ctrl-select" id="selFilterMat" title="Filtrar por materia">
             <option value="">Materia: Todas (${baseFiles.length})</option>
             ${matList.map(m => `<option value="${esc(m.key)}" ${view.filterMat === m.key ? "selected" : ""}>${esc(m.label)} (${m.count})</option>`).join("")}
-          </select>
-        ` : "";
-
-        const unitSelectHtml = (view.filterMat && unitOptions.length > 0) ? `
-          <select class="ctrl-select" id="selUnit" title="Filtrar por unidad">
-            <option value="">Sección: Todas (${filesByMat.length})</option>
-            ${unitOptions.map(o => `<option value="${esc(o.value)}" ${view.sub === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
           </select>
         ` : "";
 
@@ -2203,11 +2716,12 @@
               </div>
               <div class="toolbar-controls">
                 ${matSelectHtml}
-                ${unitSelectHtml}
-                ${renderSortSelect(true)}
               </div>
             </div>
-            ${renderListaOAgrupada(files, !view.filterMat)}
+            ${files.length
+              ? `<div class="file-list">${files.map(f => renderFileRow(f, !view.filterMat, f.esLibroGeneral)).join("")}</div>`
+              : `<div class="empty">No hay elementos en esta vista.</div>`
+            }
           </section>
         `;
         return;
@@ -2219,8 +2733,7 @@
         .sort((a, b) => {
           const fa = a.estilo && a.estilo.fijada ? 1 : 0;
           const fb = b.estilo && b.estilo.fijada ? 1 : 0;
-          if (fa !== fb) return fb - fa;
-          return 0;
+          return fb - fa;
         });
 
       const recientes = ALL_FILES.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 6);
@@ -2306,7 +2819,7 @@
         try {
           await apiPost({ action: "save_favorites", favoritos: [...FAVORITES] });
         } catch (err) {
-          showToast("No se pudo sincronizar favoritos: " + err.message);
+          showToast("No se pudo sincronizar favoritos");
         }
       }, 450);
     }
@@ -2319,11 +2832,18 @@
       const icono = $("styleIcono").value.trim() || getDefaultMateriaIcon(m.materia);
       const titulo = $("styleAlias").value.trim() || pretty(m.materia);
       const sub = $("styleSub").value.trim();
+      const estado = $("styleEstado").value;
+      const fijada = $("styleFijada").checked;
 
-      $("stylePreviewCover").style.background = colorToGradient(color);
+      const cover = $("stylePreviewCover");
+      cover.style.background = colorToGradient(color);
+      cover.className = "book-cover style-preview-card pat-" + styleSelectedPattern;
       $("stylePreviewIco").textContent = icono;
       $("stylePreviewTitle").textContent = titulo;
       $("stylePreviewSub").textContent = sub;
+      const badgeEl = $("stylePreviewBadge");
+      const badgeTxt = (fijada ? "\u{1F4CC} " : "") + (estado || pretty(m.periodo));
+      badgeEl.textContent = badgeTxt;
     }
 
     function pintarControlesEstilo() {
@@ -2331,8 +2851,18 @@
         `<button type="button" class="swatch-btn ${styleSelectedColor === hex ? "active" : ""}" data-swatch="${hex}" style="background:${hex};" title="${hex}"></button>`
       ).join("") + `<input type="color" class="color-picker-native" id="styleColorFree" value="${styleSelectedColor || "#881337"}" title="Elegir color libre" />`;
 
+      $("stylePatterns").innerHTML = COVER_PATTERNS.map(p =>
+        `<button type="button" class="sub-tab ${styleSelectedPattern === p.id ? "active" : ""}" data-pick-pat="${p.id}">${p.label}</button>`
+      ).join("");
+
+      const cats = Object.keys(EMOJI_BANK);
+      $("styleEmojiCats").innerHTML = cats.map(c =>
+        `<button type="button" class="sub-tab ${styleEmojiCat === c ? "active" : ""}" data-emoji-cat="${esc(c)}">${esc(c)}</button>`
+      ).join("");
+
       const curIco = $("styleIcono").value.trim();
-      $("styleEmojis").innerHTML = QUICK_EMOJIS.map(em =>
+      const emojis = EMOJI_BANK[styleEmojiCat] || EMOJI_BANK["Anatomía"];
+      $("styleEmojis").innerHTML = emojis.map(em =>
         `<button type="button" class="emoji-pick ${curIco === em ? "active" : ""}" data-pick-emoji="${em}">${em}</button>`
       ).join("");
     }
@@ -2341,8 +2871,10 @@
       const m = DATA.find(x => x.id === view.matId);
       if (!m) return;
       styleSelectedColor = (m.estilo && m.estilo.color) || "";
+      styleSelectedPattern = (m.estilo && m.estilo.patron) || "clasico";
       $("styleIcono").value = (m.estilo && m.estilo.icono) || "";
       $("styleAlias").value = (m.estilo && m.estilo.alias) || "";
+      $("styleEstado").value = (m.estilo && m.estilo.estado) || "";
       $("styleSub").value = (m.estilo && m.estilo.subtitulo) || "";
       $("styleFijada").checked = !!(m.estilo && m.estilo.fijada);
       pintarControlesEstilo();
@@ -2352,18 +2884,47 @@
 
     function cerrarModalEstilo() { $("styleModal").classList.remove("open"); }
 
-    /* ---------- MODAL DOCUMENTO ---------- */
+    /* ---------- MODAL DOCUMENTO / LIBRO ---------- */
+    function pintarChecksMateriasLibro() {
+      const q = ($("docMatFilter").value || "").trim().toLowerCase();
+      const mats = obtenerMateriasUnicasBoveda().filter(m => !q || m.label.toLowerCase().includes(q));
+      $("docMatChecks").innerHTML = mats.length
+        ? mats.map(m => {
+            const checked = docSelectedMats.has(m.label);
+            return `
+              <label class="mat-check-item">
+                <input type="checkbox" data-book-mat="${esc(m.label)}" ${checked ? "checked" : ""} />
+                <span>${esc(m.label)}</span>
+              </label>
+            `;
+          }).join("")
+        : `<div class="form-hint" style="padding:6px;">Sin coincidencias</div>`;
+    }
+
     function abrirModalDoc(fid) {
       const f = FILE_MAP[fid];
       if (!f) return;
       $("docEditId").value = f.fid;
+      $("docModalTitle").textContent = f.esLibroGeneral ? "Editar libro y materias" : "Editar documento";
       $("docOrigName").textContent = "Original en Drive: " + f.nombre;
       $("docNumero").value = f.numeroManual || "";
       $("docAlias").value = f.alias || "";
       $("docDesc").value = f.descripcion || "";
       $("docNumHint").textContent = f.numeroAuto
-        ? ("Número detectado automáticamente del archivo: " + f.numeroAuto + ". Escribe otro arriba si quieres cambiarlo (no renombra el archivo en Drive).")
+        ? ("Número detectado automáticamente: " + f.numeroAuto + ". Escribe otro arriba si quieres cambiarlo (no renombra el archivo en Drive).")
         : "Acepta enteros y subtemas (ej. 1, 1.1, 2). No renombra tu archivo real en Google Drive.";
+
+      if (f.esLibroGeneral) {
+        $("docLibroMatsWrap").style.display = "flex";
+        const actuales = obtenerEtiquetasMateriaLibro(f).map(t => t.label);
+        docSelectedMats = new Set(actuales);
+        $("docMatFilter").value = "";
+        pintarChecksMateriasLibro();
+      } else {
+        $("docLibroMatsWrap").style.display = "none";
+        docSelectedMats = new Set();
+      }
+
       $("docModal").classList.add("open");
       setTimeout(() => $("docNumero").focus(), 60);
     }
@@ -2425,9 +2986,11 @@
 
     function cerrarModalAccesosMateria() { $("matLinksModal").classList.remove("open"); }
 
-    function cerrarEditPopover() {
-      const p = $("matEditPopover");
-      if (p) p.classList.remove("open");
+    function cerrarPopovers() {
+      const p1 = $("matEditPopover");
+      if (p1) p1.classList.remove("open");
+      const p2 = $("unitPickerMenu");
+      if (p2) p2.classList.remove("open");
     }
 
     /* ---------- VISOR ---------- */
@@ -2488,7 +3051,6 @@
         });
         quickNumDraft = {};
         view.quickNum = false;
-        view.sort = "number";
         guardarCacheLocal();
         render();
         showToast("Numeración guardada en Drive");
@@ -2502,27 +3064,52 @@
     document.addEventListener("click", async (e) => {
       if (e.target.closest(".num-quick-input")) return;
 
-      // Menú desplegable del lápiz en la materia
+      // Botón lápiz de materia
       if (e.target.closest("#btnMatEditMenu")) {
         e.stopPropagation();
+        const up = $("unitPickerMenu");
+        if (up) up.classList.remove("open");
         const p = $("matEditPopover");
         if (p) p.classList.toggle("open");
         return;
       }
-      if (!e.target.closest("#matEditPopover")) {
-        cerrarEditPopover();
+
+      // Botón desplegable visual de Sección/Unidad
+      if (e.target.closest("#btnUnitPicker")) {
+        e.stopPropagation();
+        const ep = $("matEditPopover");
+        if (ep) ep.classList.remove("open");
+        const p = $("unitPickerMenu");
+        if (p) p.classList.toggle("open");
+        return;
+      }
+
+      const unitPick = e.target.closest("[data-unit-pick]");
+      if (unitPick) {
+        view.sub = unitPick.dataset.unitPick;
+        cerrarPopovers();
+        return render();
+      }
+
+      if (!e.target.closest("#matEditPopover") && !e.target.closest("#unitPickerMenu")) {
+        cerrarPopovers();
+      }
+
+      if (e.target.closest("#btnToggleAllUnits")) {
+        view.allExpanded = !view.allExpanded;
+        return render();
       }
 
       if (e.target.closest("#optStyleMat") || e.target.closest("#coverQuickEdit")) {
-        cerrarEditPopover();
+        cerrarPopovers();
         return abrirModalEstilo();
       }
       if (e.target.closest("#optAccessMat")) {
-        cerrarEditPopover();
+        cerrarPopovers();
         return abrirModalAccesosMateria();
       }
       if (e.target.closest("#optQuickNum")) {
-        cerrarEditPopover();
+        cerrarPopovers();
         view.quickNum = !view.quickNum;
         if (!view.quickNum) quickNumDraft = {};
         render();
@@ -2533,12 +3120,25 @@
         return;
       }
 
-      // Swatches y emojis del modal de libreta
+      // Controles del modal de libreta
       const sw = e.target.closest("[data-swatch]");
       if (sw) {
         styleSelectedColor = sw.dataset.swatch;
         pintarControlesEstilo();
         actualizarPreviewLibreta();
+        return;
+      }
+      const patBtn = e.target.closest("[data-pick-pat]");
+      if (patBtn) {
+        styleSelectedPattern = patBtn.dataset.pickPat;
+        pintarControlesEstilo();
+        actualizarPreviewLibreta();
+        return;
+      }
+      const eCat = e.target.closest("[data-emoji-cat]");
+      if (eCat) {
+        styleEmojiCat = eCat.dataset.emojiCat;
+        pintarControlesEstilo();
         return;
       }
       const emBtn = e.target.closest("[data-pick-emoji]");
@@ -2615,7 +3215,7 @@
         view.matId = Number(book.dataset.openMat);
         view.matCat = "";
         view.sub = "";
-        view.sort = "number";
+        view.allExpanded = false;
         view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
@@ -2625,7 +3225,7 @@
       }
 
       if (e.target.closest("#btnBack") || e.target.closest("#brandHome")) {
-        view.mode = "home"; view.periodo = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+        view.mode = "home"; view.periodo = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.allExpanded = false; view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
@@ -2649,6 +3249,7 @@
       if (matCatBtn) {
         view.matCat = matCatBtn.dataset.matCat;
         view.sub = "";
+        view.allExpanded = false;
         return render();
       }
 
@@ -2660,7 +3261,7 @@
         view.matCat = "";
         view.sub = "";
         view.filterMat = "";
-        view.sort = "recent";
+        view.allExpanded = false;
         view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
@@ -2676,6 +3277,7 @@
         view.matCat = "";
         view.sub = "";
         view.filterMat = "";
+        view.allExpanded = false;
         view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
@@ -2696,24 +3298,26 @@
       if (e.target && (e.target.id === "styleIcono" || e.target.id === "styleAlias" || e.target.id === "styleSub")) {
         actualizarPreviewLibreta();
       }
+      if (e.target && e.target.id === "docMatFilter") {
+        pintarChecksMateriasLibro();
+      }
     });
 
     document.addEventListener("change", (e) => {
-      if (e.target && e.target.id === "selSort") {
-        view.sort = e.target.value;
-        render();
-      }
-      if (e.target && e.target.id === "selUnit") {
-        view.sub = e.target.value;
-        render();
-      }
       if (e.target && e.target.id === "selFilterMat") {
         view.filterMat = e.target.value;
-        view.sub = "";
         render();
       }
       if (e.target && e.target.id === "lnkMateria") {
         actualizarSugerenciasUnidades(e.target.value);
+      }
+      if (e.target && (e.target.id === "styleEstado" || e.target.id === "styleFijada")) {
+        actualizarPreviewLibreta();
+      }
+      if (e.target && e.target.matches("[data-book-mat]")) {
+        const name = e.target.dataset.bookMat;
+        if (e.target.checked) docSelectedMats.add(name);
+        else docSelectedMats.delete(name);
       }
     });
 
@@ -2741,7 +3345,7 @@
         cerrarModalDoc();
         cerrarModalEnlace();
         cerrarModalAccesosMateria();
-        cerrarEditPopover();
+        cerrarPopovers();
         cerrarMenu();
       }
     });
@@ -2753,8 +3357,10 @@
 
     $("btnResetStyle").addEventListener("click", () => {
       styleSelectedColor = "";
+      styleSelectedPattern = "clasico";
       $("styleIcono").value = "";
       $("styleAlias").value = "";
+      $("styleEstado").value = "";
       $("styleSub").value = "";
       $("styleFijada").checked = false;
       pintarControlesEstilo();
@@ -2771,6 +3377,8 @@
         icono: $("styleIcono").value.trim(),
         alias: $("styleAlias").value.trim(),
         subtitulo: $("styleSub").value.trim(),
+        patron: styleSelectedPattern || "clasico",
+        estado: $("styleEstado").value,
         fijada: $("styleFijada").checked
       };
 
@@ -2797,7 +3405,7 @@
       }
     });
 
-    /* ---------- SUBMIT MODAL DOCUMENTO ---------- */
+    /* ---------- SUBMIT MODAL DOCUMENTO / LIBRO ---------- */
     $("btnCloseDocModal").addEventListener("click", cerrarModalDoc);
     $("btnCancelDoc").addEventListener("click", cerrarModalDoc);
     $("docModal").addEventListener("click", (e) => { if (e.target === $("docModal")) cerrarModalDoc(); });
@@ -2817,20 +3425,29 @@
 
       const alias = $("docAlias").value.trim();
       const desc = $("docDesc").value.trim();
+      const matsLibro = f.esLibroGeneral ? [...docSelectedMats] : undefined;
       const btn = $("btnSaveDoc");
       btn.disabled = true;
       btn.textContent = "Guardando…";
 
       try {
-        await apiPost({ action: "save_metadata", id: fid, numero: normNum, alias: alias, descripcion: desc });
+        await apiPost({
+          action: "save_metadata",
+          id: fid,
+          numero: normNum,
+          alias: alias,
+          descripcion: desc,
+          materiasLibro: matsLibro
+        });
         f.numeroManual = normNum;
         f.numero = normNum || f.numeroAuto || "";
         f.alias = alias;
         f.descripcion = desc;
+        if (f.esLibroGeneral) f.materiasLibro = matsLibro;
         cerrarModalDoc();
         guardarCacheLocal();
         render();
-        showToast("Documento actualizado");
+        showToast(f.esLibroGeneral ? "Libro actualizado" : "Documento actualizado");
       } catch (err) {
         showToast("Error: " + err.message);
       } finally {

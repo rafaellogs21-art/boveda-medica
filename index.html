@@ -317,7 +317,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     /* ---------- HERO ---------- */
@@ -379,7 +379,7 @@
       box-shadow: none;
     }
 
-    /* ---------- SECTIONS & TOOLBAR ---------- */
+    /* ---------- SECTIONS & COMPACT TOOLBAR ---------- */
     .sec-head {
       display: flex;
       flex-wrap: wrap;
@@ -399,26 +399,37 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+    .toolbar-info {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      margin-left: auto;
     }
     .ctrl-select {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 600;
       outline: none;
       cursor: pointer;
+      max-width: 270px;
+      text-overflow: ellipsis;
     }
-    .ctrl-select:focus { border-color: var(--primary); }
+    .ctrl-select:focus, .ctrl-select:hover { border-color: var(--primary); }
 
-    /* Barra de modo Numerar Rápido */
     .quick-num-bar {
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
@@ -547,12 +558,19 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .cover-bottom { z-index: 1; display: flex; flex-direction: column; gap: 3px; }
     .cover-title {
       font-size: 0.95rem;
       font-weight: 800;
       line-height: 1.24;
-      z-index: 1;
       text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    }
+    .cover-sub {
+      font-size: 0.69rem;
+      color: rgba(255,255,255,0.84);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .book-info { display: flex; flex-direction: column; gap: 4px; padding: 0 2px; }
@@ -568,7 +586,7 @@
       border-radius: 999px;
     }
 
-    /* ---------- DETAIL VIEW ---------- */
+    /* ---------- DETAIL VIEW (UNIFIED HEADER) ---------- */
     .back-btn {
       align-self: flex-start;
       border: 1px solid var(--border);
@@ -589,42 +607,109 @@
       padding: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
       box-shadow: var(--shadow);
+      position: relative;
     }
-    .detail-cover { width: 140px; height: 186px; flex-shrink: 0; }
-    .detail-body { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+    .detail-cover { width: 136px; height: 178px; flex-shrink: 0; cursor: pointer; }
+    .detail-body { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 11px; }
+    .detail-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .detail-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; }
     .detail-sem {
-      align-self: flex-start;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
-    .detail-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.3px; }
-    .detail-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .mini-stat {
-      font-size: 0.77rem;
+    .detail-sub-pill {
+      font-size: 0.73rem;
+      font-weight: 600;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
-    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .detail-title { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.18; }
+
+    /* Botón lápiz + menú desplegable de edición */
+    .edit-menu-wrap { position: relative; flex-shrink: 0; }
+    .edit-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 215px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .edit-popover.open { display: flex; }
+    .edit-opt {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .edit-opt:hover { background: var(--primary-soft); color: var(--primary); }
+
+    /* Filtros de formato con emoji + número dentro de la cabecera */
+    .emoji-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .emoji-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+      font-variant-numeric: tabular-nums;
+    }
+    .emoji-tab:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .emoji-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(136, 19, 55, 0.22);
+    }
+
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 11px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       border: 1px solid var(--primary);
       cursor: pointer;
@@ -639,9 +724,9 @@
       background: var(--surface-2);
       color: var(--text);
       text-decoration: none;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 11px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 650;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -652,7 +737,6 @@
     }
     .btn-secondary:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
     .sub-tab {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -677,7 +761,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .unit-group summary {
       list-style: none;
@@ -690,7 +774,7 @@
       justify-content: space-between;
       gap: 10px;
       font-weight: 750;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--text);
     }
     .unit-group summary::-webkit-details-marker { display: none; }
@@ -745,7 +829,6 @@
     .file-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
     .file-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
 
-    /* Distintivo numérico e input rápido (100% paleta actual) */
     .num-badge {
       min-width: 34px;
       height: 24px;
@@ -899,7 +982,7 @@
 
     .form-card {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -914,7 +997,7 @@
     .form-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .form-head h3 { font-size: 1.1rem; font-weight: 800; }
     .form-row-2 { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
-    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
     .form-hint { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
     .form-ref {
@@ -926,7 +1009,10 @@
       padding: 8px 11px;
       word-break: break-word;
     }
-    .form-field input, .form-field select, .form-field textarea {
+    .form-field input[type="text"],
+    .form-field input[type="url"],
+    .form-field select,
+    .form-field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 11px;
@@ -942,7 +1028,57 @@
       background: var(--surface);
     }
     .form-field textarea { resize: vertical; min-height: 76px; }
-    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+
+    /* Selector de color y emoji en modal de libreta */
+    .style-preview-wrap { display: flex; justify-content: center; padding: 4px 0; }
+    .style-preview-card { width: 132px; height: 150px; pointer-events: none; }
+    .swatch-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+    .color-picker-native {
+      width: 34px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      cursor: pointer;
+      padding: 2px;
+    }
+    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .emoji-pick {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .emoji-pick:hover, .emoji-pick.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
 
     /* ---------- TOAST ---------- */
     .toast {
@@ -979,6 +1115,8 @@
       .stat-chip, .kbd { display: none; }
       .book-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
       .book-cover { height: 146px; }
+      .detail-cover { width: 112px; height: 148px; }
+      .ctrl-select { max-width: 100%; flex: 1; }
       .preview-modal { padding: 8px; }
       .preview-box { height: 92vh; border-radius: 14px; }
       .form-row-2 { grid-template-columns: 1fr; }
@@ -1021,41 +1159,13 @@
         <span class="nav-left"><span>&#9733;</span><span>Favoritos</span></span>
         <span class="nav-pill" id="cntFavs">0</span>
       </button>
+      <button class="nav-item" data-nav="books">
+        <span class="nav-left"><span>&#128213;</span><span>Libros</span></span>
+        <span class="nav-pill" id="cntBooks">0</span>
+      </button>
       <button class="nav-item" data-nav="all">
         <span class="nav-left"><span>&#128194;</span><span>Todos los archivos</span></span>
         <span class="nav-pill" id="cntTotal">0</span>
-      </button>
-    </div>
-
-    <div class="nav-group">
-      <div class="nav-label">Formato</div>
-      <button class="nav-item" data-cat="PDF">
-        <span class="nav-left"><span>&#128213;</span><span>PDFs / Libros</span></span>
-        <span class="nav-pill" id="cntPDF">0</span>
-      </button>
-      <button class="nav-item" data-cat="Nota">
-        <span class="nav-left"><span>&#128221;</span><span>Mis Notas</span></span>
-        <span class="nav-pill" id="cntNota">0</span>
-      </button>
-      <button class="nav-item" data-cat="Diapositivas">
-        <span class="nav-left"><span>&#128444;</span><span>Diapositivas / Fotos</span></span>
-        <span class="nav-pill" id="cntDiapositivas">0</span>
-      </button>
-      <button class="nav-item" data-cat="Audio">
-        <span class="nav-left"><span>&#127911;</span><span>Audios</span></span>
-        <span class="nav-pill" id="cntAudio">0</span>
-      </button>
-      <button class="nav-item" data-cat="Enlace">
-        <span class="nav-left"><span>&#128279;</span><span>Enlaces</span></span>
-        <span class="nav-pill" id="cntEnlace">0</span>
-      </button>
-      <button class="nav-item" data-cat="Tabla">
-        <span class="nav-left"><span>&#128202;</span><span>Tablas y Datos</span></span>
-        <span class="nav-pill" id="cntTabla">0</span>
-      </button>
-      <button class="nav-item" data-cat="Otros">
-        <span class="nav-left"><span>&#128196;</span><span>Otros / Documentos</span></span>
-        <span class="nav-pill" id="cntOtros">0</span>
       </button>
     </div>
 
@@ -1112,6 +1222,60 @@
       </div>
       <iframe class="preview-frame" id="previewFrame" allow="autoplay" allowfullscreen></iframe>
     </div>
+  </div>
+
+  <!-- Modal Personalizar Libreta de Materia -->
+  <div class="form-modal" id="styleModal">
+    <form class="form-card" id="styleForm">
+      <div class="form-head">
+        <h3>Personalizar libreta</h3>
+        <button type="button" class="btn-icon" id="btnCloseStyleModal" style="width:34px;height:34px;">&#10005;</button>
+      </div>
+
+      <div class="style-preview-wrap">
+        <div class="book-cover style-preview-card" id="stylePreviewCover">
+          <div class="cover-top">
+            <div class="cover-ico" id="stylePreviewIco">&#129658;</div>
+          </div>
+          <div class="cover-bottom">
+            <div class="cover-title" id="stylePreviewTitle">Materia</div>
+            <div class="cover-sub" id="stylePreviewSub"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Color de la libreta</label>
+        <div class="swatch-grid" id="styleSwatches"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="styleIcono">Emoji o símbolo</label>
+        <div class="emoji-grid" id="styleEmojis"></div>
+        <input type="text" id="styleIcono" placeholder="O pega cualquier emoji aquí" maxlength="12" />
+      </div>
+
+      <div class="form-field">
+        <label for="styleAlias">Nombre visible en la Bóveda (opcional)</label>
+        <input type="text" id="styleAlias" placeholder="No cambia el nombre real de tu carpeta en Drive" />
+      </div>
+
+      <div class="form-field">
+        <label for="styleSub">Subtítulo o etiqueta corta (opcional)</label>
+        <input type="text" id="styleSub" placeholder="Ej. Dr. López · En curso · Final" />
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="styleFijada" />
+        <span>&#128204; Fijar esta materia al principio de la estantería</span>
+      </label>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btnResetStyle" style="margin-right:auto;">Restablecer</button>
+        <button type="button" class="btn-secondary" id="btnCancelStyle">Cancelar</button>
+        <button type="submit" class="btn-primary" id="btnSaveStyle">Guardar libreta</button>
+      </div>
+    </form>
   </div>
 
   <!-- Modal Editar Documento (Número, Título visible, Descripción) -->
@@ -1214,58 +1378,58 @@
   <script>
     const API_URL    = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
     const KEY_STORE  = "boveda_med_key_v1";
-    const DATA_STORE = "boveda_med_cache_v3";
+    const DATA_STORE = "boveda_med_cache_v4";
 
     let DATA = [];
+    let LIBROS_GEN = [];
     let ALL_FILES = [];
     let FILE_MAP = {};
     let FAVORITES = new Set();
     let quickNumDraft = {};
+    let styleSelectedColor = "";
 
     let view = {
-      mode: "home",    // home | favs | all | detail
+      mode: "home",    // home | favs | books | all | detail
       periodo: "",
-      cat: "",         // PDF | Nota | Diapositivas | Audio | Enlace | Tabla | Otros
       matId: null,
-      matCat: "",
-      sub: "",
-      filterMat: "",
-      sort: "recent",  // number | recent | name | materia
-      groupUnit: false,
+      matCat: "",      // "" | PDF | Nota | Diapositivas | Audio | Enlace | Tabla | Otros
+      sub: "",         // ruta de unidad seleccionada en el desplegable
+      filterMat: "",   // materia seleccionada en Libros / Favoritos / Todos
+      sort: "recent",  // number | unit | recent | name | materia
       quickNum: false
     };
 
     const $ = (id) => document.getElementById(id);
 
-    const CAT_LABELS = {
-      PDF: "PDF",
-      Nota: "Nota",
-      Diapositivas: "Diapos",
-      Audio: "Audio",
-      Enlace: "Link",
-      Tabla: "Tabla",
-      Otros: "Doc"
-    };
-
-    const CAT_TITLES = {
-      PDF: "PDFs / Libros",
-      Nota: "Mis Notas",
-      Diapositivas: "Diapositivas / Fotos",
-      Audio: "Audios",
-      Enlace: "Enlaces y Recursos Web",
-      Tabla: "Tablas y Datos",
-      Otros: "Otros / Documentos"
+    const CAT_META = {
+      "":           { emoji: "\u{1F4C2}", label: "Todo",               full: "Todos los archivos" },
+      PDF:          { emoji: "\u{1F4D5}", label: "PDF",                full: "PDFs / Libros" },
+      Nota:         { emoji: "\u{1F4DD}", label: "Nota",               full: "Mis Notas" },
+      Diapositivas: { emoji: "\u{1F5BC}\u{FE0F}", label: "Diapos",     full: "Diapositivas / Fotos" },
+      Audio:        { emoji: "\u{1F3A7}", label: "Audio",              full: "Audios" },
+      Enlace:       { emoji: "\u{1F517}", label: "Link",               full: "Enlaces" },
+      Tabla:        { emoji: "\u{1F4CA}", label: "Tabla",              full: "Tablas y Datos" },
+      Otros:        { emoji: "\u{1F4C4}", label: "Doc",                full: "Otros / Documentos" }
     };
 
     const COVER_PALETTES = [
-      "linear-gradient(145deg, #881337, #4c0519)",
-      "linear-gradient(145deg, #1e3a5f, #0f172a)",
-      "linear-gradient(145deg, #115e59, #042f2e)",
-      "linear-gradient(145deg, #6b21a8, #3b0764)",
-      "linear-gradient(145deg, #9a3412, #431407)",
-      "linear-gradient(145deg, #1d4ed8, #172554)",
-      "linear-gradient(145deg, #3f6212, #1a2e05)",
-      "linear-gradient(145deg, #9d174d, #500724)"
+      "#881337",
+      "#1e3a5f",
+      "#115e59",
+      "#6b21a8",
+      "#9a3412",
+      "#1d4ed8",
+      "#3f6212",
+      "#9d174d",
+      "#854d0e",
+      "#334155"
+    ];
+
+    const QUICK_EMOJIS = [
+      "\u{1FA7A}", "\u{1FAC0}", "\u{1F9E0}", "\u{1FAC1}", "\u{1F48A}",
+      "\u{1F441}\u{FE0F}", "\u{1F9EC}", "\u{1F9B4}", "\u{1F52C}", "\u{1FA79}",
+      "\u{1F691}", "\u{1F34E}", "\u{1F476}", "\u{2696}\u{FE0F}", "\u{1F3E5}",
+      "\u{1FA78}", "\u{1F9A0}", "\u{1F9EA}", "\u{1F4DA}", "\u{1F9B7}"
     ];
 
     function esc(s) {
@@ -1279,8 +1443,65 @@
 
     function pretty(s) { return String(s || "").replace(/_/g, " "); }
 
+    function nombreMateriaVisible(m) {
+      return (m && m.estilo && m.estilo.alias && m.estilo.alias.trim())
+        ? m.estilo.alias.trim()
+        : pretty(m ? m.materia : "");
+    }
+
     function tituloVisible(f) {
       return (f.alias && f.alias.trim()) ? f.alias.trim() : f.nombre;
+    }
+
+    function darkenHex(hex, factor) {
+      const m = String(hex || "").match(/^#([0-9a-f]{6})$/i);
+      if (!m) return "#4c0519";
+      const n = parseInt(m[1], 16);
+      const r = Math.max(0, Math.round(((n >> 16) & 255) * factor));
+      const g = Math.max(0, Math.round(((n >> 8) & 255) * factor));
+      const b = Math.max(0, Math.round((n & 255) * factor));
+      return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+    }
+
+    function colorToGradient(hex) {
+      return `linear-gradient(145deg, ${hex}, ${darkenHex(hex, 0.56)})`;
+    }
+
+    function getDefaultColor(name) {
+      let h = 0;
+      for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+      return COVER_PALETTES[h % COVER_PALETTES.length];
+    }
+
+    function getMateriaGradient(m) {
+      const hex = (m.estilo && m.estilo.color) ? m.estilo.color : getDefaultColor(m.materia);
+      return colorToGradient(hex);
+    }
+
+    function getDefaultMateriaIcon(nombre) {
+      const n = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      if (n.includes("farmaco")) return "\u{1F48A}";
+      if (n.includes("oftalmo") || n.includes("ojo")) return "\u{1F441}\u{FE0F}";
+      if (n.includes("urgencia") || n.includes("atls") || n.includes("emergencia")) return "\u{1F691}";
+      if (n.includes("cardio") || n.includes("corazon")) return "\u{1FAC0}";
+      if (n.includes("neuro") || n.includes("cerebro")) return "\u{1F9E0}";
+      if (n.includes("dermato") || n.includes("piel")) return "\u{1FA79}";
+      if (n.includes("histo") || n.includes("pato") || n.includes("micro") || n.includes("lab")) return "\u{1F52C}";
+      if (n.includes("anato") || n.includes("trauma") || n.includes("osteo")) return "\u{1F9B4}";
+      if (n.includes("neumo") || n.includes("pulmon") || n.includes("respirat")) return "\u{1FAC1}";
+      if (n.includes("hemato") || n.includes("inmuno") || n.includes("sangre")) return "\u{1FA78}";
+      if (n.includes("genetica") || n.includes("bioquim") || n.includes("molecular")) return "\u{1F9EC}";
+      if (n.includes("nutri")) return "\u{1F34E}";
+      if (n.includes("etica") || n.includes("legal")) return "\u{2696}\u{FE0F}";
+      if (n.includes("pedia")) return "\u{1F476}";
+      if (n.includes("cirug")) return "\u{1F3E5}";
+      return "\u{1FA7A}";
+    }
+
+    function getMateriaIcon(m) {
+      return (m.estilo && m.estilo.icono && m.estilo.icono.trim())
+        ? m.estilo.icono.trim()
+        : getDefaultMateriaIcon(m.materia);
     }
 
     function normalizarNumero(val) {
@@ -1295,6 +1516,10 @@
       return s.split(".").map(n => parseInt(n, 10));
     }
 
+    function cmpNatural(a, b) {
+      return String(a || "").localeCompare(String(b || ""), "es", { numeric: true, sensitivity: "base" });
+    }
+
     function compararNumeroNatural(a, b) {
       const pa = parseNumParts(a.numero);
       const pb = parseNumParts(b.numero);
@@ -1305,11 +1530,11 @@
           if (i >= pb.length) return 1;
           if (pa[i] !== pb[i]) return pa[i] - pb[i];
         }
-        return tituloVisible(a).localeCompare(tituloVisible(b), "es");
+        return cmpNatural(tituloVisible(a), tituloVisible(b));
       }
       if (pa && !pb) return -1;
       if (!pa && pb) return 1;
-      return tituloVisible(a).localeCompare(tituloVisible(b), "es");
+      return cmpNatural(tituloVisible(a), tituloVisible(b));
     }
 
     function showToast(msg) {
@@ -1320,31 +1545,6 @@
       showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function getCoverGradient(name) {
-      let h = 0;
-      for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-      return COVER_PALETTES[h % COVER_PALETTES.length];
-    }
-
-    function getMateriaIcon(nombre) {
-      const n = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-      if (n.includes("farmaco")) return "\u{1F48A}";
-      if (n.includes("oftalmo") || n.includes("ojo")) return "\u{1F441}\u{FE0F}";
-      if (n.includes("urgencia") || n.includes("atls") || n.includes("emergencia")) return "\u{1F691}";
-      if (n.includes("cardio") || n.includes("corazon")) return "\u{2764}\u{FE0F}";
-      if (n.includes("neuro") || n.includes("cerebro")) return "\u{1F9E0}";
-      if (n.includes("dermato") || n.includes("piel")) return "\u{1FA79}";
-      if (n.includes("histo") || n.includes("pato") || n.includes("micro") || n.includes("lab")) return "\u{1F52C}";
-      if (n.includes("anato") || n.includes("trauma") || n.includes("osteo")) return "\u{1F9B4}";
-      if (n.includes("neumo") || n.includes("pulmon") || n.includes("respirat")) return "\u{1FAC1}";
-      if (n.includes("hemato") || n.includes("inmuno") || n.includes("sangre")) return "\u{1FA78}";
-      if (n.includes("genetica") || n.includes("bioquim") || n.includes("molecular")) return "\u{1F9EC}";
-      if (n.includes("etica") || n.includes("legal")) return "\u{2696}\u{FE0F}";
-      if (n.includes("pedia")) return "\u{1F476}";
-      if (n.includes("cirug")) return "\u{1F3E5}";
-      return "\u{1FA7A}";
-    }
-
     function detectarTipoEnlace(url) {
       const u = String(url || "").toLowerCase();
       if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
@@ -1353,11 +1553,7 @@
       if (u.includes("nap.edu") || u.includes("nationalacademies") || u.includes("accessmedicina") || u.includes("clinicalkey") || u.includes("uptodate")) return "Libro / Guía";
       if (u.includes("uaq") || u.includes("campus") || u.includes("moodle") || u.includes("classroom")) return "Campus";
       if (u.includes("notebooklm")) return "NotebookLM";
-      try {
-        return new URL(url).hostname.replace(/^www\./, "");
-      } catch (_) {
-        return "Web";
-      }
+      try { return new URL(url).hostname.replace(/^www\./, ""); } catch (_) { return "Web"; }
     }
 
     function etiquetaRecursoExterno(url) {
@@ -1372,17 +1568,23 @@
       return cat || "Otros";
     }
 
+    function obtenerTodosLosLibros() {
+      return ALL_FILES.filter(f => f.esLibroGeneral || f.categoria === "PDF");
+    }
+
     function guardarCacheLocal(actualizado) {
       try {
         const payload = {
           ok: true,
           actualizado: actualizado || $("lastSync").textContent.replace(/^Act\.:\s*/, ""),
           favoritos: [...FAVORITES],
+          librosGenerales: LIBROS_GEN,
           materias: DATA.map(m => ({
             periodo: m.periodo,
             materia: m.materia,
             notebooklm: m.notebooklm,
             externo: m.externo,
+            estilo: m.estilo,
             archivos: m.archivos
           }))
         };
@@ -1394,13 +1596,7 @@
       $("cntMaterias").textContent = DATA.length;
       $("cntTotal").textContent = ALL_FILES.length;
       $("cntFavs").textContent = ALL_FILES.filter(f => FAVORITES.has(f.fid)).length;
-      $("cntPDF").textContent = ALL_FILES.filter(f => f.categoria === "PDF").length;
-      $("cntNota").textContent = ALL_FILES.filter(f => f.categoria === "Nota").length;
-      $("cntDiapositivas").textContent = ALL_FILES.filter(f => f.categoria === "Diapositivas").length;
-      $("cntAudio").textContent = ALL_FILES.filter(f => f.categoria === "Audio").length;
-      $("cntEnlace").textContent = ALL_FILES.filter(f => f.categoria === "Enlace").length;
-      $("cntTabla").textContent = ALL_FILES.filter(f => f.categoria === "Tabla").length;
-      $("cntOtros").textContent = ALL_FILES.filter(f => f.categoria === "Otros").length;
+      $("cntBooks").textContent = obtenerTodosLosLibros().length;
       $("topStats").textContent = DATA.length + " materias · " + ALL_FILES.length + " elementos";
     }
 
@@ -1409,21 +1605,35 @@
       FILE_MAP = {};
       let seq = 0;
       DATA.forEach((m) => {
+        const mVis = nombreMateriaVisible(m);
         m.archivos.forEach((f) => {
           const fid = String(f.id || ("f_" + (++seq)));
           f.fid = fid;
           f.materia = m.materia;
+          f.materiaVisible = mVis;
           f.periodo = m.periodo;
           f.matId = m.id;
           ALL_FILES.push(f);
           FILE_MAP[fid] = f;
         });
       });
+      LIBROS_GEN.forEach((f) => {
+        const fid = String(f.id || ("lg_" + (++seq)));
+        f.fid = fid;
+        f.materia = "Biblioteca General";
+        f.materiaVisible = "Biblioteca General";
+        f.periodo = "00_Libros";
+        f.matId = -1;
+        f.esLibroGeneral = true;
+        ALL_FILES.push(f);
+        FILE_MAP[fid] = f;
+      });
       actualizarContadores();
     }
 
     function cargarDatosEnMemoria(payload) {
       const raw = Array.isArray(payload.materias) ? payload.materias : [];
+      const rawLib = Array.isArray(payload.librosGenerales) ? payload.librosGenerales : [];
       if (Array.isArray(payload.favoritos)) {
         FAVORITES = new Set(payload.favoritos.map(String));
       }
@@ -1434,6 +1644,7 @@
         materia: m.materia || "Sin nombre",
         notebooklm: m.notebooklm || "",
         externo: m.externo || "",
+        estilo: Object.assign({ color: "", icono: "", alias: "", subtitulo: "", fijada: false }, m.estilo || {}),
         archivos: (Array.isArray(m.archivos) ? m.archivos : []).map(a => Object.assign({}, a, {
           categoria: normalizarCategoria(a.categoria),
           unidad: a.unidad || ((a.subcarpeta && !/^0[1-5]_/.test(a.subcarpeta)) ? a.subcarpeta : "General"),
@@ -1443,6 +1654,17 @@
           alias: a.alias || "",
           descripcion: a.descripcion || ""
         }))
+      }));
+
+      LIBROS_GEN = rawLib.map(a => Object.assign({}, a, {
+        categoria: normalizarCategoria(a.categoria || "PDF"),
+        unidad: a.unidad || "General",
+        numero: a.numero || "",
+        numeroManual: a.numeroManual || "",
+        numeroAuto: a.numeroAuto || "",
+        alias: a.alias || "",
+        descripcion: a.descripcion || "",
+        esLibroGeneral: true
       }));
 
       reconstruirMapaArchivos();
@@ -1477,10 +1699,7 @@
 
     async function sincronizar(forzar, claveManual) {
       const key = claveManual != null ? claveManual : (localStorage.getItem(KEY_STORE) || "");
-      if (!key) {
-        mostrarBloqueo("");
-        return false;
-      }
+      if (!key) { mostrarBloqueo(""); return false; }
 
       $("btnSync").classList.add("spinning");
       try {
@@ -1528,43 +1747,102 @@
     function syncNavActive() {
       document.querySelectorAll(".nav-item").forEach((el) => {
         el.classList.remove("active");
-        if (view.mode === "home" && !view.periodo && !view.cat && el.dataset.nav === "home") el.classList.add("active");
+        if (view.mode === "home" && !view.periodo && el.dataset.nav === "home") el.classList.add("active");
         else if (view.mode === "favs" && el.dataset.nav === "favs") el.classList.add("active");
-        else if (view.mode === "all" && !view.cat && el.dataset.nav === "all") el.classList.add("active");
-        else if (view.cat && el.dataset.cat === view.cat) el.classList.add("active");
+        else if (view.mode === "books" && el.dataset.nav === "books") el.classList.add("active");
+        else if (view.mode === "all" && el.dataset.nav === "all") el.classList.add("active");
         else if (view.periodo && el.dataset.periodo === view.periodo) el.classList.add("active");
       });
     }
 
+    /* ---------- ÁRBOL JERÁRQUICO DE UNIDADES PARA EL DESPLEGABLE ---------- */
+    function construirOpcionesUnidades(files) {
+      const rootNode = { children: new Map(), count: 0 };
+      let generalCount = 0;
+
+      files.forEach(f => {
+        const uni = (f.unidad || "General").trim();
+        if (!uni || uni === "General") {
+          generalCount++;
+          return;
+        }
+        const parts = uni.split(" / ").map(x => x.trim()).filter(Boolean);
+        let cur = rootNode;
+        let pathAcc = "";
+        parts.forEach(part => {
+          pathAcc = pathAcc ? (pathAcc + " / " + part) : part;
+          if (!cur.children.has(part)) {
+            cur.children.set(part, { name: part, path: pathAcc, count: 0, children: new Map() });
+          }
+          cur = cur.children.get(part);
+          cur.count++;
+        });
+      });
+
+      const options = [];
+      function walk(node, depth) {
+        const sortedChildren = [...node.children.values()].sort((a, b) => cmpNatural(a.name, b.name));
+        sortedChildren.forEach(ch => {
+          const indent = depth === 0 ? "" : ("\u00A0\u00A0".repeat(depth) + "\u21B3 ");
+          options.push({
+            value: ch.path,
+            label: indent + pretty(ch.name) + " (" + ch.count + ")"
+          });
+          walk(ch, depth + 1);
+        });
+      }
+      walk(rootNode, 0);
+
+      if (generalCount > 0 && options.length > 0) {
+        options.push({ value: "General", label: "General (" + generalCount + ")" });
+      }
+      return options;
+    }
+
+    function filtrarPorUnidad(files, subSeleccionada) {
+      if (!subSeleccionada) return files;
+      if (subSeleccionada === "General") {
+        return files.filter(f => !f.unidad || f.unidad === "General");
+      }
+      const pref = subSeleccionada + " / ";
+      return files.filter(f => f.unidad === subSeleccionada || (f.unidad && f.unidad.startsWith(pref)));
+    }
+
     function ordenarLista(files) {
       const list = files.slice();
-      if (view.sort === "number") {
+      if (view.sort === "number" || view.sort === "unit") {
         list.sort(compararNumeroNatural);
       } else if (view.sort === "name") {
-        list.sort((a, b) => tituloVisible(a).localeCompare(tituloVisible(b), "es"));
+        list.sort((a, b) => cmpNatural(tituloVisible(a), tituloVisible(b)));
       } else if (view.sort === "materia") {
-        list.sort((a, b) => pretty(a.materia).localeCompare(pretty(b.materia), "es") || compararNumeroNatural(a, b));
+        list.sort((a, b) => cmpNatural(a.materiaVisible || pretty(a.materia), b.materiaVisible || pretty(b.materia)) || compararNumeroNatural(a, b));
       } else {
-        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || tituloVisible(a).localeCompare(tituloVisible(b), "es"));
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || cmpNatural(tituloVisible(a), tituloVisible(b)));
       }
       return list;
     }
 
     function renderBookCard(m) {
-      const icon = getMateriaIcon(m.materia);
-      const grad = getCoverGradient(m.materia);
+      const icon = getMateriaIcon(m);
+      const grad = getMateriaGradient(m);
+      const visName = nombreMateriaVisible(m);
+      const sub = (m.estilo && m.estilo.subtitulo) ? m.estilo.subtitulo : "";
+      const fijada = !!(m.estilo && m.estilo.fijada);
       const count = m.archivos.length;
       return `
         <article class="book-card" data-open-mat="${m.id}">
           <div class="book-cover" style="background:${grad};">
             <div class="cover-top">
-              <div class="cover-ico">${icon}</div>
-              <span class="cover-sem">${esc(pretty(m.periodo))}</span>
+              <div class="cover-ico">${esc(icon)}</div>
+              <span class="cover-sem">${fijada ? "&#128204; " : ""}${esc(pretty(m.periodo))}</span>
             </div>
-            <div class="cover-title">${esc(pretty(m.materia))}</div>
+            <div class="cover-bottom">
+              <div class="cover-title">${esc(visName)}</div>
+              ${sub ? `<div class="cover-sub">${esc(sub)}</div>` : ""}
+            </div>
           </div>
           <div class="book-info">
-            <div class="book-name">${esc(pretty(m.materia))}</div>
+            <div class="book-name">${esc(visName)}</div>
             <div class="book-meta">
               <span>${count} ${count === 1 ? "elemento" : "elementos"}</span>
               ${m.notebooklm ? '<span class="nb-dot">NotebookLM</span>' : ""}
@@ -1592,12 +1870,11 @@
     function renderFileRow(f, showMateria) {
       const isLink = f.categoria === "Enlace";
       const isFav = FAVORITES.has(f.fid);
-      const tagLabel = CAT_LABELS[f.categoria] || f.categoria;
+      const tagLabel = (CAT_META[f.categoria] && CAT_META[f.categoria].label) || f.categoria;
       const displayTitle = tituloVisible(f);
       const subParts = [];
-      if (showMateria) subParts.push(pretty(f.materia));
+      if (showMateria) subParts.push(f.materiaVisible || pretty(f.materia));
       if (f.unidad && f.unidad !== "General") subParts.push(pretty(f.unidad));
-      else if (!isLink && f.subcarpeta && f.subcarpeta !== "General" && !/^0[1-5]_/.test(f.subcarpeta)) subParts.push(pretty(f.subcarpeta));
       if (f.fecha) subParts.push(f.fecha);
 
       const numHtml = renderNumeroControl(f);
@@ -1660,14 +1937,14 @@
       if (!files.length) return `<div class="empty">No hay elementos en esta vista.</div>`;
       const sorted = ordenarLista(files);
 
-      if (!view.groupUnit) {
+      if (view.sort !== "unit") {
         return `<div class="file-list">${sorted.map(f => renderFileRow(f, showMateria)).join("")}</div>`;
       }
 
       const grupos = new Map();
       sorted.forEach(f => {
         const key = showMateria
-          ? (pretty(f.materia) + " · " + pretty(f.unidad || "General"))
+          ? ((f.materiaVisible || pretty(f.materia)) + " · " + pretty(f.unidad || "General"))
           : pretty(f.unidad || "General");
         if (!grupos.has(key)) grupos.set(key, []);
         grupos.get(key).push(f);
@@ -1676,11 +1953,11 @@
       const keys = [...grupos.keys()].sort((a, b) => {
         if (a.endsWith("General") && !b.endsWith("General")) return 1;
         if (!a.endsWith("General") && b.endsWith("General")) return -1;
-        return a.localeCompare(b, "es");
+        return cmpNatural(a, b);
       });
 
       return keys.map(k => {
-        const arr = ordenarLista(grupos.get(k));
+        const arr = grupos.get(k).slice().sort(compararNumeroNatural);
         return `
           <details class="unit-group" open>
             <summary>
@@ -1695,21 +1972,15 @@
       }).join("");
     }
 
-    function renderToolbar(showSortMateria, extraLeftHtml, showQuickNumBtn) {
+    function renderSortSelect(includeMateria) {
       return `
-        <div class="toolbar">
-          <div class="sub-tabs">${extraLeftHtml || ""}</div>
-          <div class="toolbar-controls">
-            <select class="ctrl-select" id="selSort" title="Ordenar elementos">
-              <option value="number" ${view.sort === "number" ? "selected" : ""}>Por Número</option>
-              <option value="recent" ${view.sort === "recent" ? "selected" : ""}>Más recientes</option>
-              <option value="name" ${view.sort === "name" ? "selected" : ""}>Nombre (A–Z)</option>
-              ${showSortMateria ? `<option value="materia" ${view.sort === "materia" ? "selected" : ""}>Por Materia</option>` : ""}
-            </select>
-            <button class="sub-tab ${view.groupUnit ? "active" : ""}" id="btnGroupUnit">Por Unidad</button>
-            ${showQuickNumBtn ? `<button class="sub-tab ${view.quickNum ? "active" : ""}" id="btnToggleQuickNum"># Numerar</button>` : ""}
-          </div>
-        </div>
+        <select class="ctrl-select" id="selSort" title="Orden y vista">
+          <option value="number" ${view.sort === "number" ? "selected" : ""}>Orden: Por Número</option>
+          <option value="unit" ${view.sort === "unit" ? "selected" : ""}>Vista: Por Unidad</option>
+          <option value="recent" ${view.sort === "recent" ? "selected" : ""}>Orden: Más recientes</option>
+          <option value="name" ${view.sort === "name" ? "selected" : ""}>Orden: Nombre (A–Z)</option>
+          ${includeMateria ? `<option value="materia" ${view.sort === "materia" ? "selected" : ""}>Orden: Por Materia</option>` : ""}
+        </select>
       `;
     }
 
@@ -1719,14 +1990,17 @@
       const content = $("content");
       const term = qInput.value.trim().toLowerCase();
 
+      /* ---------- BUSCADOR GLOBAL ---------- */
       if (term) {
-        const mats = DATA.filter(m => (pretty(m.materia) + " " + pretty(m.periodo)).toLowerCase().includes(term));
+        const mats = DATA.filter(m =>
+          (nombreMateriaVisible(m) + " " + pretty(m.materia) + " " + pretty(m.periodo) + " " + (m.estilo.subtitulo || "")).toLowerCase().includes(term)
+        );
         const files = ALL_FILES.filter(f =>
           f.nombre.toLowerCase().includes(term) ||
           (f.alias || "").toLowerCase().includes(term) ||
           (f.descripcion || "").toLowerCase().includes(term) ||
           (f.numero || "").toLowerCase().includes(term) ||
-          pretty(f.materia).toLowerCase().includes(term) ||
+          (f.materiaVisible || pretty(f.materia)).toLowerCase().includes(term) ||
           pretty(f.unidad || "").toLowerCase().includes(term) ||
           f.categoria.toLowerCase().includes(term)
         );
@@ -1750,53 +2024,48 @@
         const m = DATA.find(x => x.id === view.matId);
         if (!m) { view.mode = "home"; return render(); }
 
-        const icon = getMateriaIcon(m.materia);
-        const grad = getCoverGradient(m.materia);
+        const icon = getMateriaIcon(m);
+        const grad = getMateriaGradient(m);
+        const visName = nombreMateriaVisible(m);
+        const subTitle = (m.estilo && m.estilo.subtitulo) ? m.estilo.subtitulo : "";
         const matFiles = ALL_FILES.filter(f => f.matId === m.id);
-
-        const cPDF = matFiles.filter(f => f.categoria === "PDF").length;
-        const cNota = matFiles.filter(f => f.categoria === "Nota").length;
-        const cDia = matFiles.filter(f => f.categoria === "Diapositivas").length;
-        const cAud = matFiles.filter(f => f.categoria === "Audio").length;
-        const cEnl = matFiles.filter(f => f.categoria === "Enlace").length;
-        const cTab = matFiles.filter(f => f.categoria === "Tabla").length;
-        const cOtr = matFiles.filter(f => f.categoria === "Otros").length;
 
         const catsDisponibles = ["PDF", "Nota", "Diapositivas", "Audio", "Enlace", "Tabla", "Otros"]
           .filter(c => c === "Enlace" || matFiles.some(f => f.categoria === c));
 
-        let files = view.matCat ? matFiles.filter(f => f.categoria === view.matCat) : matFiles;
-        const unidades = [...new Set(files.map(f => f.unidad || "General"))].sort((a, b) => {
-          if (a === "General") return 1;
-          if (b === "General") return -1;
-          return a.localeCompare(b, "es");
-        });
-        if (view.sub && unidades.includes(view.sub)) {
-          files = files.filter(f => (f.unidad || "General") === view.sub);
-        } else {
-          view.sub = "";
-        }
+        const filesByCat = view.matCat ? matFiles.filter(f => f.categoria === view.matCat) : matFiles;
+        const unitOptions = construirOpcionesUnidades(filesByCat);
+        const validPaths = new Set(unitOptions.map(o => o.value));
+        if (view.sub && !validPaths.has(view.sub)) view.sub = "";
 
-        const catTabsHtml = `
-          <button class="sub-tab ${!view.matCat ? "active" : ""}" data-mat-cat="">Todo (${matFiles.length})</button>
+        const files = filtrarPorUnidad(filesByCat, view.sub);
+
+        const emojiTabsHtml = `
+          <button class="emoji-tab ${!view.matCat ? "active" : ""}" data-mat-cat="" title="Todos los archivos (${matFiles.length})">
+            <span>${CAT_META[""].emoji}</span><span>${matFiles.length}</span>
+          </button>
           ${catsDisponibles.map(c => {
             const cnt = matFiles.filter(f => f.categoria === c).length;
-            const label = c === "Enlace" ? "Enlaces" : (CAT_LABELS[c] || c);
-            return `<button class="sub-tab ${view.matCat === c ? "active" : ""}" data-mat-cat="${esc(c)}">${esc(label)} (${cnt})</button>`;
+            const meta = CAT_META[c] || { emoji: "\u{1F4C4}", full: c };
+            return `<button class="emoji-tab ${view.matCat === c ? "active" : ""}" data-mat-cat="${esc(c)}" title="${esc(meta.full)} (${cnt})">
+              <span>${meta.emoji}</span><span>${cnt}</span>
+            </button>`;
           }).join("")}
         `;
 
-        const unitTabsHtml = unidades.length > 1 ? `
-          <div class="sub-tabs" style="margin-bottom:14px;">
-            <button class="sub-tab ${!view.sub ? "active" : ""}" data-sub="">Todas las unidades</button>
-            ${unidades.map(u => `<button class="sub-tab ${view.sub === u ? "active" : ""}" data-sub="${esc(u)}">${esc(pretty(u))}</button>`).join("")}
-          </div>
+        const unitSelectHtml = unitOptions.length > 0 ? `
+          <select class="ctrl-select" id="selUnit" title="Filtrar por sección o unidad">
+            <option value="">Sección: Todas (${filesByCat.length})</option>
+            ${unitOptions.map(o => `<option value="${esc(o.value)}" ${view.sub === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
+          </select>
         ` : "";
+
+        const secInfoLabel = ((CAT_META[view.matCat] && CAT_META[view.matCat].full) || "Archivos") + " · " + files.length;
 
         const quickBarHtml = view.quickNum ? `
           <div class="quick-num-bar">
             <div class="quick-num-text">
-              <strong>Modo numeración rápida:</strong> escribe el número en cada fila (ej. <code>1</code>, <code>1.1</code>, <code>2</code>) y usa <strong>Tab</strong> o <strong>Enter</strong> para pasar al siguiente.
+              <strong>Modo numeración rápida:</strong> escribe el número en cada fila (ej. <code>1</code>, <code>1.1</code>, <code>2</code>) y usa <strong>Tab</strong> o <strong>Enter</strong>.
             </div>
             <div class="quick-num-actions">
               <button class="btn-secondary" id="btnCancelQuickNum">Cancelar</button>
@@ -1809,35 +2078,53 @@
           <button class="back-btn" id="btnBack">&larr; Volver a la estantería</button>
 
           <section class="detail-hero">
-            <div class="book-cover detail-cover" style="background:${grad};">
-              <div class="cover-top"><div class="cover-ico">${icon}</div></div>
-              <div class="cover-title">${esc(pretty(m.materia))}</div>
+            <div class="book-cover detail-cover" id="coverQuickEdit" title="Clic para personalizar libreta" style="background:${grad};">
+              <div class="cover-top"><div class="cover-ico">${esc(icon)}</div></div>
+              <div class="cover-bottom">
+                <div class="cover-title">${esc(visName)}</div>
+                ${subTitle ? `<div class="cover-sub">${esc(subTitle)}</div>` : ""}
+              </div>
             </div>
             <div class="detail-body">
-              <span class="detail-sem">${esc(pretty(m.periodo))}</span>
-              <h1 class="detail-title">${esc(pretty(m.materia))}</h1>
-              <div class="detail-pills">
-                <span class="mini-stat">${matFiles.length} elementos</span>
-                ${cPDF ? `<span class="mini-stat">${cPDF} PDFs</span>` : ""}
-                ${cNota ? `<span class="mini-stat">${cNota} Notas</span>` : ""}
-                ${cDia ? `<span class="mini-stat">${cDia} Diapositivas</span>` : ""}
-                ${cAud ? `<span class="mini-stat">${cAud} Audios</span>` : ""}
-                ${cEnl ? `<span class="mini-stat">${cEnl} Enlaces</span>` : ""}
-                ${cTab ? `<span class="mini-stat">${cTab} Tablas</span>` : ""}
-                ${cOtr ? `<span class="mini-stat">${cOtr} Otros</span>` : ""}
+              <div class="detail-head-row">
+                <div>
+                  <div class="detail-tags">
+                    <span class="detail-sem">${esc(pretty(m.periodo))}</span>
+                    ${subTitle ? `<span class="detail-sub-pill">${esc(subTitle)}</span>` : ""}
+                  </div>
+                  <h1 class="detail-title">${esc(visName)}</h1>
+                </div>
+                <div class="edit-menu-wrap">
+                  <button class="btn-icon" id="btnMatEditMenu" title="Editar materia, accesos o numeración">&#9998;</button>
+                  <div class="edit-popover" id="matEditPopover">
+                    <button class="edit-opt" id="optStyleMat"><span>&#127912;</span><span>Personalizar libreta</span></button>
+                    <button class="edit-opt" id="optAccessMat"><span>&#128279;</span><span>Accesos de la materia</span></button>
+                    ${matFiles.length ? `<button class="edit-opt" id="optQuickNum"><span>#</span><span>${view.quickNum ? "Salir de numeración" : "Numerar archivos"}</span></button>` : ""}
+                  </div>
+                </div>
               </div>
+
+              <div class="emoji-tabs">${emojiTabsHtml}</div>
+
               <div class="detail-actions">
                 ${m.notebooklm ? `<a class="btn-primary" href="${esc(m.notebooklm)}" target="_blank" rel="noopener">Abrir NotebookLM &#8599;</a>` : ""}
                 ${m.externo ? `<a class="btn-secondary" href="${esc(m.externo)}" target="_blank" rel="noopener">${esc(etiquetaRecursoExterno(m.externo))} &#8599;</a>` : ""}
                 <button class="btn-secondary" id="btnAddLinkMat">+ Agregar enlace</button>
-                <button class="btn-secondary" id="btnEditMatLinks" title="Configurar NotebookLM o Drive compartido">&#9881; Accesos</button>
               </div>
             </div>
           </section>
 
           <section>
-            ${renderToolbar(false, catTabsHtml, matFiles.length > 0)}
-            ${unitTabsHtml}
+            <div class="toolbar">
+              <div class="toolbar-info">
+                <span>${esc(secInfoLabel)}</span>
+                ${view.sub ? `<button class="sub-tab" id="btnClearUnit" style="padding:3px 9px;font-size:0.74rem;">${esc(pretty(view.sub))} &times;</button>` : ""}
+              </div>
+              <div class="toolbar-controls">
+                ${unitSelectHtml}
+                ${renderSortSelect(false)}
+              </div>
+            </div>
             ${quickBarHtml}
             ${renderListaOAgrupada(files, false)}
           </section>
@@ -1845,28 +2132,66 @@
         return;
       }
 
-      /* ---------- VISTA FAVORITOS / TODOS / COLECCIONES ---------- */
-      if (view.mode === "favs" || view.mode === "all" || view.cat) {
+      /* ---------- VISTA LIBROS / FAVORITOS / TODOS ---------- */
+      if (view.mode === "books" || view.mode === "favs" || view.mode === "all") {
         let baseFiles = ALL_FILES;
         let title = "Todos los archivos";
-        if (view.mode === "favs") {
+        if (view.mode === "books") {
+          baseFiles = obtenerTodosLosLibros();
+          title = "Libros";
+        } else if (view.mode === "favs") {
           baseFiles = ALL_FILES.filter(f => FAVORITES.has(f.fid));
           title = "Favoritos";
-        } else if (view.cat) {
-          baseFiles = ALL_FILES.filter(f => f.categoria === view.cat);
-          title = "Colección: " + (CAT_TITLES[view.cat] || view.cat);
         }
 
-        const matsEnLista = [...new Set(baseFiles.map(f => f.materia))].sort((a, b) => a.localeCompare(b, "es"));
-        if (view.filterMat && !matsEnLista.includes(view.filterMat)) view.filterMat = "";
-        const files = view.filterMat ? baseFiles.filter(f => f.materia === view.filterMat) : baseFiles;
+        // Lista de materias disponibles para el desplegable
+        const matMap = new Map();
+        baseFiles.forEach(f => {
+          const key = f.esLibroGeneral ? "__GENERAL__" : (f.periodo + "/" + f.materia);
+          if (!matMap.has(key)) {
+            matMap.set(key, {
+              key: key,
+              label: f.esLibroGeneral ? "Biblioteca General (00_Libros)" : (f.materiaVisible || pretty(f.materia)),
+              count: 0,
+              isGen: !!f.esLibroGeneral
+            });
+          }
+          matMap.get(key).count++;
+        });
+        const matList = [...matMap.values()].sort((a, b) => {
+          if (a.isGen && !b.isGen) return -1;
+          if (!a.isGen && b.isGen) return 1;
+          return cmpNatural(a.label, b.label);
+        });
 
-        const matPillsHtml = matsEnLista.length > 1 ? `
-          <button class="sub-tab ${!view.filterMat ? "active" : ""}" data-filter-mat="">Todas (${baseFiles.length})</button>
-          ${matsEnLista.map(mn => {
-            const c = baseFiles.filter(f => f.materia === mn).length;
-            return `<button class="sub-tab ${view.filterMat === mn ? "active" : ""}" data-filter-mat="${esc(mn)}">${esc(pretty(mn))} (${c})</button>`;
-          }).join("")}
+        if (view.filterMat && !matMap.has(view.filterMat)) view.filterMat = "";
+        const filesByMat = view.filterMat
+          ? baseFiles.filter(f => (f.esLibroGeneral ? "__GENERAL__" : (f.periodo + "/" + f.materia)) === view.filterMat)
+          : baseFiles;
+
+        let unitOptions = [];
+        let files = filesByMat;
+        if (view.filterMat) {
+          unitOptions = construirOpcionesUnidades(filesByMat);
+          const validP = new Set(unitOptions.map(o => o.value));
+          if (view.sub && !validP.has(view.sub)) view.sub = "";
+          files = filtrarPorUnidad(filesByMat, view.sub);
+        } else {
+          view.sub = "";
+        }
+
+        const matSelectHtml = matList.length > 1 ? `
+          <select class="ctrl-select" id="selFilterMat" title="Filtrar por materia">
+            <option value="">Materia: Todas (${baseFiles.length})</option>
+            ${matList.map(m => `<option value="${esc(m.key)}" ${view.filterMat === m.key ? "selected" : ""}>${esc(m.label)} (${m.count})</option>`).join("")}
+          </select>
+        ` : "";
+
+        const unitSelectHtml = (view.filterMat && unitOptions.length > 0) ? `
+          <select class="ctrl-select" id="selUnit" title="Filtrar por unidad">
+            <option value="">Sección: Todas (${filesByMat.length})</option>
+            ${unitOptions.map(o => `<option value="${esc(o.value)}" ${view.sub === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
+          </select>
         ` : "";
 
         content.innerHTML = `
@@ -1876,17 +2201,28 @@
                 <h2 class="sec-title">${esc(title)}</h2>
                 <span class="sec-sub">${files.length} ${files.length === 1 ? "elemento" : "elementos"}</span>
               </div>
-              ${view.cat === "Enlace" ? `<button class="btn-primary" id="btnAddLinkGlobal">+ Agregar enlace</button>` : ""}
+              <div class="toolbar-controls">
+                ${matSelectHtml}
+                ${unitSelectHtml}
+                ${renderSortSelect(true)}
+              </div>
             </div>
-            ${renderToolbar(true, matPillsHtml, false)}
-            ${renderListaOAgrupada(files, true)}
+            ${renderListaOAgrupada(files, !view.filterMat)}
           </section>
         `;
         return;
       }
 
       /* ---------- VISTA INICIO / ESTANTERÍA ---------- */
-      const mats = view.periodo ? DATA.filter(m => m.periodo === view.periodo) : DATA;
+      const mats = (view.periodo ? DATA.filter(m => m.periodo === view.periodo) : DATA)
+        .slice()
+        .sort((a, b) => {
+          const fa = a.estilo && a.estilo.fijada ? 1 : 0;
+          const fb = b.estilo && b.estilo.fijada ? 1 : 0;
+          if (fa !== fb) return fb - fa;
+          return 0;
+        });
+
       const recientes = ALL_FILES.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 6);
 
       let html = "";
@@ -1914,7 +2250,7 @@
               </div>
               <div class="recent-grid">
                 ${recientes.map(f => {
-                  const tagLabel = CAT_LABELS[f.categoria] || f.categoria;
+                  const tagLabel = (CAT_META[f.categoria] && CAT_META[f.categoria].label) || f.categoria;
                   const clickAttr = f.categoria === "Enlace"
                     ? `data-open-url="${esc(f.url)}"`
                     : `data-preview="${esc(f.fid)}"`;
@@ -1925,7 +2261,7 @@
                         <span class="recent-meta">${esc(f.fecha)}</span>
                       </div>
                       <div class="recent-name">${esc(tituloVisible(f))}</div>
-                      <div class="recent-meta">${esc(pretty(f.materia))}</div>
+                      <div class="recent-meta">${esc(f.materiaVisible || pretty(f.materia))}</div>
                     </button>
                   `;
                 }).join("")}
@@ -1975,7 +2311,48 @@
       }, 450);
     }
 
-    /* ---------- MODAL DOCUMENTO (NÚMERO / ALIAS / DESCRIPCIÓN) ---------- */
+    /* ---------- MODAL PERSONALIZAR LIBRETA ---------- */
+    function actualizarPreviewLibreta() {
+      const m = DATA.find(x => x.id === view.matId);
+      if (!m) return;
+      const color = styleSelectedColor || getDefaultColor(m.materia);
+      const icono = $("styleIcono").value.trim() || getDefaultMateriaIcon(m.materia);
+      const titulo = $("styleAlias").value.trim() || pretty(m.materia);
+      const sub = $("styleSub").value.trim();
+
+      $("stylePreviewCover").style.background = colorToGradient(color);
+      $("stylePreviewIco").textContent = icono;
+      $("stylePreviewTitle").textContent = titulo;
+      $("stylePreviewSub").textContent = sub;
+    }
+
+    function pintarControlesEstilo() {
+      $("styleSwatches").innerHTML = COVER_PALETTES.map(hex =>
+        `<button type="button" class="swatch-btn ${styleSelectedColor === hex ? "active" : ""}" data-swatch="${hex}" style="background:${hex};" title="${hex}"></button>`
+      ).join("") + `<input type="color" class="color-picker-native" id="styleColorFree" value="${styleSelectedColor || "#881337"}" title="Elegir color libre" />`;
+
+      const curIco = $("styleIcono").value.trim();
+      $("styleEmojis").innerHTML = QUICK_EMOJIS.map(em =>
+        `<button type="button" class="emoji-pick ${curIco === em ? "active" : ""}" data-pick-emoji="${em}">${em}</button>`
+      ).join("");
+    }
+
+    function abrirModalEstilo() {
+      const m = DATA.find(x => x.id === view.matId);
+      if (!m) return;
+      styleSelectedColor = (m.estilo && m.estilo.color) || "";
+      $("styleIcono").value = (m.estilo && m.estilo.icono) || "";
+      $("styleAlias").value = (m.estilo && m.estilo.alias) || "";
+      $("styleSub").value = (m.estilo && m.estilo.subtitulo) || "";
+      $("styleFijada").checked = !!(m.estilo && m.estilo.fijada);
+      pintarControlesEstilo();
+      actualizarPreviewLibreta();
+      $("styleModal").classList.add("open");
+    }
+
+    function cerrarModalEstilo() { $("styleModal").classList.remove("open"); }
+
+    /* ---------- MODAL DOCUMENTO ---------- */
     function abrirModalDoc(fid) {
       const f = FILE_MAP[fid];
       if (!f) return;
@@ -1998,14 +2375,14 @@
       const m = DATA.find(x => x.id === Number(matIdx));
       const dl = $("unidadesSugeridas");
       if (!m) { dl.innerHTML = ""; return; }
-      const unis = [...new Set(m.archivos.map(a => a.unidad).filter(u => u && u !== "General"))].sort();
+      const unis = [...new Set(m.archivos.map(a => a.unidad).filter(u => u && u !== "General"))].sort(cmpNatural);
       dl.innerHTML = unis.map(u => `<option value="${esc(u)}"></option>`).join("");
     }
 
     function abrirModalEnlace(matIdOpcional, editItem) {
       if (!DATA.length) { showToast("Primero sincroniza tus materias"); return; }
       $("lnkMateria").innerHTML = DATA.map(m =>
-        `<option value="${m.id}">${esc(pretty(m.materia))} (${esc(pretty(m.periodo))})</option>`
+        `<option value="${m.id}">${esc(nombreMateriaVisible(m))} (${esc(pretty(m.periodo))})</option>`
       ).join("");
 
       if (editItem) {
@@ -2027,7 +2404,7 @@
         $("lnkTitulo").value = "";
         $("lnkUrl").value = "";
         $("lnkNumero").value = "";
-        $("lnkUnidad").value = view.sub || "";
+        $("lnkUnidad").value = (view.sub && view.sub !== "General") ? view.sub : "";
         $("lnkDesc").value = "";
       }
 
@@ -2048,13 +2425,18 @@
 
     function cerrarModalAccesosMateria() { $("matLinksModal").classList.remove("open"); }
 
+    function cerrarEditPopover() {
+      const p = $("matEditPopover");
+      if (p) p.classList.remove("open");
+    }
+
     /* ---------- VISOR ---------- */
     function abrirPreview(fid) {
       const f = FILE_MAP[fid];
       if (!f) return;
       if (f.categoria === "Enlace") { window.open(f.url, "_blank", "noopener"); return; }
       const tag = $("previewTag");
-      tag.textContent = CAT_LABELS[f.categoria] || f.categoria;
+      tag.textContent = (CAT_META[f.categoria] && CAT_META[f.categoria].label) || f.categoria;
       tag.className = "tag " + f.categoria;
       $("previewTitle").textContent = tituloVisible(f);
       $("previewDrive").href = f.url;
@@ -2120,6 +2502,53 @@
     document.addEventListener("click", async (e) => {
       if (e.target.closest(".num-quick-input")) return;
 
+      // Menú desplegable del lápiz en la materia
+      if (e.target.closest("#btnMatEditMenu")) {
+        e.stopPropagation();
+        const p = $("matEditPopover");
+        if (p) p.classList.toggle("open");
+        return;
+      }
+      if (!e.target.closest("#matEditPopover")) {
+        cerrarEditPopover();
+      }
+
+      if (e.target.closest("#optStyleMat") || e.target.closest("#coverQuickEdit")) {
+        cerrarEditPopover();
+        return abrirModalEstilo();
+      }
+      if (e.target.closest("#optAccessMat")) {
+        cerrarEditPopover();
+        return abrirModalAccesosMateria();
+      }
+      if (e.target.closest("#optQuickNum")) {
+        cerrarEditPopover();
+        view.quickNum = !view.quickNum;
+        if (!view.quickNum) quickNumDraft = {};
+        render();
+        if (view.quickNum) {
+          const first = document.querySelector(".num-quick-input");
+          if (first) first.focus();
+        }
+        return;
+      }
+
+      // Swatches y emojis del modal de libreta
+      const sw = e.target.closest("[data-swatch]");
+      if (sw) {
+        styleSelectedColor = sw.dataset.swatch;
+        pintarControlesEstilo();
+        actualizarPreviewLibreta();
+        return;
+      }
+      const emBtn = e.target.closest("[data-pick-emoji]");
+      if (emBtn) {
+        $("styleIcono").value = emBtn.dataset.pickEmoji;
+        pintarControlesEstilo();
+        actualizarPreviewLibreta();
+        return;
+      }
+
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
         e.preventDefault();
@@ -2183,11 +2612,10 @@
       const book = e.target.closest("[data-open-mat]");
       if (book) {
         view.mode = "detail";
-        view.cat = "";
         view.matId = Number(book.dataset.openMat);
         view.matCat = "";
         view.sub = "";
-        view.sort = "number"; // Orden por número predeterminado dentro de cada materia
+        view.sort = "number";
         view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
@@ -2197,7 +2625,7 @@
       }
 
       if (e.target.closest("#btnBack") || e.target.closest("#brandHome")) {
-        view.mode = "home"; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+        view.mode = "home"; view.periodo = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
@@ -2206,56 +2634,34 @@
       }
 
       if (e.target.closest("#btnAddLinkMat")) return abrirModalEnlace(view.matId, null);
-      if (e.target.closest("#btnAddLinkGlobal")) return abrirModalEnlace(null, null);
-      if (e.target.closest("#btnEditMatLinks")) return abrirModalAccesosMateria();
-
-      if (e.target.closest("#btnGroupUnit")) {
-        view.groupUnit = !view.groupUnit;
-        return render();
-      }
-
-      if (e.target.closest("#btnToggleQuickNum")) {
-        view.quickNum = !view.quickNum;
-        if (!view.quickNum) quickNumDraft = {};
-        render();
-        if (view.quickNum) {
-          const first = document.querySelector(".num-quick-input");
-          if (first) first.focus();
-        }
-        return;
-      }
+      if (e.target.closest("#btnClearUnit")) { view.sub = ""; return render(); }
 
       if (e.target.closest("#btnCancelQuickNum")) {
         view.quickNum = false;
         quickNumDraft = {};
         return render();
       }
-
       if (e.target.closest("#btnSaveQuickNum")) {
         return guardarNumeracionRapida();
       }
 
       const matCatBtn = e.target.closest("[data-mat-cat]");
-      if (matCatBtn) { view.matCat = matCatBtn.dataset.matCat; view.sub = ""; return render(); }
-
-      const subBtn = e.target.closest("[data-sub]");
-      if (subBtn) { view.sub = subBtn.dataset.sub; return render(); }
-
-      const fMatBtn = e.target.closest("[data-filter-mat]");
-      if (fMatBtn) { view.filterMat = fMatBtn.dataset.filterMat; return render(); }
-
-      const navBtn = e.target.closest("[data-nav]");
-      if (navBtn) {
-        view.mode = navBtn.dataset.nav; view.periodo = ""; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
-        quickNumDraft = {};
-        $("q").value = "";
-        cerrarMenu();
+      if (matCatBtn) {
+        view.matCat = matCatBtn.dataset.matCat;
+        view.sub = "";
         return render();
       }
 
-      const catBtn = e.target.closest("[data-cat]");
-      if (catBtn) {
-        view.mode = "all"; view.periodo = ""; view.cat = catBtn.dataset.cat; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.sort = "recent"; view.quickNum = false;
+      const navBtn = e.target.closest("[data-nav]");
+      if (navBtn) {
+        view.mode = navBtn.dataset.nav;
+        view.periodo = "";
+        view.matId = null;
+        view.matCat = "";
+        view.sub = "";
+        view.filterMat = "";
+        view.sort = "recent";
+        view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
@@ -2264,7 +2670,13 @@
 
       const perBtn = e.target.closest("[data-periodo]");
       if (perBtn) {
-        view.mode = "home"; view.periodo = perBtn.dataset.periodo; view.cat = ""; view.matId = null; view.matCat = ""; view.sub = ""; view.filterMat = ""; view.quickNum = false;
+        view.mode = "home";
+        view.periodo = perBtn.dataset.periodo;
+        view.matId = null;
+        view.matCat = "";
+        view.sub = "";
+        view.filterMat = "";
+        view.quickNum = false;
         quickNumDraft = {};
         $("q").value = "";
         cerrarMenu();
@@ -2275,6 +2687,33 @@
     document.addEventListener("input", (e) => {
       if (e.target && e.target.matches(".num-quick-input")) {
         quickNumDraft[e.target.dataset.quickNum] = e.target.value;
+      }
+      if (e.target && e.target.id === "styleColorFree") {
+        styleSelectedColor = e.target.value;
+        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+        actualizarPreviewLibreta();
+      }
+      if (e.target && (e.target.id === "styleIcono" || e.target.id === "styleAlias" || e.target.id === "styleSub")) {
+        actualizarPreviewLibreta();
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "selSort") {
+        view.sort = e.target.value;
+        render();
+      }
+      if (e.target && e.target.id === "selUnit") {
+        view.sub = e.target.value;
+        render();
+      }
+      if (e.target && e.target.id === "selFilterMat") {
+        view.filterMat = e.target.value;
+        view.sub = "";
+        render();
+      }
+      if (e.target && e.target.id === "lnkMateria") {
+        actualizarSugerenciasUnidades(e.target.value);
       }
     });
 
@@ -2291,7 +2730,6 @@
         }
         return;
       }
-
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         $("q").focus();
@@ -2299,23 +2737,67 @@
       }
       if (e.key === "Escape") {
         cerrarPreview();
+        cerrarModalEstilo();
         cerrarModalDoc();
         cerrarModalEnlace();
         cerrarModalAccesosMateria();
+        cerrarEditPopover();
         cerrarMenu();
       }
     });
 
-    document.addEventListener("change", (e) => {
-      if (e.target && e.target.id === "selSort") {
-        view.sort = e.target.value;
+    /* ---------- SUBMIT MODAL PERSONALIZAR LIBRETA ---------- */
+    $("btnCloseStyleModal").addEventListener("click", cerrarModalEstilo);
+    $("btnCancelStyle").addEventListener("click", cerrarModalEstilo);
+    $("styleModal").addEventListener("click", (e) => { if (e.target === $("styleModal")) cerrarModalEstilo(); });
+
+    $("btnResetStyle").addEventListener("click", () => {
+      styleSelectedColor = "";
+      $("styleIcono").value = "";
+      $("styleAlias").value = "";
+      $("styleSub").value = "";
+      $("styleFijada").checked = false;
+      pintarControlesEstilo();
+      actualizarPreviewLibreta();
+    });
+
+    $("styleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const m = DATA.find(x => x.id === view.matId);
+      if (!m) return;
+
+      const nuevoEstilo = {
+        color: styleSelectedColor || "",
+        icono: $("styleIcono").value.trim(),
+        alias: $("styleAlias").value.trim(),
+        subtitulo: $("styleSub").value.trim(),
+        fijada: $("styleFijada").checked
+      };
+
+      const btn = $("btnSaveStyle");
+      btn.disabled = true;
+      btn.textContent = "Guardando…";
+      try {
+        await apiPost(Object.assign({
+          action: "save_materia_style",
+          periodo: m.periodo,
+          materia: m.materia
+        }, nuevoEstilo));
+        m.estilo = nuevoEstilo;
+        reconstruirMapaArchivos();
+        guardarCacheLocal();
+        cerrarModalEstilo();
         render();
-      }
-      if (e.target && e.target.id === "lnkMateria") {
-        actualizarSugerenciasUnidades(e.target.value);
+        showToast("Libreta actualizada");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar libreta";
       }
     });
 
+    /* ---------- SUBMIT MODAL DOCUMENTO ---------- */
     $("btnCloseDocModal").addEventListener("click", cerrarModalDoc);
     $("btnCancelDoc").addEventListener("click", cerrarModalDoc);
     $("docModal").addEventListener("click", (e) => { if (e.target === $("docModal")) cerrarModalDoc(); });
@@ -2340,13 +2822,7 @@
       btn.textContent = "Guardando…";
 
       try {
-        await apiPost({
-          action: "save_metadata",
-          id: fid,
-          numero: normNum,
-          alias: alias,
-          descripcion: desc
-        });
+        await apiPost({ action: "save_metadata", id: fid, numero: normNum, alias: alias, descripcion: desc });
         f.numeroManual = normNum;
         f.numero = normNum || f.numeroAuto || "";
         f.alias = alias;
@@ -2363,6 +2839,7 @@
       }
     });
 
+    /* ---------- SUBMIT MODAL ENLACES ---------- */
     $("btnQuickLink").addEventListener("click", () => abrirModalEnlace(view.mode === "detail" ? view.matId : null, null));
     $("btnCloseLinkModal").addEventListener("click", cerrarModalEnlace);
     $("btnCancelLink").addEventListener("click", cerrarModalEnlace);
@@ -2407,6 +2884,7 @@
       }
     });
 
+    /* ---------- SUBMIT MODAL ACCESOS ---------- */
     $("btnCloseMatModal").addEventListener("click", cerrarModalAccesosMateria);
     $("btnCancelMat").addEventListener("click", cerrarModalAccesosMateria);
     $("matLinksModal").addEventListener("click", (e) => { if (e.target === $("matLinksModal")) cerrarModalAccesosMateria(); });
@@ -2437,6 +2915,7 @@
       }
     });
 
+    /* ---------- OTROS CONTROLES ---------- */
     $("lockForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = $("keyInput").value.trim();
@@ -2464,6 +2943,7 @@
       localStorage.removeItem(KEY_STORE);
       localStorage.removeItem(DATA_STORE);
       DATA = [];
+      LIBROS_GEN = [];
       ALL_FILES = [];
       FILE_MAP = {};
       FAVORITES = new Set();

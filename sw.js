@@ -1,4 +1,4 @@
-const CACHE_NAME = "boveda-medica-shell-v5";
+const CACHE_NAME = "boveda-medica-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: "no-cache" }))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -23,10 +23,10 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function fetchConLimite(req, ms) {
+function fetchConLimite(url, ms) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
-  return fetch(req, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+  return fetch(url, { signal: ctrl.signal, cache: "no-cache" }).finally(() => clearTimeout(timer));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -34,16 +34,40 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Nunca interceptar la API de Google Apps Script ni dominios externos
   if (url.origin !== self.location.origin) return;
 
-  // Navegación (index.html) y archivos del shell: abre al instante desde caché y actualiza en segundo plano
-  if (req.mode === "navigate" || APP_SHELL.some((p) => url.pathname.endsWith(p.replace("./", "/")))) {
+  const esPagina = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+
+  // Red primero con límite de 2.5 s: siempre trae cambios nuevos y nunca se congela con datos móviles
+  if (esPagina) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
-        const cached = (await cache.match(req, { ignoreSearch: true })) || (await cache.match("./index.html"));
+        try {
+          const fresh = await fetchConLimite(req.url, 2500);
+          if (fresh && fresh.ok) {
+            await cache.put("./", fresh.clone());
+            await cache.put("./index.html", fresh.clone());
+            return fresh;
+          }
+        } catch (_) {}
 
-        const updatePromise = fetchConLimite(req, 5000)
+        const cached = (await cache.match("./index.html")) || (await cache.match("./")) || (await cache.match(req, { ignoreSearch: true }));
+        if (cached) return cached;
+
+        return new Response("Sin conexión. Abre la Bóveda una vez con Wi-Fi para guardar copia.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      })
+    );
+    return;
+  }
+
+  if (APP_SHELL.some((p) => url.pathname.endsWith(p.replace("./", "/")))) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        const update = fetchConLimite(req.url, 3000)
           .then((res) => {
             if (res && res.ok) cache.put(req, res.clone());
             return res;
@@ -51,15 +75,10 @@ self.addEventListener("fetch", (event) => {
           .catch(() => null);
 
         if (cached) {
-          event.waitUntil(updatePromise);
+          event.waitUntil(update);
           return cached;
         }
-
-        const fresh = await updatePromise;
-        return fresh || new Response("Sin conexión. Abre la Bóveda una vez con Wi-Fi para guardar copia.", {
-          status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
+        return (await update) || new Response("", { status: 504 });
       })
     );
   }

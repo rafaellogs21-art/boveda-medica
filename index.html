@@ -3,50 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2c1d17">
+<meta name="theme-color" content="#881337">
 <title>Bóveda Médica</title>
 <style>
 :root {
-  --bg: #f6f1eb;
-  --surface: #fffdf9;
-  --surface-2: #f1e9df;
-  --ink: #241914;
-  --muted: #6e5c52;
-  --border: #e4d8cc;
-  --accent: #b4533c;
-  --accent-dark: #8e3b28;
-  --accent-soft: #faeae5;
-  --espresso: #2c1d17;
-  --ok-bg: #e3f3ea;
-  --ok-ink: #175c3a;
-  --info-bg: #e7f0fb;
-  --info-ink: #1d4e89;
-  --warn-bg: #fef3dc;
-  --warn-ink: #8a5308;
+  --bg: #f6f3f4;
+  --surface: #ffffff;
+  --surface-2: #f4eef0;
+  --ink: #1f171a;
+  --muted: #6e5d63;
+  --border: #e6dce0;
+  --accent: #881337;
+  --accent-dark: #680d29;
+  --accent-soft: #fdf2f4;
+  --accent-border: #f4cdd6;
+  --toast-bg: #2a121a;
+  --ok-bg: #e6f4ec;
+  --ok-ink: #166534;
+  --info-bg: #eaf1fb;
+  --info-ink: #1d4ed8;
+  --warn-bg: #fef4dd;
+  --warn-ink: #92400e;
   --danger: #b91c1c;
-  --shadow: 0 8px 24px rgba(36, 25, 20, 0.08);
-  --radius: 14px;
+  --shadow: 0 6px 20px rgba(31, 23, 26, 0.06);
+  --radius: 13px;
 }
 
 [data-theme="dark"] {
-  --bg: #16110f;
-  --surface: #211a17;
-  --surface-2: #2b221e;
-  --ink: #f3eae2;
-  --muted: #b09d91;
-  --border: #382c26;
-  --accent: #d97757;
-  --accent-dark: #e68c6e;
-  --accent-soft: rgba(217, 119, 87, 0.16);
-  --espresso: #120d0b;
-  --ok-bg: rgba(34, 197, 94, 0.16);
+  --bg: #141012;
+  --surface: #1d1719;
+  --surface-2: #271f22;
+  --ink: #f5eff1;
+  --muted: #b3a2a8;
+  --border: #362b2f;
+  --accent: #d94668;
+  --accent-dark: #ec6584;
+  --accent-soft: rgba(217, 70, 104, 0.14);
+  --accent-border: rgba(217, 70, 104, 0.34);
+  --toast-bg: #0c090a;
+  --ok-bg: rgba(34, 197, 94, 0.15);
   --ok-ink: #86efac;
-  --info-bg: rgba(96, 165, 250, 0.16);
+  --info-bg: rgba(96, 165, 250, 0.15);
   --info-ink: #93c5fd;
-  --warn-bg: rgba(251, 191, 36, 0.16);
+  --warn-bg: rgba(251, 191, 36, 0.15);
   --warn-ink: #fde68a;
   --danger: #f87171;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -65,8 +67,9 @@ a:hover { text-decoration: underline; }
 
 .app { display: flex; min-height: 100vh; }
 
+/* ===== SIDEBAR ===== */
 .sidebar {
-  width: 272px;
+  width: 274px;
   flex-shrink: 0;
   background: var(--surface);
   border-right: 1px solid var(--border);
@@ -81,7 +84,7 @@ a:hover { text-decoration: underline; }
 }
 
 .brand {
-  padding: 18px 18px 14px;
+  padding: 16px 16px 13px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -90,51 +93,67 @@ a:hover { text-decoration: underline; }
 }
 .brand-title {
   font-weight: 800;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink);
+  color: var(--accent);
 }
 .brand-dot {
-  width: 10px; height: 10px; border-radius: 50%;
+  width: 9px; height: 9px; border-radius: 50%;
   background: var(--accent);
   display: inline-block;
 }
 .brand-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-.nav-sec { padding: 12px 12px 4px; }
+.nav-sec { padding: 10px 10px 4px; }
+.nav-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 6px;
+}
 .nav-label {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
   font-weight: 700;
-  padding: 4px 10px 6px;
 }
+.link-mini {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+.link-mini:hover { color: var(--accent); background: var(--accent-soft); }
 
 .nav-btn {
   width: 100%;
   border: none;
   background: transparent;
   text-align: left;
-  padding: 9px 11px;
-  border-radius: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink);
-  transition: background .15s, color .15s;
+  transition: background .14s, color .14s;
 }
 .nav-btn:hover { background: var(--surface-2); }
 .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
 .nav-count {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
@@ -143,17 +162,81 @@ a:hover { text-decoration: underline; }
 }
 .nav-btn.active .nav-count { background: var(--accent); color: #fff; }
 
-.sem-group { margin-bottom: 4px; }
-.sem-sub { padding-left: 12px; display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px; }
+.sem-group { margin-bottom: 2px; }
+.sem-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sem-toggle {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sem-toggle:hover { background: var(--surface-2); }
+.sem-toggle.active { background: var(--accent-soft); color: var(--accent); }
+.sem-chev {
+  font-size: 0.68rem;
+  color: var(--muted);
+  display: inline-block;
+  width: 12px;
+  transition: transform .15s;
+}
+.sem-group.open .sem-chev { transform: rotate(90deg); color: var(--accent); }
+
+.sem-sub {
+  display: none;
+  padding: 2px 0 6px 14px;
+  flex-direction: column;
+  gap: 2px;
+}
+.sem-group.open .sem-sub { display: flex; }
+
 .sem-mat-btn {
-  width: 100%; border: none; background: transparent; text-align: left;
-  padding: 6px 10px; border-radius: 8px; cursor: pointer;
-  font-size: 0.81rem; color: var(--muted); font-weight: 500;
-  display: flex; align-items: center; gap: 6px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .sem-mat-btn:hover { background: var(--surface-2); color: var(--ink); }
-.sem-mat-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.sem-mat-btn.active {
+  background: color-mix(in srgb, var(--mcol, var(--accent)) 12%, var(--surface));
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--mcol, var(--accent));
+}
+.mat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--mcol, var(--accent));
+  opacity: 0.85;
+}
 
 .sidebar-foot {
   margin-top: auto;
@@ -162,20 +245,21 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
+/* ===== MAIN & TOPBAR ===== */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  padding: 11px 20px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -196,10 +280,10 @@ a:hover { text-decoration: underline; }
 .search-input {
   width: 100%;
   padding: 9px 36px 9px 13px;
-  border-radius: 11px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 0.89rem;
+  font-size: 0.88rem;
   outline: none;
 }
 .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -217,115 +301,170 @@ a:hover { text-decoration: underline; }
   background: var(--surface);
   color: var(--ink);
   padding: 7px 12px;
-  border-radius: 10px;
+  border-radius: 9px;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all .15s;
+  transition: all .14s;
   white-space: nowrap;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn.pri { background: var(--accent); color: #fff; border-color: var(--accent); }
 .btn.pri:hover { background: var(--accent-dark); color: #fff; }
-.btn.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.btn.soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 .btn.soft:hover { border-color: var(--accent); }
 .btn.danger { color: var(--danger); }
 .btn.danger:hover { border-color: var(--danger); background: rgba(185,28,28,0.08); }
-.btn.sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 8px; }
+.btn.sm { padding: 5px 9px; font-size: 0.75rem; border-radius: 8px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .content {
-  padding: 20px 24px 48px;
-  max-width: 1180px;
+  padding: 18px 24px 48px;
+  max-width: 1160px;
   width: 100%;
   margin: 0 auto;
 }
 
-.sec-head {
+/* ===== SHELF (PLEGABLE POR SEMESTRE) ===== */
+.shelf-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 22px 0 12px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
-.sec-head:first-child { margin-top: 4px; }
-.sec-title { font-size: 1.05rem; font-weight: 800; margin: 0; }
-.sec-meta { font-size: 0.78rem; color: var(--muted); }
+.shelf-head h1 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+
+.sem-acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 11px;
+  overflow: hidden;
+}
+.sem-acc-head {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+  transition: background .14s;
+}
+.sem-acc-head:hover { background: var(--surface-2); }
+.sem-acc.open .sem-acc-head {
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+.sem-acc-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.sem-acc.open .sem-acc-title { color: var(--accent); }
+.sem-acc-arrow {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: inline-block;
+  transition: transform .16s;
+}
+.sem-acc.open .sem-acc-arrow { transform: rotate(90deg); color: var(--accent); }
+.sem-acc-body {
+  display: none;
+  padding: 14px;
+  background: var(--bg);
+}
+.sem-acc.open .sem-acc-body { display: block; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
 }
 
+/* Tarjeta sutil por materia */
 .nb-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--nb-color, var(--accent));
   border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-  box-shadow: 0 2px 8px rgba(36, 25, 20, 0.04);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  box-shadow: 0 2px 6px rgba(31, 23, 26, 0.03);
 }
-.nb-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.nb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--nb-color, var(--accent));
+}
 
 .nb-cover {
-  height: 74px;
-  padding: 12px 14px;
-  color: #fff;
+  padding: 12px 14px 10px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  position: relative;
-  background-color: var(--nb-color, #6f3b2c);
-}
-.nb-cover.pat-clasico {
-  background-image: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(0,0,0,0.22));
+  gap: 8px;
+  background-color: color-mix(in srgb, var(--nb-color, var(--accent)) 9%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--nb-color, var(--accent)) 16%, var(--border));
 }
 .nb-cover.pat-cuadricula {
   background-image:
-    linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
-  background-size: 16px 16px;
+    linear-gradient(color-mix(in srgb, var(--nb-color, var(--accent)) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--nb-color, var(--accent)) 10%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 .nb-cover.pat-diagonal {
-  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 10px, transparent 10px 20px);
+  background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--nb-color, var(--accent)) 8%, transparent) 0 8px, transparent 8px 16px);
+}
+.nb-cover.pat-clasico {
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--nb-color, var(--accent)) 12%, transparent), transparent);
 }
 .nb-cover.pat-liso { background-image: none; }
 
 .nb-icon {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   line-height: 1;
-  background: rgba(0,0,0,0.2);
-  padding: 6px 8px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--nb-color, var(--accent)) 15%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--nb-color, var(--accent)) 24%, transparent);
 }
-.nb-badges { display: flex; gap: 5px; align-items: center; }
+.nb-badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .nb-pill {
   font-size: 0.67rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(0,0,0,0.28);
-  color: #fff;
+  background: var(--surface);
+  color: var(--nb-color, var(--accent));
+  border: 1px solid color-mix(in srgb, var(--nb-color, var(--accent)) 28%, var(--border));
 }
 
-.nb-body { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
-.nb-name { font-weight: 800; font-size: 0.96rem; line-height: 1.25; }
-.nb-sub { font-size: 0.78rem; color: var(--muted); }
+.nb-body { padding: 11px 14px 13px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.nb-name { font-weight: 800; font-size: 0.94rem; line-height: 1.25; color: var(--ink); }
+.nb-sub { font-size: 0.77rem; color: var(--muted); }
 .nb-stats {
   margin-top: auto;
   padding-top: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.72rem;
+  gap: 5px;
+  font-size: 0.71rem;
   color: var(--muted);
 }
 .nb-stat {
@@ -335,16 +474,23 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 
+/* ===== SUBJECT DETAIL (COLOR SUTIL PROPIO) ===== */
+.mat-scope {
+  --mat-c: var(--accent);
+}
+
 .mat-hero {
-  border-radius: 16px;
-  padding: 18px 20px;
-  color: #fff;
-  background-color: var(--nb-color, #6f3b2c);
-  margin-bottom: 16px;
+  border-radius: 15px;
+  padding: 16px 18px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--mat-c) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--mat-c) 24%, var(--border));
+  border-left: 5px solid var(--mat-c);
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow);
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(31, 23, 26, 0.04);
 }
 .mat-hero-top {
   display: flex;
@@ -353,102 +499,167 @@ a:hover { text-decoration: underline; }
   gap: 12px;
   flex-wrap: wrap;
 }
-.mat-hero h1 { margin: 0; font-size: 1.4rem; line-height: 1.2; display: flex; align-items: center; gap: 10px; }
-.mat-hero-sub { font-size: 0.84rem; opacity: 0.92; margin-top: 4px; }
-.mat-hero-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.mat-hero h1 {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mat-hero-ico {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 1.3rem;
+  background: color-mix(in srgb, var(--mat-c) 15%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--mat-c) 26%, transparent);
+}
+.mat-hero-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+.mat-hero-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .hero-btn {
-  border: 1px solid rgba(255,255,255,0.34);
-  background: rgba(0,0,0,0.22);
-  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--mat-c) 24%, var(--border));
+  background: var(--surface);
+  color: var(--ink);
   padding: 6px 11px;
   border-radius: 9px;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.hero-btn:hover { background: rgba(0,0,0,0.38); text-decoration: none; }
-
-.general-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.hero-btn:hover {
+  border-color: var(--mat-c);
+  color: var(--mat-c);
+  text-decoration: none;
 }
-.general-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.general-resumen { font-size: 0.87rem; white-space: pre-wrap; color: var(--ink); line-height: 1.55; }
-.temario-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 12px; border-radius: 10px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  font-size: 0.82rem; font-weight: 600; cursor: pointer;
-}
-.temario-chip:hover { border-color: var(--accent); color: var(--accent); }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tab {
   border: 1px solid var(--border);
   background: var(--surface);
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 700;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.tab:hover { border-color: var(--accent); color: var(--ink); }
-.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab:hover { border-color: var(--mat-c); color: var(--ink); }
+.tab.active {
+  background: color-mix(in srgb, var(--mat-c) 14%, var(--surface));
+  color: var(--mat-c);
+  border-color: var(--mat-c);
+}
 
-.subbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.subbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .subbar input, .subbar select {
   padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--surface); font-size: 0.83rem;
+  background: var(--surface); font-size: 0.82rem;
+}
+.subbar input:focus, .subbar select:focus {
+  outline: none;
+  border-color: var(--mat-c);
+}
+
+/* ===== APARTADO GENERAL INTEGRADO ===== */
+.general-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.general-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 17px;
+}
+.general-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.general-card-head h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--mat-c);
+}
+.general-resumen {
+  font-size: 0.88rem;
+  white-space: pre-wrap;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.temario-embed {
+  width: 100%;
+  height: 70vh;
+  min-height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #181416;
 }
 
 .batch-bar {
   background: var(--warn-bg); color: var(--warn-ink);
-  border: 1px solid var(--border); border-radius: 12px;
-  padding: 10px 14px; margin-bottom: 14px;
+  border: 1px solid var(--border); border-radius: 11px;
+  padding: 9px 14px; margin-bottom: 12px;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; font-size: 0.83rem; font-weight: 600;
+  gap: 10px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 600;
 }
 
+/* ===== UNIDADES (PLEGADAS POR DEFECTO) ===== */
 .unit-box {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  margin-bottom: 12px;
+  margin-bottom: 9px;
   overflow: hidden;
+  transition: border-color .14s;
+}
+.unit-box.open {
+  border-color: color-mix(in srgb, var(--mat-c, var(--accent)) 35%, var(--border));
 }
 .unit-head {
   padding: 11px 15px;
-  background: var(--surface-2);
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   cursor: pointer;
   user-select: none;
-  font-weight: 800;
-  font-size: 0.89rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: background .14s;
 }
-.unit-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.unit-arrow { font-size: 0.74rem; transition: transform .16s; color: var(--muted); }
-.unit-box.collapsed .unit-arrow { transform: rotate(-90deg); }
-.unit-box.collapsed .unit-list { display: none; }
+.unit-head:hover { background: var(--surface-2); }
+.unit-box.open .unit-head {
+  background: color-mix(in srgb, var(--mat-c, var(--accent)) 8%, var(--surface));
+  border-bottom: 1px solid var(--border);
+}
+.unit-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.unit-arrow {
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: inline-block;
+  transition: transform .15s;
+}
+.unit-box.open .unit-arrow {
+  transform: rotate(90deg);
+  color: var(--mat-c, var(--accent));
+}
+.unit-list { display: none; flex-direction: column; }
+.unit-box.open .unit-list { display: flex; }
 
-.unit-list { display: flex; flex-direction: column; }
 .file-row {
-  padding: 11px 15px;
+  padding: 10px 15px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -457,35 +668,37 @@ a:hover { text-decoration: underline; }
   flex-wrap: wrap;
   transition: background .12s;
 }
-.file-row:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.file-row:first-child { border-top: none; }
+.file-row:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
 
 .file-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 220px; }
 .file-ico {
-  width: 34px; height: 34px; border-radius: 9px;
+  width: 33px; height: 33px; border-radius: 9px;
   background: var(--surface-2); display: grid; place-items: center;
-  font-size: 1rem; flex-shrink: 0;
+  font-size: 0.98rem; flex-shrink: 0;
 }
 .file-info { min-width: 0; flex: 1; }
 .file-title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .num-badge {
-  font-size: 0.72rem; font-weight: 800; padding: 1px 6px;
-  border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+  font-size: 0.71rem; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+  background: color-mix(in srgb, var(--mat-c, var(--accent)) 13%, var(--surface));
+  color: var(--mat-c, var(--accent));
 }
 .num-input {
   width: 64px; padding: 3px 6px; border-radius: 6px;
   border: 1px solid var(--accent); background: var(--surface);
   font-size: 0.78rem; font-weight: 700;
 }
-.file-name { font-weight: 700; font-size: 0.9rem; word-break: break-word; cursor: pointer; }
-.file-name:hover { color: var(--accent); }
-.file-desc { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
+.file-name { font-weight: 700; font-size: 0.89rem; word-break: break-word; cursor: pointer; }
+.file-name:hover { color: var(--mat-c, var(--accent)); }
+.file-desc { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 .file-meta {
-  font-size: 0.73rem; color: var(--muted); margin-top: 4px;
+  font-size: 0.72rem; color: var(--muted); margin-top: 3px;
   display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
 }
 .pill {
   display: inline-flex; align-items: center; gap: 4px;
-  font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
 }
 .pill.ok { background: var(--ok-bg); color: var(--ok-ink); }
 .pill.info { background: var(--info-bg); color: var(--info-ink); }
@@ -495,39 +708,40 @@ a:hover { text-decoration: underline; }
 
 .act-trans {
   border: 1px solid transparent; background: var(--ok-bg); color: var(--ok-ink);
-  padding: 6px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+  padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700;
   cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
 .act-trans:hover { border-color: var(--ok-ink); }
 
 .act-res {
   border: 1px solid transparent; background: var(--info-bg); color: var(--info-ink);
-  padding: 6px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+  padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700;
   cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
 .act-res:hover { border-color: var(--info-ink); }
 
 .icon-btn {
   border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  width: 31px; height: 31px; border-radius: 8px; cursor: pointer;
-  display: grid; place-items: center; font-size: 0.85rem;
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+  display: grid; place-items: center; font-size: 0.84rem;
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .icon-btn.fav-on { color: #d97706; border-color: #d97706; background: var(--warn-bg); }
 
+/* ===== MODALS ===== */
 .modal {
   display: none; position: fixed; inset: 0;
-  background: rgba(16, 11, 9, 0.72); backdrop-filter: blur(3px);
+  background: rgba(18, 10, 13, 0.7); backdrop-filter: blur(3px);
   z-index: 100; padding: 16px; place-items: center;
 }
 .modal.open { display: grid; }
 .mbox {
   background: var(--surface); color: var(--ink);
-  border: 1px solid var(--border); border-radius: 16px;
+  border: 1px solid var(--border); border-radius: 15px;
   width: 100%; max-width: 560px; max-height: 90vh;
   display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
 }
-.mbox.wide { max-width: 1020px; height: 92vh; }
+.mbox.wide { max-width: 1040px; height: 92vh; }
 .mhead {
   padding: 13px 16px; border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -540,18 +754,42 @@ a:hover { text-decoration: underline; }
 }
 
 .field { margin-bottom: 12px; }
-.field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.field label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 .field input[type=text], .field input[type=url], .field input[type=password], .field select, .field textarea {
   width: 100%; padding: 8px 11px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--bg); font-size: 0.87rem;
+  border: 1px solid var(--border); background: var(--bg); font-size: 0.86rem;
 }
 .field textarea { min-height: 86px; resize: vertical; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-.swatches { display: flex; flex-wrap: wrap; gap: 7px; }
-.swatch { width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
-.swatch.active { border-color: var(--ink); transform: scale(1.1); }
+.swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.swatch {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.swatch-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.swatch.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--accent-soft); }
+.style-preview {
+  border-radius: 11px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  border: 1px solid color-mix(in srgb, var(--pv-c, var(--accent)) 28%, var(--border));
+  border-left: 4px solid var(--pv-c, var(--accent));
+  background: color-mix(in srgb, var(--pv-c, var(--accent)) 9%, var(--surface));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
+/* ===== LECTOR NATIVO ===== */
 .reader-toolbar {
   padding: 10px 16px; border-bottom: 1px solid var(--border);
   background: var(--surface-2); display: flex; align-items: center;
@@ -596,15 +834,15 @@ a:hover { text-decoration: underline; }
 .preview-iframe { width: 100%; height: 100%; border: none; background: #111; }
 
 .empty {
-  text-align: center; padding: 36px 20px; color: var(--muted);
+  text-align: center; padding: 34px 20px; color: var(--muted);
   background: var(--surface); border: 1px dashed var(--border);
-  border-radius: var(--radius); font-size: 0.9rem;
+  border-radius: var(--radius); font-size: 0.89rem;
 }
 
 .toast {
   position: fixed; bottom: 20px; right: 20px;
-  background: var(--espresso); color: #fff;
-  padding: 10px 15px; border-radius: 11px; font-size: 0.84rem; font-weight: 600;
+  background: var(--toast-bg); color: #fff;
+  padding: 10px 15px; border-radius: 11px; font-size: 0.83rem; font-weight: 600;
   box-shadow: var(--shadow); z-index: 200; opacity: 0;
   transform: translateY(10px); pointer-events: none; transition: all .2s;
 }
@@ -621,6 +859,7 @@ a:hover { text-decoration: underline; }
   .topbar { padding: 10px 12px; }
   .field-row { grid-template-columns: 1fr; }
   .reader-body { padding: 16px 14px 32px; }
+  .temario-embed { height: 58vh; min-height: 360px; }
 }
 </style>
 </head>
@@ -639,7 +878,7 @@ a:hover { text-decoration: underline; }
     </div>
 
     <div class="nav-sec">
-      <div class="nav-label">Explorar</div>
+      <div class="nav-label-row"><span class="nav-label">Explorar</span></div>
       <button class="nav-btn active" data-view="shelf"><span>📚 Estantería</span><span class="nav-count" id="cntShelf">0</span></button>
       <button class="nav-btn" data-view="favorites"><span>⭐ Favoritos</span><span class="nav-count" id="cntFav">0</span></button>
       <button class="nav-btn" data-view="books"><span>📖 Libros</span><span class="nav-count" id="cntBooks">0</span></button>
@@ -648,7 +887,7 @@ a:hover { text-decoration: underline; }
     <div class="nav-sec" id="semNav"></div>
 
     <div class="sidebar-foot">
-      <div id="footStats">0 archivos</div>
+      <div id="footStats">0 recursos</div>
       <div style="display:flex;gap:6px;">
         <button class="btn sm" id="btnConfig" style="flex:1;justify-content:center;">⚙ Clave / API</button>
         <button class="btn sm" id="btnRefreshSide" style="flex:1;justify-content:center;">🔄 Índice</button>
@@ -660,7 +899,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <button class="menu-toggle" id="btnMenu">☰</button>
       <div class="search-wrap">
-        <input class="search-input" id="globalSearch" type="text" placeholder="Buscar clases, audios, transcripciones, libros o unidades...">
+        <input class="search-input" id="globalSearch" type="text" placeholder="Buscar clases, audios, transcripciones, resúmenes o libros...">
         <button class="search-clear" id="btnClearSearch">✕</button>
       </div>
       <div class="top-actions">
@@ -780,6 +1019,13 @@ a:hover { text-decoration: underline; }
   <div class="mbox">
     <div class="mhead"><h2>Personalizar libreta</h2><button class="btn sm" onclick="closeModal('styleModal')">✕</button></div>
     <div class="mbody">
+      <div class="style-preview" id="stPreview">
+        <span id="stPrevIco" style="font-size:1.3rem;">📘</span>
+        <div>
+          <div id="stPrevName" style="font-weight:800;font-size:0.95rem;">Materia</div>
+          <div id="stPrevSub" style="font-size:0.76rem;color:var(--muted);">Vista previa sutil</div>
+        </div>
+      </div>
       <div class="field-row">
         <div class="field">
           <label>Nombre visible (alias)</label>
@@ -801,7 +1047,7 @@ a:hover { text-decoration: underline; }
         </div>
       </div>
       <div class="field">
-        <label>Color de portada</label>
+        <label>Color propio de la materia (aplicado de forma sutil)</label>
         <div class="swatches" id="stSwatches"></div>
       </div>
       <div class="field-row">
@@ -917,8 +1163,16 @@ const LS_RFS   = "boveda_reader_fs";
 const MD_FENCE = "\x60\x60\x60";
 
 const PALETTE = [
-  "#6f3b2c", "#9a3f2a", "#881337", "#3f4f3c", "#1e4d5c",
-  "#2c3e66", "#5c3b6f", "#7c5827", "#3d332e", "#2b5853"
+  { hex: "#881337", name: "Vino" },
+  { hex: "#9f3a38", name: "Terracota" },
+  { hex: "#1d4e89", name: "Azul clínico" },
+  { hex: "#1e6b5c", name: "Verde quir." },
+  { hex: "#4a6b4e", name: "Salvia" },
+  { hex: "#6b3fa0", name: "Ciruela" },
+  { hex: "#9a6b26", name: "Ámbar" },
+  { hex: "#3f5368", name: "Pizarra" },
+  { hex: "#7c3e66", name: "Malva" },
+  { hex: "#4a4347", name: "Grafito" }
 ];
 
 let API_URL = localStorage.getItem(LS_API) || DEFAULT_API_URL;
@@ -937,7 +1191,10 @@ let STATE = {
   bookFilter: "ALL",
   batchMode: false,
   batchEdits: {},
-  collapsedUnits: {}
+  expandedSemSide: {},
+  expandedSemShelf: {},
+  expandedUnits: {},
+  expandedBookCols: {}
 };
 
 let CURRENT_READER = {
@@ -957,6 +1214,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+function jsArg(s) {
+  return esc(String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+}
 
 window.addEventListener("error", (ev) => {
   const box = $("content");
@@ -981,6 +1242,10 @@ function closeModal(id) {
 
 function cleanLabel(str) {
   return String(str || "").replace(/^\d+[_-\s]+/, "").replace(/_/g, " ").trim() || String(str || "");
+}
+
+function cleanUnitDisplay(u) {
+  return String(u || "General").split(" / ").map(seg => cleanLabel(seg)).join(" › ");
 }
 
 function cleanFileName(item) {
@@ -1038,7 +1303,11 @@ function getCatIcon(item) {
 function defaultColorFor(str) {
   let h = 0;
   for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
-  return PALETTE[Math.abs(h) % PALETTE.length];
+  return PALETTE[Math.abs(h) % PALETTE.length].hex;
+}
+
+function getMateriaColor(m) {
+  return (m && m.estilo && m.estilo.color) ? m.estilo.color : defaultColorFor(m.periodo + "/" + m.materia);
 }
 
 function getMateriaObj(periodo, materia) {
@@ -1149,6 +1418,20 @@ function toggleTheme() {
   localStorage.setItem(LS_THEME, cur);
 }
 
+/* ===== SIDEBAR (SEMESTRES PLEGADOS POR DEFECTO) ===== */
+function toggleSemSide(per) {
+  STATE.expandedSemSide[per] = !STATE.expandedSemSide[per];
+  renderSidebar();
+}
+
+function toggleAllSemSide() {
+  const mats = (DATA && DATA.materias) || [];
+  const periodos = [...new Set(mats.map(m => m.periodo))];
+  const anyOpen = periodos.some(p => STATE.expandedSemSide[p]);
+  periodos.forEach(p => { STATE.expandedSemSide[p] = !anyOpen; });
+  renderSidebar();
+}
+
 function renderSidebar() {
   if (!DATA) return;
   const mats = DATA.materias || [];
@@ -1174,23 +1457,36 @@ function renderSidebar() {
     byPer.get(m.periodo).push(m);
   });
   const periodos = [...byPer.keys()].sort((a, b) => b.localeCompare(a, "es", { numeric: true }));
+  const anyOpen = periodos.some(p => STATE.expandedSemSide[p]);
 
-  let html = `<div class="nav-label">Semestres</div>`;
+  let html = `<div class="nav-label-row">
+    <span class="nav-label">Semestres</span>
+    <button class="link-mini" onclick="toggleAllSemSide()">${anyOpen ? "Plegar" : "Abrir"}</button>
+  </div>`;
+
   periodos.forEach(per => {
     const list = byPer.get(per);
-    const isPerActive = !STATE.globalQuery && STATE.view === "semester" && STATE.periodo === per;
-    html += `<div class="sem-group">
-      <button class="nav-btn ${isPerActive ? "active" : ""}" onclick="goSemester('${esc(per)}')">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cleanLabel(per))}</span>
-        <span class="nav-count">${list.length}</span>
-      </button>
+    const isOpen = !!STATE.expandedSemSide[per];
+    const isPerActive = !STATE.globalQuery && STATE.view === "materia" && STATE.periodo === per;
+
+    html += `<div class="sem-group ${isOpen ? "open" : ""}">
+      <div class="sem-row">
+        <button class="sem-toggle ${isPerActive ? "active" : ""}" onclick="toggleSemSide('${jsArg(per)}')">
+          <span style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <span class="sem-chev">▸</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cleanLabel(per))}</span>
+          </span>
+          <span class="nav-count">${list.length}</span>
+        </button>
+      </div>
       <div class="sem-sub">`;
     list.forEach(m => {
       const active = !STATE.globalQuery && STATE.view === "materia" && STATE.periodo === m.periodo && STATE.materia === m.materia;
-      const ico = (m.estilo && m.estilo.icono) ? m.estilo.icono : "📘";
+      const col = getMateriaColor(m);
       const label = (m.estilo && m.estilo.alias) ? m.estilo.alias : cleanLabel(m.materia);
-      html += `<button class="sem-mat-btn ${active ? "active" : ""}" onclick="goMateria('${esc(m.periodo)}','${esc(m.materia)}')">
-        <span>${esc(ico)}</span><span style="overflow:hidden;text-overflow:ellipsis;">${esc(label)}</span>
+      html += `<button class="sem-mat-btn ${active ? "active" : ""}" style="--mcol:${esc(col)}" onclick="goMateria('${jsArg(m.periodo)}','${jsArg(m.materia)}')">
+        <span class="mat-dot"></span>
+        <span style="overflow:hidden;text-overflow:ellipsis;">${esc(label)}</span>
       </button>`;
     });
     html += `</div></div>`;
@@ -1203,33 +1499,47 @@ function renderAll() {
   if (!DATA) return;
   if (STATE.globalQuery.trim()) { renderGlobalSearch(); return; }
   if (STATE.view === "shelf") renderShelf();
-  else if (STATE.view === "semester") renderShelf(STATE.periodo);
   else if (STATE.view === "favorites") renderFavorites();
   else if (STATE.view === "books") renderBooks();
   else if (STATE.view === "materia") renderMateria();
 }
 
+/* ===== ESTANTERÍA (SEMESTRES PLEGADOS POR DEFECTO) ===== */
+function toggleSemShelf(per) {
+  STATE.expandedSemShelf[per] = !STATE.expandedSemShelf[per];
+  renderShelf();
+}
+
+function toggleAllSemShelf() {
+  const periodos = [...new Set((DATA.materias || []).map(m => m.periodo))];
+  const anyOpen = periodos.some(p => STATE.expandedSemShelf[p]);
+  periodos.forEach(p => { STATE.expandedSemShelf[p] = !anyOpen; });
+  renderShelf();
+}
+
 function renderMateriaCard(m) {
   const est = m.estilo || {};
-  const color = est.color || defaultColorFor(m.periodo + "/" + m.materia);
+  const color = getMateriaColor(m);
   const pat = est.patron || "clasico";
   const ico = est.icono || "📘";
   const name = est.alias || cleanLabel(m.materia);
   const archs = m.archivos || [];
   const audios = archs.filter(a => a.categoria === "Audio").length;
   const trans = archs.filter(a => a.transcripcion || a.resumen).length;
+  const hasTemario = !!(est.temarioUrl || (m.temarioAuto && m.temarioAuto.url));
 
-  return `<div class="nb-card" onclick="goMateria('${esc(m.periodo)}','${esc(m.materia)}')">
-    <div class="nb-cover pat-${esc(pat)}" style="--nb-color:${esc(color)}">
+  return `<div class="nb-card" style="--nb-color:${esc(color)}" onclick="goMateria('${jsArg(m.periodo)}','${jsArg(m.materia)}')">
+    <div class="nb-cover pat-${esc(pat)}">
       <div class="nb-icon">${esc(ico)}</div>
       <div class="nb-badges">
         ${est.fijada ? `<span class="nb-pill">📌 Fijada</span>` : ""}
         ${est.estado ? `<span class="nb-pill">${esc(est.estado)}</span>` : ""}
+        ${hasTemario ? `<span class="nb-pill">📑 Temario</span>` : ""}
       </div>
     </div>
     <div class="nb-body">
       <div class="nb-name">${esc(name)}</div>
-      ${est.subtitulo ? `<div class="nb-sub">${esc(est.subtitulo)}</div>` : `<div class="nb-sub">${esc(cleanLabel(m.periodo))}</div>`}
+      <div class="nb-sub">${esc(est.subtitulo || cleanLabel(m.periodo))}</div>
       <div class="nb-stats">
         <span class="nb-stat">📄 ${archs.length}</span>
         ${audios ? `<span class="nb-stat">🎧 ${audios}</span>` : ""}
@@ -1239,18 +1549,11 @@ function renderMateriaCard(m) {
   </div>`;
 }
 
-function renderShelf(onlyPeriodo = "") {
-  const mats = (DATA.materias || []).filter(m => !onlyPeriodo || m.periodo === onlyPeriodo);
+function renderShelf() {
+  const mats = DATA.materias || [];
   if (!mats.length) {
     $("content").innerHTML = `<div class="empty">No hay materias registradas todavía.</div>`;
     return;
-  }
-
-  let html = "";
-  const pinned = !onlyPeriodo ? mats.filter(m => m.estilo && m.estilo.fijada) : [];
-  if (pinned.length) {
-    html += `<div class="sec-head"><h2 class="sec-title">📌 Fijadas</h2><span class="sec-meta">${pinned.length} materias</span></div>
-      <div class="grid">${pinned.map(renderMateriaCard).join("")}</div>`;
   }
 
   const byPer = new Map();
@@ -1259,19 +1562,49 @@ function renderShelf(onlyPeriodo = "") {
     byPer.get(m.periodo).push(m);
   });
   const periodos = [...byPer.keys()].sort((a, b) => b.localeCompare(a, "es", { numeric: true }));
+  const anyOpen = periodos.some(p => STATE.expandedSemShelf[p]);
+
+  let html = `<div class="shelf-head">
+    <h1>Estantería por semestres</h1>
+    <button class="btn sm" onclick="toggleAllSemShelf()">${anyOpen ? "▾ Plegar todos los semestres" : "▸ Desplegar todos los semestres"}</button>
+  </div>`;
+
+  const pinned = mats.filter(m => m.estilo && m.estilo.fijada);
+  if (pinned.length) {
+    html += `<div class="sem-acc open">
+      <div class="sem-acc-head" style="cursor:default;">
+        <div class="sem-acc-title"><span>📌 Materias fijadas</span></div>
+        <span class="nav-count">${pinned.length}</span>
+      </div>
+      <div class="sem-acc-body"><div class="grid">${pinned.map(renderMateriaCard).join("")}</div></div>
+    </div>`;
+  }
 
   periodos.forEach(per => {
     const list = byPer.get(per);
-    html += `<div class="sec-head">
-      <h2 class="sec-title">${esc(cleanLabel(per))}</h2>
-      <span class="sec-meta">${list.length} materias</span>
-    </div>
-    <div class="grid">${list.map(renderMateriaCard).join("")}</div>`;
+    const isOpen = !!STATE.expandedSemShelf[per];
+    const totalRes = list.reduce((acc, m) => acc + (m.archivos ? m.archivos.length : 0), 0);
+    html += `<div class="sem-acc ${isOpen ? "open" : ""}">
+      <div class="sem-acc-head" onclick="toggleSemShelf('${jsArg(per)}')">
+        <div class="sem-acc-title">
+          <span class="sem-acc-arrow">▸</span>
+          <span>${esc(cleanLabel(per))}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${totalRes ? `<span style="font-size:0.75rem;color:var(--muted);">${totalRes} archivos</span>` : ""}
+          <span class="nav-count">${list.length} materias</span>
+        </div>
+      </div>
+      <div class="sem-acc-body">
+        <div class="grid">${list.map(renderMateriaCard).join("")}</div>
+      </div>
+    </div>`;
   });
 
   $("content").innerHTML = html;
 }
 
+/* ===== FILA DE ARCHIVO (OPCIÓN A) ===== */
 function renderFileRow(item, materiaObj, showContext = false) {
   const title = cleanFileName(item);
   const fav = isFav(item.id);
@@ -1281,22 +1614,22 @@ function renderFileRow(item, materiaObj, showContext = false) {
   const isTextNote = !isAudio && isReadableTextFile(item);
 
   const clickAction = item.soloTexto
-    ? (hasRes ? `openReader('${esc(item.id)}','resumen')` : `openReader('${esc(item.id)}','transcripcion')`)
+    ? (hasRes ? `openReader('${jsArg(item.id)}','resumen')` : `openReader('${jsArg(item.id)}','transcripcion')`)
     : (item.categoria === "Enlace"
-        ? `window.open('${esc(item.url)}','_blank','noopener')`
-        : (isTextNote ? `openReader('${esc(item.id)}','nota')` : `openPreview('${esc(item.id)}')`));
+        ? `window.open('${jsArg(item.url)}','_blank','noopener')`
+        : (isTextNote ? `openReader('${jsArg(item.id)}','nota')` : `openPreview('${jsArg(item.id)}')`));
 
   const numWidget = STATE.batchMode && !showContext
-    ? `<input class="num-input" value="${esc(STATE.batchEdits[item.id] !== undefined ? STATE.batchEdits[item.id] : (item.numeroManual || item.numero || ""))}" oninput="onBatchInput('${esc(item.id)}', this.value)" placeholder="#">`
+    ? `<input class="num-input" value="${esc(STATE.batchEdits[item.id] !== undefined ? STATE.batchEdits[item.id] : (item.numeroManual || item.numero || ""))}" oninput="onBatchInput('${jsArg(item.id)}', this.value)" placeholder="#">`
     : (item.numero ? `<span class="num-badge">${esc(item.numero)}</span>` : "");
 
   let ctxText = "";
   if (showContext) {
     if (materiaObj) {
       const mName = (materiaObj.estilo && materiaObj.estilo.alias) || cleanLabel(materiaObj.materia);
-      ctxText = `${mName} · ${cleanLabel(item.unidad)}`;
+      ctxText = `${mName} · ${cleanUnitDisplay(item.unidad)}`;
     } else if (item.esLibroGeneral) {
-      ctxText = `Biblioteca General · ${cleanLabel(item.unidad)}`;
+      ctxText = `Biblioteca General · ${cleanUnitDisplay(item.unidad)}`;
     }
   }
 
@@ -1320,18 +1653,31 @@ function renderFileRow(item, materiaObj, showContext = false) {
     </div>
 
     <div class="file-actions">
-      ${!item.soloTexto && isAudio ? `<button class="btn sm" onclick="openPreview('${esc(item.id)}')" title="Escuchar audio original">🎧 Escuchar</button>` : ""}
-      ${hasRes ? `<button class="act-res" onclick="openReader('${esc(item.id)}','resumen')">✨ Resumen</button>` : ""}
-      ${hasTrans ? `<button class="act-trans" onclick="openReader('${esc(item.id)}','transcripcion')">📝 Transcripción</button>` : ""}
-      ${isTextNote ? `<button class="act-trans" onclick="openReader('${esc(item.id)}','nota')">📖 Leer rápido</button>` : ""}
-      ${!isAudio && !isTextNote && item.categoria !== "Enlace" ? `<button class="btn sm" onclick="openPreview('${esc(item.id)}')">👁 Ver</button>` : ""}
+      ${!item.soloTexto && isAudio ? `<button class="btn sm" onclick="openPreview('${jsArg(item.id)}')" title="Escuchar audio original">🎧 Escuchar</button>` : ""}
+      ${hasRes ? `<button class="act-res" onclick="openReader('${jsArg(item.id)}','resumen')">✨ Resumen</button>` : ""}
+      ${hasTrans ? `<button class="act-trans" onclick="openReader('${jsArg(item.id)}','transcripcion')">📝 Transcripción</button>` : ""}
+      ${isTextNote ? `<button class="act-trans" onclick="openReader('${jsArg(item.id)}','nota')">📖 Leer rápido</button>` : ""}
+      ${!isAudio && !isTextNote && item.categoria !== "Enlace" ? `<button class="btn sm" onclick="openPreview('${jsArg(item.id)}')">👁 Ver</button>` : ""}
       ${item.categoria === "Enlace" ? `<a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">↗ Abrir</a>` : ""}
-      <button class="icon-btn ${fav ? "fav-on" : ""}" onclick="toggleFav('${esc(item.id)}')" title="Favorito">${fav ? "★" : "☆"}</button>
+      <button class="icon-btn ${fav ? "fav-on" : ""}" onclick="toggleFav('${jsArg(item.id)}')" title="Favorito">${fav ? "★" : "☆"}</button>
       ${item.categoria === "Enlace" && item.origenEnlace === "json" && materiaObj
-        ? `<button class="icon-btn" onclick="openLinkModal('${esc(materiaObj.periodo)}','${esc(materiaObj.materia)}','${esc(item.id)}')" title="Editar enlace">✎</button>`
-        : `<button class="icon-btn" onclick="openMetaModal('${esc(item.id)}')" title="Editar metadatos">✎</button>`}
+        ? `<button class="icon-btn" onclick="openLinkModal('${jsArg(materiaObj.periodo)}','${jsArg(materiaObj.materia)}','${jsArg(item.id)}')" title="Editar enlace">✎</button>`
+        : `<button class="icon-btn" onclick="openMetaModal('${jsArg(item.id)}')" title="Editar metadatos">✎</button>`}
     </div>
   </div>`;
+}
+
+/* ===== VISTA DE MATERIA (GENERAL + TEMARIO + UNIDADES PLEGADAS) ===== */
+function toggleUnit(uKey) {
+  STATE.expandedUnits[uKey] = !STATE.expandedUnits[uKey];
+  renderMateria();
+}
+
+function toggleAllUnits(sortedUnits, m) {
+  const keys = sortedUnits.map(u => `${m.periodo}/${m.materia}/${u}`);
+  const anyOpen = keys.some(k => STATE.expandedUnits[k]);
+  keys.forEach(k => { STATE.expandedUnits[k] = !anyOpen; });
+  renderMateria();
 }
 
 function renderMateria() {
@@ -1339,8 +1685,7 @@ function renderMateria() {
   if (!m) { renderShelf(); return; }
 
   const est = m.estilo || {};
-  const color = est.color || defaultColorFor(m.periodo + "/" + m.materia);
-  const pat = est.patron || "clasico";
+  const color = getMateriaColor(m);
   const ico = est.icono || "📘";
   const name = est.alias || cleanLabel(m.materia);
   const clave = m.periodo + "/" + m.materia;
@@ -1360,49 +1705,73 @@ function renderMateria() {
 
   const temarioUrl = est.temarioUrl || (m.temarioAuto && m.temarioAuto.url) || "";
   const temarioPreview = est.temarioPreview || (m.temarioAuto && m.temarioAuto.preview) || "";
-  const temarioNombre = est.temarioNombre || (m.temarioAuto && m.temarioAuto.nombre) || "Temario";
+  const temarioNombre = est.temarioNombre || (m.temarioAuto && m.temarioAuto.nombre) || "Programa / Temario";
 
-  let html = `<div class="mat-hero pat-${esc(pat)}" style="--nb-color:${esc(color)}">
+  let html = `<div class="mat-scope" style="--mat-c:${esc(color)}">
+  <div class="mat-hero">
     <div class="mat-hero-top">
       <div>
-        <h1><span>${esc(ico)}</span><span>${esc(name)}</span></h1>
+        <h1><span class="mat-hero-ico">${esc(ico)}</span><span>${esc(name)}</span></h1>
         <div class="mat-hero-sub">${esc(cleanLabel(m.periodo))}${est.subtitulo ? " · " + esc(est.subtitulo) : ""}${est.estado ? " · " + esc(est.estado) : ""}</div>
       </div>
       <div class="mat-hero-actions">
         ${m.notebooklm ? `<a class="hero-btn" href="${esc(m.notebooklm)}" target="_blank" rel="noopener">🚀 NotebookLM</a>` : ""}
         ${m.externo ? `<a class="hero-btn" href="${esc(m.externo)}" target="_blank" rel="noopener">🌐 Enlace externo</a>` : ""}
-        ${temarioUrl ? `<button class="hero-btn" onclick="openTemario('${esc(temarioNombre)}','${esc(temarioUrl)}','${esc(temarioPreview)}')">📑 Temario</button>` : ""}
-        <button class="hero-btn" onclick="openGeneralModal()">📋 General</button>
+        ${temarioUrl ? `<button class="hero-btn" onclick="setTab('GENERAL')">📑 Ver Temario</button>` : ""}
+        <button class="hero-btn" onclick="openGeneralModal()">⚙ Editar General</button>
         <button class="hero-btn" onclick="openStyleModal()">🎨 Portada</button>
-        <button class="hero-btn" onclick="openLinkModal('${esc(m.periodo)}','${esc(m.materia)}')">+ Enlace</button>
+        <button class="hero-btn" onclick="openLinkModal('${jsArg(m.periodo)}','${jsArg(m.materia)}')">+ Enlace</button>
       </div>
     </div>
   </div>`;
 
-  if (est.resumen || temarioUrl) {
-    html += `<div class="general-box">
-      <div class="general-head">
-        <strong style="font-size:0.86rem;">General de la materia</strong>
-        <button class="btn sm" onclick="openGeneralModal()">Editar</button>
-      </div>
-      ${est.resumen ? `<div class="general-resumen">${esc(est.resumen)}</div>` : ""}
-      ${temarioUrl ? `<div><button class="temario-chip" onclick="openTemario('${esc(temarioNombre)}','${esc(temarioUrl)}','${esc(temarioPreview)}')">📑 ${esc(temarioNombre)}</button></div>` : ""}
-    </div>`;
-  }
-
   const tabDefs = [
     ["ALL", "Todos", counts.ALL],
+    ["GENERAL", "📋 General y Temario", null],
     ["Audio", "🎧 Audios", counts.Audio],
     ["Diapositivas", "🖼️ Diapositivas", counts.Diapositivas],
     ["PDF", "📕 PDFs", counts.PDF],
     ["Nota", "📝 Notas", counts.Nota],
     ["Enlace", "🔗 Enlaces", counts.Enlace],
-    ["Libros", "📖 Libros vinculados", counts.Libros]
+    ["Libros", "📖 Libros", counts.Libros]
   ];
 
   html += `<div class="tabs">${tabDefs.map(([k, lbl, c]) =>
-    `<button class="tab ${STATE.tab === k ? "active" : ""}" onclick="setTab('${k}')">${lbl} (${c})</button>`
+    `<button class="tab ${STATE.tab === k ? "active" : ""}" onclick="setTab('${k}')">${lbl}${c !== null ? ` (${c})` : ""}</button>`
   ).join("")}</div>`;
+
+  // PESTAÑA GENERAL Y TEMARIO INTEGRADO
+  if (STATE.tab === "GENERAL") {
+    html += `<div class="general-grid">
+      <div class="general-card">
+        <div class="general-card-head">
+          <h3>Notas generales y evaluación</h3>
+          <button class="btn sm" onclick="openGeneralModal()">✎ Editar General</button>
+        </div>
+        ${est.resumen
+          ? `<div class="general-resumen">${esc(est.resumen)}</div>`
+          : `<div style="font-size:0.84rem;color:var(--muted);">Aún no agregas notas generales (horario, docente, criterios de evaluación o avisos). Toca <strong>Editar General</strong> para añadirlas.</div>`}
+      </div>
+
+      <div class="general-card">
+        <div class="general-card-head">
+          <h3>📑 Temario oficial${temarioUrl ? " · " + esc(temarioNombre) : ""}</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${temarioUrl ? `<a class="btn sm" href="${esc(temarioUrl)}" target="_blank" rel="noopener">↗ Abrir en Drive</a>` : ""}
+            ${temarioPreview ? `<button class="btn sm" onclick="openTemario('${jsArg(temarioNombre)}','${jsArg(temarioUrl)}','${jsArg(temarioPreview)}')">⛶ Pantalla completa</button>` : ""}
+            <button class="btn sm soft" onclick="openGeneralModal()">Cambiar temario</button>
+          </div>
+        </div>
+        ${temarioPreview
+          ? `<iframe class="temario-embed" src="${esc(temarioPreview)}" allow="autoplay"></iframe>`
+          : (temarioUrl
+              ? `<div class="empty">Este temario apunta a un enlace externo.<br><br><a class="btn pri" href="${esc(temarioUrl)}" target="_blank" rel="noopener">↗ Abrir temario</a></div>`
+              : `<div class="empty">No se detectó un archivo de temario en esta materia.<br>Sube el PDF del programa a Drive o enlázalo desde <strong>Cambiar temario</strong>.</div>`)}
+      </div>
+    </div></div>`;
+    $("content").innerHTML = html;
+    return;
+  }
 
   let pool = STATE.tab === "Libros"
     ? linkedBooks
@@ -1415,13 +1784,31 @@ function renderMateria() {
     STATE.unitFilter = "ALL";
   }
 
+  const term = STATE.localQuery.trim().toLowerCase();
+  const filtered = pool.filter(a => {
+    if (STATE.unitFilter !== "ALL" && (a.unidad || "General") !== STATE.unitFilter) return false;
+    if (!term) return true;
+    const hay = [a.nombre, a.alias, a.descripcion, a.unidad, a.numero, a.categoria].join(" ").toLowerCase();
+    return hay.includes(term);
+  });
+
+  const byUnit = new Map();
+  filtered.forEach(a => {
+    const u = a.unidad || "General";
+    if (!byUnit.has(u)) byUnit.set(u, []);
+    byUnit.get(u).push(a);
+  });
+  const sortedUnits = [...byUnit.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+  const anyUnitOpen = sortedUnits.some(u => STATE.expandedUnits[`${m.periodo}/${m.materia}/${u}`]);
+
   html += `<div class="subbar">
-    <input type="text" placeholder="Filtrar dentro de esta materia..." value="${esc(STATE.localQuery)}" oninput="setLocalQuery(this.value)" style="flex:1;min-width:190px;">
-    <select onchange="setUnitFilter(this.value)">
+    <input type="text" placeholder="Filtrar clases o temas..." value="${esc(STATE.localQuery)}" oninput="setLocalQuery(this.value)" style="flex:1;min-width:180px;">
+    <select onchange="setUnitFilter(this.value)" style="max-width:340px;">
       <option value="ALL">Todas las unidades (${units.length})</option>
-      ${units.map(u => `<option value="${esc(u)}" ${STATE.unitFilter === u ? "selected" : ""}>${esc(cleanLabel(u))}</option>`).join("")}
+      ${units.map(u => `<option value="${esc(u)}" ${STATE.unitFilter === u ? "selected" : ""}>${esc(cleanUnitDisplay(u))}</option>`).join("")}
     </select>
-    <button class="btn ${STATE.batchMode ? "pri" : ""}" onclick="toggleBatchMode()">🔢 ${STATE.batchMode ? "Salir de numeración" : "Numerar rápido"}</button>
+    ${sortedUnits.length > 1 ? `<button class="btn sm" id="btnToggleAllUnits">${anyUnitOpen ? "▾ Plegar temas" : "▸ Abrir temas"}</button>` : ""}
+    <button class="btn sm ${STATE.batchMode ? "pri" : ""}" onclick="toggleBatchMode()">🔢 ${STATE.batchMode ? "Salir" : "Numerar"}</button>
   </div>`;
 
   if (STATE.batchMode) {
@@ -1434,40 +1821,29 @@ function renderMateria() {
     </div>`;
   }
 
-  const term = STATE.localQuery.trim().toLowerCase();
-  const filtered = pool.filter(a => {
-    if (STATE.unitFilter !== "ALL" && (a.unidad || "General") !== STATE.unitFilter) return false;
-    if (!term) return true;
-    const hay = [a.nombre, a.alias, a.descripcion, a.unidad, a.numero, a.categoria].join(" ").toLowerCase();
-    return hay.includes(term);
-  });
-
   if (!filtered.length) {
-    html += `<div class="empty">No hay archivos que coincidan con este filtro.</div>`;
+    html += `<div class="empty">No hay archivos que coincidan con este filtro.</div></div>`;
     $("content").innerHTML = html;
     return;
   }
 
-  const byUnit = new Map();
-  filtered.forEach(a => {
-    const u = a.unidad || "General";
-    if (!byUnit.has(u)) byUnit.set(u, []);
-    byUnit.get(u).push(a);
-  });
+  const autoOpen = !!(term || STATE.unitFilter !== "ALL" || STATE.batchMode);
 
-  const sortedUnits = [...byUnit.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
   sortedUnits.forEach(u => {
     const list = sortFiles(byUnit.get(u));
     const uKey = `${m.periodo}/${m.materia}/${u}`;
-    const isCol = !!STATE.collapsedUnits[uKey];
-    const transCount = list.filter(x => x.transcripcion || x.resumen).length;
-    html += `<div class="unit-box ${isCol ? "collapsed" : ""}">
-      <div class="unit-head" onclick="toggleUnit('${esc(uKey)}')">
+    const isOpen = autoOpen || !!STATE.expandedUnits[uKey];
+    const transCount = list.filter(x => x.transcripcion).length;
+    const resCount = list.filter(x => x.resumen).length;
+
+    html += `<div class="unit-box ${isOpen ? "open" : ""}">
+      <div class="unit-head" onclick="toggleUnit('${jsArg(uKey)}')">
         <div class="unit-head-left">
-          <span class="unit-arrow">▼</span>
-          <span>${esc(cleanLabel(u))}</span>
+          <span class="unit-arrow">▸</span>
+          <span>${esc(cleanUnitDisplay(u))}</span>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+          ${resCount ? `<span class="pill info">✨ ${resCount}</span>` : ""}
           ${transCount ? `<span class="pill ok">📝 ${transCount}</span>` : ""}
           <span class="nav-count">${list.length}</span>
         </div>
@@ -1476,9 +1852,14 @@ function renderMateria() {
     </div>`;
   });
 
+  html += `</div>`;
   $("content").innerHTML = html;
+
+  const btnAll = $("btnToggleAllUnits");
+  if (btnAll) btnAll.onclick = () => toggleAllUnits(sortedUnits, m);
 }
 
+/* ===== FAVORITOS, LIBROS Y BÚSQUEDA ===== */
 function renderFavorites() {
   const favSet = new Set((DATA.favoritos || []).map(String));
   const items = [];
@@ -1487,46 +1868,72 @@ function renderFavorites() {
     (m.archivos || []).forEach(a => { if (favSet.has(String(a.id))) items.push({ item: a, m }); });
   });
 
-  let html = `<div class="sec-head"><h2 class="sec-title">⭐ Favoritos</h2><span class="sec-meta">${items.length} elementos</span></div>`;
+  let html = `<div class="shelf-head"><h1>⭐ Favoritos (${items.length})</h1></div>`;
   if (!items.length) {
     html += `<div class="empty">Todavía no tienes favoritos. Toca la estrella ☆ en cualquier clase, transcripción o libro para fijarlo aquí.</div>`;
   } else {
-    html += `<div class="unit-box"><div class="unit-list">${items.map(x => renderFileRow(x.item, x.m, true)).join("")}</div></div>`;
+    html += `<div class="unit-box open"><div class="unit-list">${items.map(x => renderFileRow(x.item, x.m, true)).join("")}</div></div>`;
   }
   $("content").innerHTML = html;
+}
+
+function toggleBookCol(k) {
+  STATE.expandedBookCols[k] = !STATE.expandedBookCols[k];
+  renderBooks();
 }
 
 function renderBooks() {
   const books = DATA.librosGenerales || [];
   const folders = [...new Set(books.map(b => b.carpetaLibro || "General"))].sort((a, b) => a.localeCompare(b, "es"));
 
-  let html = `<div class="sec-head"><h2 class="sec-title">📖 Biblioteca de Libros</h2><span class="sec-meta">${books.length} documentos</span></div>
-    <div class="subbar">
-      <select onchange="STATE.bookFilter=this.value;renderBooks()">
-        <option value="ALL">Todas las colecciones (${folders.length})</option>
-        ${folders.map(f => `<option value="${esc(f)}" ${STATE.bookFilter === f ? "selected" : ""}>${esc(cleanLabel(f))}</option>`).join("")}
-      </select>
-    </div>`;
-
   const list = sortFiles(books.filter(b => STATE.bookFilter === "ALL" || (b.carpetaLibro || "General") === STATE.bookFilter));
+  const byCol = new Map();
+  list.forEach(b => {
+    const k = b.unidad || "General";
+    if (!byCol.has(k)) byCol.set(k, []);
+    byCol.get(k).push(b);
+  });
+  const cols = [...byCol.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+  const anyOpen = cols.some(k => STATE.expandedBookCols[k]);
+
+  let html = `<div class="shelf-head">
+    <h1>📖 Biblioteca de Libros (${books.length})</h1>
+    ${cols.length > 1 ? `<button class="btn sm" id="btnToggleBooks">${anyOpen ? "▾ Plegar colecciones" : "▸ Abrir colecciones"}</button>` : ""}
+  </div>
+  <div class="subbar">
+    <select onchange="STATE.bookFilter=this.value;renderBooks()">
+      <option value="ALL">Todas las colecciones (${folders.length})</option>
+      ${folders.map(f => `<option value="${esc(f)}" ${STATE.bookFilter === f ? "selected" : ""}>${esc(cleanLabel(f))}</option>`).join("")}
+    </select>
+  </div>`;
+
   if (!list.length) {
     html += `<div class="empty">No hay libros en la carpeta 00_Libros de tu Bóveda.</div>`;
   } else {
-    const byCol = new Map();
-    list.forEach(b => {
-      const k = b.unidad || "General";
-      if (!byCol.has(k)) byCol.set(k, []);
-      byCol.get(k).push(b);
-    });
-    [...byCol.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true })).forEach(k => {
+    cols.forEach(k => {
       const sub = byCol.get(k);
-      html += `<div class="unit-box">
-        <div class="unit-head"><span>${esc(cleanLabel(k))}</span><span class="nav-count">${sub.length}</span></div>
+      const isOpen = (STATE.bookFilter !== "ALL") || !!STATE.expandedBookCols[k];
+      html += `<div class="unit-box ${isOpen ? "open" : ""}">
+        <div class="unit-head" onclick="toggleBookCol('${jsArg(k)}')">
+          <div class="unit-head-left">
+            <span class="unit-arrow">▸</span>
+            <span>${esc(cleanUnitDisplay(k))}</span>
+          </div>
+          <span class="nav-count">${sub.length}</span>
+        </div>
         <div class="unit-list">${sub.map(b => renderFileRow(b, null, false)).join("")}</div>
       </div>`;
     });
   }
   $("content").innerHTML = html;
+
+  const btnB = $("btnToggleBooks");
+  if (btnB) {
+    btnB.onclick = () => {
+      cols.forEach(k => { STATE.expandedBookCols[k] = !anyOpen; });
+      renderBooks();
+    };
+  }
 }
 
 function renderGlobalSearch() {
@@ -1546,19 +1953,19 @@ function renderGlobalSearch() {
     });
   });
 
-  let html = `<div class="sec-head">
-    <h2 class="sec-title">Resultados para “${esc(STATE.globalQuery.trim())}”</h2>
-    <span class="sec-meta">${hits.length} coincidencias</span>
+  let html = `<div class="shelf-head">
+    <h1>Resultados para “${esc(STATE.globalQuery.trim())}” (${hits.length})</h1>
   </div>`;
 
   if (!hits.length) {
     html += `<div class="empty">Sin coincidencias en tu Bóveda Médica.</div>`;
   } else {
-    html += `<div class="unit-box"><div class="unit-list">${hits.slice(0, 150).map(x => renderFileRow(x.item, x.m, true)).join("")}</div></div>`;
+    html += `<div class="unit-box open"><div class="unit-list">${hits.slice(0, 150).map(x => renderFileRow(x.item, x.m, true)).join("")}</div></div>`;
   }
   $("content").innerHTML = html;
 }
 
+/* ===== NAVEGACIÓN ===== */
 function closeDrawer() {
   $("sidebar").classList.remove("open");
   $("backdrop").classList.remove("open");
@@ -1572,14 +1979,6 @@ function goView(v) {
   renderAll();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
-function goSemester(per) {
-  STATE.view = "semester";
-  STATE.periodo = per;
-  STATE.batchMode = false;
-  clearGlobalSearch(false);
-  closeDrawer();
-  renderAll();
-}
 function goMateria(per, mat) {
   STATE.view = "materia";
   STATE.periodo = per;
@@ -1589,6 +1988,7 @@ function goMateria(per, mat) {
   STATE.localQuery = "";
   STATE.batchMode = false;
   STATE.batchEdits = {};
+  STATE.expandedSemSide[per] = true;
   clearGlobalSearch(false);
   closeDrawer();
   renderAll();
@@ -1597,7 +1997,6 @@ function goMateria(per, mat) {
 function setTab(t) { STATE.tab = t; STATE.unitFilter = "ALL"; renderMateria(); }
 function setUnitFilter(u) { STATE.unitFilter = u; renderMateria(); }
 function setLocalQuery(q) { STATE.localQuery = q; renderMateria(); }
-function toggleUnit(uKey) { STATE.collapsedUnits[uKey] = !STATE.collapsedUnits[uKey]; renderMateria(); }
 function clearGlobalSearch(doRender = true) {
   STATE.globalQuery = "";
   $("globalSearch").value = "";
@@ -1605,6 +2004,7 @@ function clearGlobalSearch(doRender = true) {
   if (doRender) renderAll();
 }
 
+/* ===== VISORES ===== */
 function openPreview(itemId) {
   const found = findItemById(itemId);
   if (!found) return;
@@ -1626,6 +2026,7 @@ function openTemario(nombre, url, preview) {
   openModal("previewModal");
 }
 
+/* ===== LECTOR NATIVO RÁPIDO (OPCIÓN A) ===== */
 function renderMarkdownSafe(md) {
   const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
   let out = [];
@@ -1828,11 +2229,8 @@ function runReaderFind() {
   });
 
   CURRENT_READER.hits = [...art.querySelectorAll("mark")];
-  if (CURRENT_READER.hits.length) {
-    jumpReaderHit(0);
-  } else {
-    $("readerHits").textContent = "0/0";
-  }
+  if (CURRENT_READER.hits.length) jumpReaderHit(0);
+  else $("readerHits").textContent = "0/0";
 }
 
 function jumpReaderHit(idx) {
@@ -1855,6 +2253,7 @@ function adjustReaderFont(delta) {
   document.documentElement.style.setProperty("--reader-fs", next + "px");
 }
 
+/* ===== ACCIONES POST ===== */
 async function toggleFav(id) {
   const sId = String(id);
   const cur = new Set((DATA.favoritos || []).map(String));
@@ -1960,6 +2359,15 @@ async function saveBatchMetadata() {
   }
 }
 
+function updateStylePreview() {
+  const m = getMateriaObj(STATE.periodo, STATE.materia);
+  const c = STYLE_COLOR || (m ? defaultColorFor(m.periodo + "/" + m.materia) : "#881337");
+  $("stPreview").style.setProperty("--pv-c", c);
+  $("stPrevIco").textContent = $("stIcono").value.trim() || "📘";
+  $("stPrevName").textContent = $("stAlias").value.trim() || (m ? cleanLabel(m.materia) : "Materia");
+  $("stPrevSub").textContent = $("stSub").value.trim() || (m ? cleanLabel(m.periodo) : "");
+}
+
 function openStyleModal() {
   const m = getMateriaObj(STATE.periodo, STATE.materia);
   if (!m) return;
@@ -1972,17 +2380,27 @@ function openStyleModal() {
   $("stPatron").value = est.patron || "clasico";
   $("stFijada").checked = !!est.fijada;
 
-  $("stSwatches").innerHTML = PALETTE.map(c =>
-    `<button type="button" class="swatch ${STYLE_COLOR === c ? "active" : ""}" style="background:${c}" onclick="pickSwatch('${c}')"></button>`
-  ).join("");
+  renderSwatches();
+  updateStylePreview();
   openModal("styleModal");
 }
 
+function renderSwatches() {
+  const m = getMateriaObj(STATE.periodo, STATE.materia);
+  const curHex = STYLE_COLOR || (m ? defaultColorFor(m.periodo + "/" + m.materia) : "#881337");
+  $("stSwatches").innerHTML = PALETTE.map(p =>
+    `<button type="button" class="swatch ${STYLE_COLOR === p.hex ? "active" : ""}" onclick="pickSwatch('${p.hex}')">
+      <span class="swatch-dot" style="background:${p.hex}"></span>${esc(p.name)}
+    </button>`
+  ).join("") + `<label class="swatch" title="Elegir color personalizado">
+    <input type="color" value="${esc(curHex)}" oninput="pickSwatch(this.value)" style="width:18px;height:18px;border:none;padding:0;background:none;cursor:pointer;"> Otro
+  </label>`;
+}
+
 function pickSwatch(c) {
-  STYLE_COLOR = (STYLE_COLOR === c) ? "" : c;
-  $("stSwatches").querySelectorAll(".swatch").forEach(b => {
-    b.classList.toggle("active", !!(STYLE_COLOR && b.getAttribute("onclick").includes(STYLE_COLOR)));
-  });
+  STYLE_COLOR = String(c || "").toLowerCase();
+  renderSwatches();
+  updateStylePreview();
 }
 
 async function saveStyleModal() {
@@ -2174,6 +2592,7 @@ function showAuthModal(canCancel = true, errMsg = "") {
   setTimeout(() => $("inKey").focus(), 60);
 }
 
+/* ===== EVENTOS ===== */
 $("btnTheme").onclick = toggleTheme;
 $("btnMenu").onclick = () => { $("sidebar").classList.toggle("open"); $("backdrop").classList.toggle("open"); };
 $("backdrop").onclick = closeDrawer;
@@ -2227,6 +2646,7 @@ $("readerCopy").onclick = async () => {
   }
 };
 
+["stAlias", "stIcono", "stSub"].forEach(id => $(id).oninput = updateStylePreview);
 $("btnSaveMeta").onclick = saveMetaModal;
 $("btnSaveStyle").onclick = saveStyleModal;
 $("btnSaveGeneral").onclick = () => saveGeneralModal(false);

@@ -63,7 +63,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ===== LAYOUT ===== */
 .app { display: flex; min-height: 100vh; }
 
 .sidebar {
@@ -167,7 +166,6 @@ a:hover { text-decoration: underline; }
   color: var(--muted);
 }
 
-/* ===== MAIN ===== */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
 .topbar {
@@ -194,11 +192,7 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
 }
 
-.search-wrap {
-  flex: 1;
-  min-width: 200px;
-  position: relative;
-}
+.search-wrap { flex: 1; min-width: 200px; position: relative; }
 .search-input {
   width: 100%;
   padding: 9px 36px 9px 13px;
@@ -250,7 +244,6 @@ a:hover { text-decoration: underline; }
   margin: 0 auto;
 }
 
-/* ===== SHELF / GRID ===== */
 .sec-head {
   display: flex;
   align-items: baseline;
@@ -342,7 +335,6 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 
-/* ===== SUBJECT DETAIL ===== */
 .mat-hero {
   border-radius: 16px;
   padding: 18px 20px;
@@ -389,39 +381,17 @@ a:hover { text-decoration: underline; }
   flex-direction: column;
   gap: 10px;
 }
-.general-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.general-resumen {
-  font-size: 0.87rem;
-  white-space: pre-wrap;
-  color: var(--ink);
-  line-height: 1.55;
-}
+.general-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.general-resumen { font-size: 0.87rem; white-space: pre-wrap; color: var(--ink); line-height: 1.55; }
 .temario-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 .temario-chip:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ===== FILTER BAR & TABS ===== */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tab {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -438,38 +408,20 @@ a:hover { text-decoration: underline; }
 .tab:hover { border-color: var(--accent); color: var(--ink); }
 .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-.subbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 14px;
-}
+.subbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
 .subbar input, .subbar select {
-  padding: 7px 11px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.83rem;
+  padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 0.83rem;
 }
 
 .batch-bar {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.83rem;
-  font-weight: 600;
+  background: var(--warn-bg); color: var(--warn-ink);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; font-size: 0.83rem; font-weight: 600;
 }
 
-/* ===== UNITS & FILE ROWS ===== */
 .unit-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -507,323 +459,162 @@ a:hover { text-decoration: underline; }
 }
 .file-row:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
 
-.file-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  flex: 1;
-  min-width: 220px;
-}
+.file-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 220px; }
 .file-ico {
   width: 34px; height: 34px; border-radius: 9px;
-  background: var(--surface-2);
-  display: grid; place-items: center;
+  background: var(--surface-2); display: grid; place-items: center;
   font-size: 1rem; flex-shrink: 0;
 }
 .file-info { min-width: 0; flex: 1; }
 .file-title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .num-badge {
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  font-size: 0.72rem; font-weight: 800; padding: 1px 6px;
+  border-radius: 6px; background: var(--accent-soft); color: var(--accent);
 }
 .num-input {
-  width: 64px;
-  padding: 3px 6px;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: var(--surface);
-  font-size: 0.78rem;
-  font-weight: 700;
+  width: 64px; padding: 3px 6px; border-radius: 6px;
+  border: 1px solid var(--accent); background: var(--surface);
+  font-size: 0.78rem; font-weight: 700;
 }
-.file-name {
-  font-weight: 700;
-  font-size: 0.9rem;
-  word-break: break-word;
-  cursor: pointer;
-}
+.file-name { font-weight: 700; font-size: 0.9rem; word-break: break-word; cursor: pointer; }
 .file-name:hover { color: var(--accent); }
 .file-desc { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
 .file-meta {
-  font-size: 0.73rem;
-  color: var(--muted);
-  margin-top: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  align-items: center;
+  font-size: 0.73rem; color: var(--muted); margin-top: 4px;
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
 }
 .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.69rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
 }
 .pill.ok { background: var(--ok-bg); color: var(--ok-ink); }
 .pill.info { background: var(--info-bg); color: var(--info-ink); }
 .pill.warn { background: var(--warn-bg); color: var(--warn-ink); }
 
-.file-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.file-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 .act-trans {
-  border: 1px solid transparent;
-  background: var(--ok-bg);
-  color: var(--ok-ink);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.77rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  border: 1px solid transparent; background: var(--ok-bg); color: var(--ok-ink);
+  padding: 6px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
 .act-trans:hover { border-color: var(--ok-ink); }
 
 .act-res {
-  border: 1px solid transparent;
-  background: var(--info-bg);
-  color: var(--info-ink);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.77rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  border: 1px solid transparent; background: var(--info-bg); color: var(--info-ink);
+  padding: 6px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
 .act-res:hover { border-color: var(--info-ink); }
 
 .icon-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  width: 31px; height: 31px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  width: 31px; height: 31px; border-radius: 8px; cursor: pointer;
+  display: grid; place-items: center; font-size: 0.85rem;
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .icon-btn.fav-on { color: #d97706; border-color: #d97706; background: var(--warn-bg); }
 
-/* ===== MODALS ===== */
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(16, 11, 9, 0.72);
-  backdrop-filter: blur(3px);
-  z-index: 100;
-  padding: 16px;
-  place-items: center;
+  display: none; position: fixed; inset: 0;
+  background: rgba(16, 11, 9, 0.72); backdrop-filter: blur(3px);
+  z-index: 100; padding: 16px; place-items: center;
 }
 .modal.open { display: grid; }
 .mbox {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  width: 100%;
-  max-width: 560px;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: var(--shadow);
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 16px;
+  width: 100%; max-width: 560px; max-height: 90vh;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
 }
-.mbox.wide { max-width: 980px; height: 90vh; }
+.mbox.wide { max-width: 1020px; height: 92vh; }
 .mhead {
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  padding: 13px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .mhead h2 { margin: 0; font-size: 1rem; font-weight: 800; }
 .mbody { padding: 16px; overflow-y: auto; flex: 1; }
 .mfoot {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  flex-wrap: wrap;
+  padding: 12px 16px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
 }
 
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 .field input[type=text], .field input[type=url], .field input[type=password], .field select, .field textarea {
-  width: 100%;
-  padding: 8px 11px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  font-size: 0.87rem;
+  width: 100%; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--bg); font-size: 0.87rem;
 }
 .field textarea { min-height: 86px; resize: vertical; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .swatches { display: flex; flex-wrap: wrap; gap: 7px; }
-.swatch {
-  width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer;
-}
+.swatch { width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
 .swatch.active { border-color: var(--ink); transform: scale(1.1); }
 
-/* ===== NATIVE READER (OPCIÓN A) ===== */
 .reader-toolbar {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--surface-2); display: flex; align-items: center;
+  gap: 8px; flex-wrap: wrap;
 }
-.reader-search {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex: 1;
-  min-width: 190px;
-}
+.reader-search { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 190px; }
 .reader-search input {
-  flex: 1;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.82rem;
+  flex: 1; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 0.82rem;
 }
 .reader-hits { font-size: 0.75rem; color: var(--muted); font-weight: 700; min-width: 44px; text-align: center; }
 
-.reader-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px 26px 40px;
-  background: var(--surface);
-}
+.reader-body { flex: 1; overflow-y: auto; padding: 24px 26px 40px; background: var(--surface); }
 .reader-article {
-  max-width: 76ch;
-  margin: 0 auto;
-  font-size: var(--reader-fs, 16px);
-  line-height: 1.75;
-  color: var(--ink);
-  word-wrap: break-word;
+  max-width: 78ch; margin: 0 auto;
+  font-size: var(--reader-fs, 16px); line-height: 1.75;
+  color: var(--ink); word-wrap: break-word;
 }
 .reader-article p { margin: 0 0 1em; }
-.reader-article h1, .reader-article h2, .reader-article h3 {
-  color: var(--accent);
-  margin: 1.3em 0 0.5em;
-  line-height: 1.3;
+.reader-article h1, .reader-article h2, .reader-article h3, .reader-article h4 {
+  color: var(--accent); margin: 1.35em 0 0.5em; line-height: 1.3;
 }
 .reader-article h1 { font-size: 1.4em; border-bottom: 1px solid var(--border); padding-bottom: 0.25em; }
-.reader-article h2 { font-size: 1.2em; }
+.reader-article h2 { font-size: 1.2em; border-bottom: 1px dashed var(--border); padding-bottom: 0.2em; }
 .reader-article h3 { font-size: 1.05em; }
+.reader-article h4 { font-size: 0.96em; color: var(--ink); }
 .reader-article ul, .reader-article ol { padding-left: 1.4em; margin: 0 0 1em; }
 .reader-article li { margin-bottom: 0.35em; }
 .reader-article blockquote {
-  margin: 1em 0;
-  padding: 8px 14px;
-  border-left: 4px solid var(--accent);
-  background: var(--surface-2);
+  margin: 1em 0; padding: 10px 14px;
+  border-left: 4px solid var(--accent); background: var(--surface-2);
   border-radius: 0 8px 8px 0;
 }
-.reader-article code {
-  background: var(--surface-2);
-  padding: 1px 5px;
-  border-radius: 5px;
-  font-size: 0.9em;
-}
-.reader-article pre {
-  background: var(--surface-2);
-  padding: 12px;
-  border-radius: 10px;
-  overflow-x: auto;
-}
-.reader-article table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 0.9em;
-}
-.reader-article th, .reader-article td {
-  border: 1px solid var(--border);
-  padding: 7px 10px;
-  text-align: left;
-}
-.reader-article th { background: var(--surface-2); }
-.reader-article mark {
-  background: #fde047;
-  color: #1f171a;
-  padding: 0 2px;
-  border-radius: 3px;
-}
-.reader-article mark.cur {
-  background: #f97316;
-  color: #fff;
-}
+.reader-article code { background: var(--surface-2); padding: 1px 5px; border-radius: 5px; font-size: 0.9em; }
+.reader-article pre { background: var(--surface-2); padding: 12px; border-radius: 10px; overflow-x: auto; }
+.reader-article table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.88em; display: block; overflow-x: auto; }
+.reader-article th, .reader-article td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+.reader-article th { background: var(--surface-2); font-weight: 700; }
+.reader-article mark { background: #fde047; color: #1f171a; padding: 0 2px; border-radius: 3px; }
+.reader-article mark.cur { background: #f97316; color: #fff; }
 
 .preview-iframe { width: 100%; height: 100%; border: none; background: #111; }
 
 .empty {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
+  text-align: center; padding: 36px 20px; color: var(--muted);
+  background: var(--surface); border: 1px dashed var(--border);
+  border-radius: var(--radius); font-size: 0.9rem;
 }
 
 .toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--espresso);
-  color: #fff;
-  padding: 10px 15px;
-  border-radius: 11px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: var(--shadow);
-  z-index: 200;
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: all .2s;
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--espresso); color: #fff;
+  padding: 10px 15px; border-radius: 11px; font-size: 0.84rem; font-weight: 600;
+  box-shadow: var(--shadow); z-index: 200; opacity: 0;
+  transform: translateY(10px); pointer-events: none; transition: all .2s;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-.backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.45);
-  z-index: 35;
-}
+.backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 35; }
 .backdrop.open { display: block; }
 
 @media (max-width: 860px) {
-  .sidebar {
-    position: fixed;
-    left: 0; top: 0; bottom: 0;
-    transform: translateX(-100%);
-  }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
   .menu-toggle { display: inline-flex; }
   .content { padding: 14px 12px 44px; }
@@ -883,7 +674,6 @@ a:hover { text-decoration: underline; }
   </main>
 </div>
 
-<!-- MODAL ACCESO / CONFIGURACIÓN -->
 <div class="modal" id="authModal">
   <div class="mbox">
     <div class="mhead"><h2>Acceso a Bóveda Médica</h2></div>
@@ -908,7 +698,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL LECTOR NATIVO RÁPIDO (OPCIÓN A) -->
 <div class="modal" id="readerModal">
   <div class="mbox wide">
     <div class="mhead">
@@ -941,7 +730,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL VISOR EMBEBIDO (AUDIO / PDF / DIAPOSITIVAS / TEMARIO) -->
 <div class="modal" id="previewModal">
   <div class="mbox wide">
     <div class="mhead">
@@ -957,7 +745,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL METADATOS -->
 <div class="modal" id="metaModal">
   <div class="mbox">
     <div class="mhead"><h2>Editar archivo</h2><button class="btn sm" onclick="closeModal('metaModal')">✕</button></div>
@@ -989,7 +776,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL PERSONALIZAR LIBRETA -->
 <div class="modal" id="styleModal">
   <div class="mbox">
     <div class="mhead"><h2>Personalizar libreta</h2><button class="btn sm" onclick="closeModal('styleModal')">✕</button></div>
@@ -1042,7 +828,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL GENERAL Y ENLACES DE MATERIA -->
 <div class="modal" id="generalModal">
   <div class="mbox">
     <div class="mhead"><h2>General, Temario y Enlaces</h2><button class="btn sm" onclick="closeModal('generalModal')">✕</button></div>
@@ -1084,7 +869,6 @@ a:hover { text-decoration: underline; }
   </div>
 </div>
 
-<!-- MODAL AGREGAR / EDITAR ENLACE -->
 <div class="modal" id="linkModal">
   <div class="mbox">
     <div class="mhead"><h2 id="linkModalTitle">Agregar enlace</h2><button class="btn sm" onclick="closeModal('linkModal')">✕</button></div>
@@ -1126,10 +910,11 @@ a:hover { text-decoration: underline; }
 <script>
 const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbw0nHn8H22iBKchUa8GENbeZ1rjzMwK8Y5zx6FSQ0FJ5LSrrv07MpKw36hpHASYLQ/exec";
 const LS_API   = "boveda_api_url";
-const LS_KEY   = "boveda_key";
-const LS_CACHE = "boveda_cache_v3";
+const LS_KEY   = "boveda_med_key_v1";
+const LS_CACHE = "boveda_med_cache_v6";
 const LS_THEME = "boveda_theme";
 const LS_RFS   = "boveda_reader_fs";
+const MD_FENCE = "\x60\x60\x60";
 
 const PALETTE = [
   "#6f3b2c", "#9a3f2a", "#881337", "#3f4f3c", "#1e4d5c",
@@ -1137,12 +922,12 @@ const PALETTE = [
 ];
 
 let API_URL = localStorage.getItem(LS_API) || DEFAULT_API_URL;
-let ACCESS_KEY = localStorage.getItem(LS_KEY) || "";
+let ACCESS_KEY = localStorage.getItem(LS_KEY) || localStorage.getItem("boveda_key") || "";
 let DATA = null;
 let TEXT_CACHE = {};
 
 let STATE = {
-  view: "shelf", // shelf | favorites | books | semester | materia
+  view: "shelf",
   periodo: "",
   materia: "",
   tab: "ALL",
@@ -1158,7 +943,7 @@ let STATE = {
 let CURRENT_READER = {
   item: null,
   materiaObj: null,
-  mode: "transcripcion", // transcripcion | resumen | nota
+  mode: "transcripcion",
   rawText: "",
   hits: [],
   hitIndex: -1
@@ -1168,11 +953,17 @@ let EDIT_META_ITEM = null;
 let EDIT_LINK_CTX = null;
 let STYLE_COLOR = "";
 
-/* ===== UTILIDADES ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+window.addEventListener("error", (ev) => {
+  const box = $("content");
+  if (box && !DATA) {
+    box.innerHTML = `<div class="empty">Error en la interfaz: ${esc(ev.message || "Desconocido")}<br><br><button class="btn pri" onclick="location.reload()">Recargar</button></div>`;
+  }
+});
 
 function toast(msg) {
   const t = $("toast");
@@ -1270,11 +1061,16 @@ function isFav(id) {
   return !!(DATA && Array.isArray(DATA.favoritos) && DATA.favoritos.includes(String(id)));
 }
 
-/* ===== API ===== */
 async function apiGet(params = {}) {
   const qs = new URLSearchParams({ key: ACCESS_KEY, ...params });
   const res = await fetch(API_URL + "?" + qs.toString(), { method: "GET" });
-  const json = await res.json();
+  const txt = await res.text();
+  let json;
+  try {
+    json = JSON.parse(txt);
+  } catch (_) {
+    throw new Error("Apps Script no devolvió JSON (verifica que la implementación esté en 'Cualquier persona' y la URL sea correcta).");
+  }
   if (!json || json.ok === false) {
     throw new Error((json && json.error) ? json.error : "Respuesta inválida del servidor");
   }
@@ -1287,7 +1083,13 @@ async function apiPost(payload) {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ ...payload, key: ACCESS_KEY })
   });
-  const json = await res.json();
+  const txt = await res.text();
+  let json;
+  try {
+    json = JSON.parse(txt);
+  } catch (_) {
+    throw new Error("Respuesta no válida de Apps Script.");
+  }
   if (!json || json.ok === false) {
     throw new Error((json && json.error) ? json.error : "Error al guardar");
   }
@@ -1319,14 +1121,22 @@ async function loadVault(forceRefresh = false) {
       showAuthModal(false, "Clave incorrecta. Verifica tu clave de acceso.");
     } else {
       toast("Error al conectar: " + err.message);
-      if (!DATA) $("content").innerHTML = `<div class="empty">No se pudo cargar la Bóveda: ${esc(err.message)}</div>`;
+      if (!DATA) {
+        $("content").innerHTML = `<div class="empty">
+          <strong>No se pudo conectar con Bóveda Médica</strong><br>
+          <div style="margin:8px 0 14px;font-size:0.83rem;">${esc(err.message)}</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn pri" onclick="loadVault(false)">Reintentar</button>
+            <button class="btn" onclick="showAuthModal(true)">⚙ Revisar Clave / URL</button>
+          </div>
+        </div>`;
+      }
     }
   } finally {
     btns.forEach(b => { if (b) b.disabled = false; });
   }
 }
 
-/* ===== TEMA ===== */
 function initTheme() {
   const saved = localStorage.getItem(LS_THEME) || "light";
   document.documentElement.setAttribute("data-theme", saved);
@@ -1339,7 +1149,6 @@ function toggleTheme() {
   localStorage.setItem(LS_THEME, cur);
 }
 
-/* ===== RENDER SIDEBAR ===== */
 function renderSidebar() {
   if (!DATA) return;
   const mats = DATA.materias || [];
@@ -1359,7 +1168,6 @@ function renderSidebar() {
     b.classList.toggle("active", !STATE.globalQuery && STATE.view === b.dataset.view);
   });
 
-  // Agrupar materias por periodo
   const byPer = new Map();
   mats.forEach(m => {
     if (!byPer.has(m.periodo)) byPer.set(m.periodo, []);
@@ -1390,14 +1198,10 @@ function renderSidebar() {
   $("semNav").innerHTML = html;
 }
 
-/* ===== RENDER PRINCIPAL ===== */
 function renderAll() {
   renderSidebar();
   if (!DATA) return;
-  if (STATE.globalQuery.trim()) {
-    renderGlobalSearch();
-    return;
-  }
+  if (STATE.globalQuery.trim()) { renderGlobalSearch(); return; }
   if (STATE.view === "shelf") renderShelf();
   else if (STATE.view === "semester") renderShelf(STATE.periodo);
   else if (STATE.view === "favorites") renderFavorites();
@@ -1424,9 +1228,11 @@ function renderMateriaCard(m) {
       </div>
     </div>
     <div class="nb-body">
-      <div class="nb-name">${esc(name)}</div>${est.subtitulo ? `<div class="nb-sub">${esc(est.subtitulo)}</div>` : `<div class="nb-sub">${esc(cleanLabel(m.periodo))}</div>`}
+      <div class="nb-name">${esc(name)}</div>
+      ${est.subtitulo ? `<div class="nb-sub">${esc(est.subtitulo)}</div>` : `<div class="nb-sub">${esc(cleanLabel(m.periodo))}</div>`}
       <div class="nb-stats">
-        <span class="nb-stat">📄 ${archs.length}</span>${audios ? `<span class="nb-stat">🎧 ${audios}</span>` : ""}
+        <span class="nb-stat">📄 ${archs.length}</span>
+        ${audios ? `<span class="nb-stat">🎧 ${audios}</span>` : ""}
         ${trans ? `<span class="nb-stat" style="background:var(--ok-bg);color:var(--ok-ink);">📝 ${trans}</span>` : ""}
       </div>
     </div>
@@ -1460,18 +1266,35 @@ function renderShelf(onlyPeriodo = "") {
       <h2 class="sec-title">${esc(cleanLabel(per))}</h2>
       <span class="sec-meta">${list.length} materias</span>
     </div>
-    <div class="grid">${list.map(renderMateriaCard).join("")}</div>`; });  $("content").innerHTML = html; }  /* ===== FILA DE ARCHIVO (CON OPCIÓN A) ===== */ function renderFileRow(item, materiaObj, showContext = false) { const title = cleanFileName(item); const fav = isFav(item.id); const isAudio = item.categoria === "Audio"; const hasTrans = !!(item.transcripcion && item.transcripcion.id); const hasRes = !!(item.resumen && item.resumen.id); const isTextNote = !isAudio && isReadableTextFile(item);  const clickAction = item.soloTexto ? (hasTrans ? `openReader('${esc(item.id)}','transcripcion')` : `openReader('${esc(item.id)}','resumen')`) : (item.categoria === "Enlace" ? `window.open('${esc(item.url)}','_blank','noopener')`
+    <div class="grid">${list.map(renderMateriaCard).join("")}</div>`;
+  });
+
+  $("content").innerHTML = html;
+}
+
+function renderFileRow(item, materiaObj, showContext = false) {
+  const title = cleanFileName(item);
+  const fav = isFav(item.id);
+  const isAudio = item.categoria === "Audio";
+  const hasTrans = !!(item.transcripcion && item.transcripcion.id);
+  const hasRes = !!(item.resumen && item.resumen.id);
+  const isTextNote = !isAudio && isReadableTextFile(item);
+
+  const clickAction = item.soloTexto
+    ? (hasRes ? `openReader('${esc(item.id)}','resumen')` : `openReader('${esc(item.id)}','transcripcion')`)
+    : (item.categoria === "Enlace"
+        ? `window.open('${esc(item.url)}','_blank','noopener')`
         : (isTextNote ? `openReader('${esc(item.id)}','nota')` : `openPreview('${esc(item.id)}')`));
 
   const numWidget = STATE.batchMode && !showContext
-    ? `<input class="num-input" value="${esc(STATE.batchEdits[item.id] !== undefined ? STATE.batchEdits[item.id] : (item.numeroManual \vert{}\vert{} item.numero \vert{}\vert{} ""))}" oninput="onBatchInput('${esc(item.id)}', this.value)" placeholder="#">`
+    ? `<input class="num-input" value="${esc(STATE.batchEdits[item.id] !== undefined ? STATE.batchEdits[item.id] : (item.numeroManual || item.numero || ""))}" oninput="onBatchInput('${esc(item.id)}', this.value)" placeholder="#">`
     : (item.numero ? `<span class="num-badge">${esc(item.numero)}</span>` : "");
 
   let ctxText = "";
   if (showContext) {
     if (materiaObj) {
       const mName = (materiaObj.estilo && materiaObj.estilo.alias) || cleanLabel(materiaObj.materia);
-      ctxText = `${mName} ·${cleanLabel(item.unidad)}`;
+      ctxText = `${mName} · ${cleanLabel(item.unidad)}`;
     } else if (item.esLibroGeneral) {
       ctxText = `Biblioteca General · ${cleanLabel(item.unidad)}`;
     }
@@ -1483,12 +1306,14 @@ function renderShelf(onlyPeriodo = "") {
       <div class="file-info">
         <div class="file-title-line">
           ${numWidget}
-          <span class="file-name" onclick="${clickAction}">${esc(title)}</span>${item.soloTexto ? `<span class="pill warn">Solo texto</span>` : ""}
+          <span class="file-name" onclick="${clickAction}">${esc(title)}</span>
+          ${item.soloTexto ? `<span class="pill warn">Solo texto</span>` : ""}
           ${item.esLibroGeneral ? `<span class="pill info">Libro</span>` : ""}
         </div>
         ${item.descripcion ? `<div class="file-desc">${esc(item.descripcion)}</div>` : ""}
         <div class="file-meta">
-          <span>${esc(item.categoria)}</span>${ctxText ? `<span>· ${esc(ctxText)}</span>` : ""}
+          <span>${esc(item.categoria)}</span>
+          ${ctxText ? `<span>· ${esc(ctxText)}</span>` : ""}
           ${item.fecha ? `<span>· ${esc(item.fecha)}</span>` : ""}
         </div>
       </div>
@@ -1496,8 +1321,8 @@ function renderShelf(onlyPeriodo = "") {
 
     <div class="file-actions">
       ${!item.soloTexto && isAudio ? `<button class="btn sm" onclick="openPreview('${esc(item.id)}')" title="Escuchar audio original">🎧 Escuchar</button>` : ""}
-      ${hasTrans ? `<button class="act-trans" onclick="openReader('${esc(item.id)}','transcripcion')">📝 Transcripción</button>` : ""}
       ${hasRes ? `<button class="act-res" onclick="openReader('${esc(item.id)}','resumen')">✨ Resumen</button>` : ""}
+      ${hasTrans ? `<button class="act-trans" onclick="openReader('${esc(item.id)}','transcripcion')">📝 Transcripción</button>` : ""}
       ${isTextNote ? `<button class="act-trans" onclick="openReader('${esc(item.id)}','nota')">📖 Leer rápido</button>` : ""}
       ${!isAudio && !isTextNote && item.categoria !== "Enlace" ? `<button class="btn sm" onclick="openPreview('${esc(item.id)}')">👁 Ver</button>` : ""}
       ${item.categoria === "Enlace" ? `<a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">↗ Abrir</a>` : ""}
@@ -1509,7 +1334,6 @@ function renderShelf(onlyPeriodo = "") {
   </div>`;
 }
 
-/* ===== VISTA DE MATERIA ===== */
 function renderMateria() {
   const m = getMateriaObj(STATE.periodo, STATE.materia);
   if (!m) { renderShelf(); return; }
@@ -1580,7 +1404,6 @@ function renderMateria() {
     `<button class="tab ${STATE.tab === k ? "active" : ""}" onclick="setTab('${k}')">${lbl} (${c})</button>`
   ).join("")}</div>`;
 
-  // Filtrado por pestaña
   let pool = STATE.tab === "Libros"
     ? linkedBooks
     : (STATE.tab === "ALL" ? archs : archs.filter(a => a.categoria === STATE.tab));
@@ -1595,7 +1418,8 @@ function renderMateria() {
   html += `<div class="subbar">
     <input type="text" placeholder="Filtrar dentro de esta materia..." value="${esc(STATE.localQuery)}" oninput="setLocalQuery(this.value)" style="flex:1;min-width:190px;">
     <select onchange="setUnitFilter(this.value)">
-      <option value="ALL">Todas las unidades (${units.length})</option>${units.map(u => `<option value="${esc(u)}" ${STATE.unitFilter === u ? "selected" : ""}>${esc(cleanLabel(u))}</option>`).join("")}
+      <option value="ALL">Todas las unidades (${units.length})</option>
+      ${units.map(u => `<option value="${esc(u)}" ${STATE.unitFilter === u ? "selected" : ""}>${esc(cleanLabel(u))}</option>`).join("")}
     </select>
     <button class="btn ${STATE.batchMode ? "pri" : ""}" onclick="toggleBatchMode()">🔢 ${STATE.batchMode ? "Salir de numeración" : "Numerar rápido"}</button>
   </div>`;
@@ -1655,7 +1479,6 @@ function renderMateria() {
   $("content").innerHTML = html;
 }
 
-/* ===== FAVORITOS, LIBROS Y BÚSQUEDA GLOBAL ===== */
 function renderFavorites() {
   const favSet = new Set((DATA.favoritos || []).map(String));
   const items = [];
@@ -1680,7 +1503,8 @@ function renderBooks() {
   let html = `<div class="sec-head"><h2 class="sec-title">📖 Biblioteca de Libros</h2><span class="sec-meta">${books.length} documentos</span></div>
     <div class="subbar">
       <select onchange="STATE.bookFilter=this.value;renderBooks()">
-        <option value="ALL">Todas las colecciones (${folders.length})</option>${folders.map(f => `<option value="${esc(f)}" ${STATE.bookFilter === f ? "selected" : ""}>${esc(cleanLabel(f))}</option>`).join("")}
+        <option value="ALL">Todas las colecciones (${folders.length})</option>
+        ${folders.map(f => `<option value="${esc(f)}" ${STATE.bookFilter === f ? "selected" : ""}>${esc(cleanLabel(f))}</option>`).join("")}
       </select>
     </div>`;
 
@@ -1735,7 +1559,6 @@ function renderGlobalSearch() {
   $("content").innerHTML = html;
 }
 
-/* ===== NAVEGACIÓN ===== */
 function closeDrawer() {
   $("sidebar").classList.remove("open");
   $("backdrop").classList.remove("open");
@@ -1782,7 +1605,6 @@ function clearGlobalSearch(doRender = true) {
   if (doRender) renderAll();
 }
 
-/* ===== VISOR EMBEBIDO (AUDIO / PDF / TEMARIO) ===== */
 function openPreview(itemId) {
   const found = findItemById(itemId);
   if (!found) return;
@@ -1804,7 +1626,6 @@ function openTemario(nombre, url, preview) {
   openModal("previewModal");
 }
 
-/* ===== LECTOR NATIVO RÁPIDO (OPCIÓN A) ===== */
 function renderMarkdownSafe(md) {
   const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
   let out = [];
@@ -1820,7 +1641,7 @@ function renderMarkdownSafe(md) {
 
   const inlineFmt = (s) => {
     let x = esc(s);
-    x = x.replace(/`([^`]+)`/g, "<code>$1</code>");
+    x = x.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
     x = x.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     x = x.replace(/\*([^*]+)\*/g, "<em>$1</em>");
     return x;
@@ -1830,7 +1651,7 @@ function renderMarkdownSafe(md) {
     const raw = lines[i];
     const trim = raw.trim();
 
-    if (trim.startsWith("```")) {
+    if (trim.startsWith(MD_FENCE)) {
       closeLists(); closeTable();
       if (!inCode) { out.push("<pre><code>"); inCode = true; }
       else { out.push("</code></pre>"); inCode = false; }
@@ -1838,7 +1659,6 @@ function renderMarkdownSafe(md) {
     }
     if (inCode) { out.push(esc(raw) + "\n"); continue; }
 
-    // Tabla Markdown simple
     if (trim.startsWith("|") && trim.endsWith("|")) {
       closeLists();
       const cells = trim.slice(1, -1).split("|").map(c => c.trim());
@@ -1861,7 +1681,7 @@ function renderMarkdownSafe(md) {
     if (!trim) { closeLists(); continue; }
     if (/^[-*_]{3,}$/.test(trim)) { closeLists(); out.push("<hr>"); continue; }
 
-    const mH = trim.match(/^(#{1,3})\s+(.+)$/);
+    const mH = trim.match(/^(#{1,4})\s+(.+)$/);
     if (mH) {
       closeLists();
       const lvl = mH[1].length;
@@ -1919,7 +1739,7 @@ async function openReader(itemId, mode) {
   CURRENT_READER = { item, materiaObj: m, mode, rawText: "", hits: [], hitIndex: -1 };
 
   $("readerTitle").textContent = cleanFileName(item);
-  $("readerSub").textContent = (mode === "resumen" ? "Resumen" : (mode === "transcripcion" ? "Transcripción" : "Nota"))
+  $("readerSub").textContent = (mode === "resumen" ? "Resumen analítico" : (mode === "transcripcion" ? "Transcripción" : "Nota"))
     + " · " + target.nombre;
   $("readerDriveLink").href = target.url || item.url || "#";
 
@@ -1968,8 +1788,7 @@ function runReaderFind() {
   const q = $("readerFind").value.trim();
   const art = $("readerArticle");
   const isMd = CURRENT_READER.mode === "resumen" ||
-    (CURRENT_READER.item && CURRENT_READER.item.resumen && CURRENT_READER.mode === "resumen") ||
-    (CURRENT_READER.mode === "nota" && String(CURRENT_READER.item.nombre || "").toLowerCase().endsWith(".md"));
+    (CURRENT_READER.mode === "nota" && CURRENT_READER.item && String(CURRENT_READER.item.nombre || "").toLowerCase().endsWith(".md"));
 
   art.innerHTML = isMd ? renderMarkdownSafe(CURRENT_READER.rawText) : renderPlainTextSafe(CURRENT_READER.rawText);
   CURRENT_READER.hits = [];
@@ -2036,7 +1855,6 @@ function adjustReaderFont(delta) {
   document.documentElement.style.setProperty("--reader-fs", next + "px");
 }
 
-/* ===== ACCIONES POST (FAVS, META, BATCH, ESTILO, GENERAL, ENLACES) ===== */
 async function toggleFav(id) {
   const sId = String(id);
   const cur = new Set((DATA.favoritos || []).map(String));
@@ -2163,7 +1981,7 @@ function openStyleModal() {
 function pickSwatch(c) {
   STYLE_COLOR = (STYLE_COLOR === c) ? "" : c;
   $("stSwatches").querySelectorAll(".swatch").forEach(b => {
-    b.classList.toggle("active", b.style.backgroundColor && STYLE_COLOR && b.getAttribute("onclick").includes(STYLE_COLOR));
+    b.classList.toggle("active", !!(STYLE_COLOR && b.getAttribute("onclick").includes(STYLE_COLOR)));
   });
 }
 
@@ -2347,7 +2165,6 @@ async function deleteLinkModal() {
   }
 }
 
-/* ===== AUTH MODAL ===== */
 function showAuthModal(canCancel = true, errMsg = "") {
   $("inKey").value = ACCESS_KEY;
   $("inApiUrl").value = API_URL;
@@ -2357,7 +2174,6 @@ function showAuthModal(canCancel = true, errMsg = "") {
   setTimeout(() => $("inKey").focus(), 60);
 }
 
-/* ===== EVENTOS ===== */
 $("btnTheme").onclick = toggleTheme;
 $("btnMenu").onclick = () => { $("sidebar").classList.toggle("open"); $("backdrop").classList.toggle("open"); };
 $("backdrop").onclick = closeDrawer;
@@ -2427,10 +2243,9 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ===== ARRANQUE ===== */
 initTheme();
 try {
-  const cached = localStorage.getItem(LS_CACHE);
+  const cached = localStorage.getItem(LS_CACHE) || localStorage.getItem("boveda_med_cache_v5");
   if (cached) {
     DATA = JSON.parse(cached);
     renderAll();

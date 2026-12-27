@@ -1248,11 +1248,52 @@ function cleanUnitDisplay(u) {
   return String(u || "General").split(" / ").map(seg => cleanLabel(seg)).join(" › ");
 }
 
+const EXT_RE_CLEAN = /\.(aac|m4a|mp3|wav|ogg|flac|opus|wma|amr|3gp|txt|md)$/i;
+
+function stripKnownExt(name) {
+  return String(name || "").replace(/\uFEFF/g, "").replace(EXT_RE_CLEAN, "").trim();
+}
+
+function normMatchKey(str) {
+  return String(str || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function repararEmparejamientos(data) {
+  if (!data || !Array.isArray(data.materias)) return data;
+  data.materias.forEach(m => {
+    const archs = m.archivos || [];
+    const audioByKey = new Map();
+    archs.forEach(a => {
+      if (a.categoria === "Audio" && !a.soloTexto) {
+        const k = normMatchKey(a.unidad) + "|" + normMatchKey(stripKnownExt(a.nombre));
+        if (k && !audioByKey.has(k)) audioByKey.set(k, a);
+      }
+    });
+    const merged = [];
+    archs.forEach(a => {
+      if (a.soloTexto) {
+        const k = normMatchKey(a.unidad) + "|" + normMatchKey(stripKnownExt(a.nombre));
+        const target = audioByKey.get(k);
+        if (target) {
+          if (a.transcripcion && !target.transcripcion) target.transcripcion = a.transcripcion;
+          if (a.resumen && !target.resumen) target.resumen = a.resumen;
+          return;
+        }
+      }
+      merged.push(a);
+    });
+    m.archivos = merged;
+  });
+  return data;
+}
+
 function cleanFileName(item) {
   if (item.alias) return item.alias;
-  let n = String(item.nombre || "");
+  let n = String(item.nombre || "").replace(/\uFEFF/g, "");
   if (item.soloTexto || item.categoria === "Audio") {
-    n = n.replace(/\.[^.]+$/, "");
+    n = n.replace(EXT_RE_CLEAN, "");
   }
   return n.replace(/_/g, " ");
 }
@@ -1381,7 +1422,7 @@ async function loadVault(forceRefresh = false) {
 
   try {
     const json = await apiGet(forceRefresh ? { refresh: "1" } : {});
-    DATA = json;
+    DATA = repararEmparejamientos(json);
     saveCache();
     renderAll();
     if (forceRefresh) toast("Índice actualizado (" + (DATA.actualizado || "ahora") + ")");
@@ -2667,7 +2708,7 @@ initTheme();
 try {
   const cached = localStorage.getItem(LS_CACHE) || localStorage.getItem("boveda_med_cache_v5");
   if (cached) {
-    DATA = JSON.parse(cached);
+    DATA = repararEmparejamientos(JSON.parse(cached));
     renderAll();
   }
 } catch (_) {}

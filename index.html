@@ -1923,6 +1923,12 @@ function toggleBookCol(k) {
   renderBooks();
 }
 
+function setBookFilter(val) {
+  STATE.bookFilter = val;
+  STATE.expandedBookCols = {};
+  renderBooks();
+}
+
 function renderBooks() {
   const books = DATA.librosGenerales || [];
   const folders = [...new Set(books.map(b => b.carpetaLibro || "General"))].sort((a, b) => a.localeCompare(b, "es"));
@@ -1935,14 +1941,14 @@ function renderBooks() {
     byCol.get(k).push(b);
   });
   const cols = [...byCol.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
-  const anyOpen = cols.some(k => STATE.expandedBookCols[k]);
+  const anyOpen = cols.some(k => !!STATE.expandedBookCols[k]);
 
   let html = `<div class="shelf-head">
     <h1>📖 Biblioteca de Libros (${books.length})</h1>
     ${cols.length > 1 ? `<button class="btn sm" id="btnToggleBooks">${anyOpen ? "▾ Plegar colecciones" : "▸ Abrir colecciones"}</button>` : ""}
   </div>
   <div class="subbar">
-    <select onchange="STATE.bookFilter=this.value;renderBooks()">
+    <select onchange="setBookFilter(this.value)">
       <option value="ALL">Todas las colecciones (${folders.length})</option>
       ${folders.map(f => `<option value="${esc(f)}" ${STATE.bookFilter === f ? "selected" : ""}>${esc(cleanLabel(f))}</option>`).join("")}
     </select>
@@ -1953,7 +1959,7 @@ function renderBooks() {
   } else {
     cols.forEach(k => {
       const sub = byCol.get(k);
-      const isOpen = (STATE.bookFilter !== "ALL") || !!STATE.expandedBookCols[k];
+      const isOpen = !!STATE.expandedBookCols[k];
       html += `<div class="unit-box ${isOpen ? "open" : ""}">
         <div class="unit-head" onclick="toggleBookCol('${jsArg(k)}')">
           <div class="unit-head-left">
@@ -1976,6 +1982,7 @@ function renderBooks() {
     };
   }
 }
+
 
 function renderGlobalSearch() {
   const terms = STATE.globalQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);

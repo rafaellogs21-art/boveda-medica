@@ -1923,29 +1923,58 @@ function toggleBookCol(k) {
   renderBooks();
 }
 
+function toggleBookSub(k) {
+  if (!STATE.expandedBookSubs) STATE.expandedBookSubs = {};
+  STATE.expandedBookSubs[k] = !STATE.expandedBookSubs[k];
+  renderBooks();
+}
+
 function setBookFilter(val) {
   STATE.bookFilter = val;
   STATE.expandedBookCols = {};
+  STATE.expandedBookSubs = {};
+  if (val !== "ALL") STATE.expandedBookCols[val] = true;
   renderBooks();
 }
 
 function renderBooks() {
+  if (!STATE.expandedBookSubs) STATE.expandedBookSubs = {};
   const books = DATA.librosGenerales || [];
-  const folders = [...new Set(books.map(b => b.carpetaLibro || "General"))].sort((a, b) => a.localeCompare(b, "es"));
 
-  const list = sortFiles(books.filter(b => STATE.bookFilter === "ALL" || (b.carpetaLibro || "General") === STATE.bookFilter));
-  const byCol = new Map();
-  list.forEach(b => {
-    const k = b.unidad || "General";
-    if (!byCol.has(k)) byCol.set(k, []);
-    byCol.get(k).push(b);
+  const getColKey = (b) => b.carpetaLibro || String(b.unidad || "General").split(" / ")[0].trim() || "General";
+  const getSubKey = (b, colKey) => {
+    const parts = String(b.unidad || colKey).split(" / ").map(s => s.trim()).filter(Boolean);
+    return parts.length > 1 ? parts.slice(1).join(" / ") : "";
+  };
+
+  const allColsMap = new Map();
+  books.forEach(b => {
+    const c = getColKey(b);
+    if (!allColsMap.has(c)) allColsMap.set(c, { directos: [], subs: new Map(), totalFiles: 0 });
+    const grp = allColsMap.get(c);
+    grp.totalFiles++;
+    const sub = getSubKey(b, c);
+    if (sub) {
+      if (!grp.subs.has(sub)) grp.subs.set(sub, []);
+      grp.subs.get(sub).push(b);
+    } else {
+      grp.directos.push(b);
+    }
   });
-  const cols = [...byCol.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
-  const anyOpen = cols.some(k => !!STATE.expandedBookCols[k]);
+
+  const folders = [...allColsMap.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+  let totalLibros = 0;
+  allColsMap.forEach(g => { totalLibros += g.directos.length + g.subs.size; });
+
+  const visibleCols = STATE.bookFilter === "ALL"
+    ? folders
+    : folders.filter(f => f === STATE.bookFilter);
+
+  const anyOpen = visibleCols.some(c => !!STATE.expandedBookCols[c]);
 
   let html = `<div class="shelf-head">
-    <h1>📖 Biblioteca de Libros (${books.length})</h1>
-    ${cols.length > 1 ? `<button class="btn sm" id="btnToggleBooks">${anyOpen ? "▾ Plegar colecciones" : "▸ Abrir colecciones"}</button>` : ""}
+    <h1>📖 Biblioteca de Libros (${totalLibros} libros · ${books.length} archivos)</h1>
+    ${visibleCols.length > 0 ? `<button class="btn sm" id="btnToggleBooks">${anyOpen ? "▾ Plegar colecciones" : "▸ Abrir colecciones"}</button>` : ""}
   </div>
   <div class="subbar">
     <select onchange="setBookFilter(this.value)">
@@ -1954,34 +1983,69 @@ function renderBooks() {
     </select>
   </div>`;
 
-  if (!list.length) {
+  if (!books.length || !visibleCols.length) {
     html += `<div class="empty">No hay libros en la carpeta 00_Libros de tu Bóveda.</div>`;
   } else {
-    cols.forEach(k => {
-      const sub = byCol.get(k);
-      const isOpen = !!STATE.expandedBookCols[k];
-      html += `<div class="unit-box ${isOpen ? "open" : ""}">
-        <div class="unit-head" onclick="toggleBookCol('${jsArg(k)}')">
-          <div class="unit-head-left">
-            <span class="unit-arrow">▸</span>
-            <span>${esc(cleanUnitDisplay(k))}</span>
+    visibleCols.forEach(colKey => {
+      const grp = allColsMap.get(colKey);
+      const isColOpen = !!STATE.expandedBookCols[colKey];
+      const nLibros = grp.directos.length + grp.subs.size;
+      const directosOrd = sortFiles(grp.directos);
+      const subNames = [...grp.subs.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+
+      let innerHtml = "";
+
+      if (directosOrd.length) {
+        innerHtml += `<div class="unit-box open" style="margin-bottom:${subNames.length ? "10px" : "0"};">
+          <div class="unit-list">${directosOrd.map(b => renderFileRow(b, null, false)).join("")}</div>
+        </div>`;
+      }
+
+      subNames.forEach(subName => {
+        const subKey = colKey + "||" + subName;
+        const isSubOpen = !!STATE.expandedBookSubs[subKey];
+        const tomos = sortFiles(grp.subs.get(subName));
+
+        innerHtml += `<div class="unit-box ${isSubOpen ? "open" : ""}">
+          <div class="unit-head" onclick="toggleBookSub('${jsArg(subKey)}')">
+            <div class="unit-head-left">
+              <span class="unit-arrow">▸</span>
+              <span>📖 ${esc(subName.replace(/_/g, " "))}</span>
+            </div>
+            <span class="nav-count">${tomos.length} ${tomos.length === 1 ? "tomo" : "tomos"}</span>
           </div>
-          <span class="nav-count">${sub.length}</span>
+          <div class="unit-list">${tomos.map(b => renderFileRow(b, null, false)).join("")}</div>
+        </div>`;
+      });
+
+      html += `<div class="sem-acc ${isColOpen ? "open" : ""}">
+        <div class="sem-acc-head" onclick="toggleBookCol('${jsArg(colKey)}')">
+          <div class="sem-acc-title">
+            <span class="sem-acc-arrow">▸</span>
+            <span>${esc(cleanLabel(colKey))}</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${grp.totalFiles !== nLibros ? `<span style="font-size:0.75rem;color:var(--muted);">${grp.totalFiles} archivos</span>` : ""}
+            <span class="nav-count">${nLibros} ${nLibros === 1 ? "libro" : "libros"}</span>
+          </div>
         </div>
-        <div class="unit-list">${sub.map(b => renderFileRow(b, null, false)).join("")}</div>
+        <div class="sem-acc-body">${innerHtml}</div>
       </div>`;
     });
   }
+
   $("content").innerHTML = html;
 
   const btnB = $("btnToggleBooks");
   if (btnB) {
     btnB.onclick = () => {
-      cols.forEach(k => { STATE.expandedBookCols[k] = !anyOpen; });
+      visibleCols.forEach(c => { STATE.expandedBookCols[c] = !anyOpen; });
+      if (anyOpen) STATE.expandedBookSubs = {};
       renderBooks();
     };
   }
 }
+
 
 
 function renderGlobalSearch() {

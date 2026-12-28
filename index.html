@@ -1730,6 +1730,167 @@ function toggleAllUnits(sortedUnits, m) {
   renderMateria();
 }
 
+/* ===== LIBROS INTEGRADOS POR MATERIA (GENERAL Y TEMARIO) ===== */
+function normMatBook(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+const MATERIA_BOOK_RULES = [
+  { mat: /^anatomia/, pats: ["latarjet"] },
+  { mat: /neuroanatomia/, pats: ["latarjet", "guyton"] },
+  { mat: /bioquimica/, pats: ["harper"] },
+  { mat: /biologia molecular/, pats: ["harper", "thompson"] },
+  { mat: /embriologia/, pats: ["langman"] },
+  { mat: /histologia/, pats: ["robbins", "langman"] },
+  { mat: /^fisiologia\s+i$/, pats: ["guyton"] },
+  { mat: /^fisiologia\s+ii$/, pats: ["guyton", "porth"] },
+  { mat: /microbiologia/, pats: ["murray", "kumate"] },
+  { mat: /inteligencia emocional/, pats: ["heinze", "ramon de la fuente"] },
+  { mat: /genetica/, pats: ["thompson"] },
+  { mat: /inmunologia/, pats: ["abbas.*inmunolog", "robbins"] },
+  { mat: /parasitologia/, pats: ["botero", "murray", "kumate"] },
+  { mat: /farmacologia/, pats: ["katzung", "goodman", "velazquez"] },
+  { mat: /fisiopatologia/, pats: ["porth", "robbins", "harrison", "compendio final"] },
+  { mat: /medicina preventiva/, pats: ["harrison", "kumate"] },
+  { mat: /propedeutica/, pats: ["argente", "bates", "laso", "compendio final"] },
+  { mat: /psicologia medica/, pats: ["jones guerrero", "ramon de la fuente", "heinze"] },
+  { mat: /entrev|exploracion clinica/, pats: ["bates", "argente", "laso"] },
+  { mat: /dermatologia/, pats: ["harrison", "robbins", "argente"] },
+  { mat: /histopatologia/, pats: ["robbins", "porth"] },
+  { mat: /nutricion/, pats: ["harrison", "harper", "atlas of diabetes"] },
+  { mat: /oftalmologia/, pats: ["bcsc"] },
+  { mat: /patologia quirurgica/, pats: ["cirugia 1", "robbins", "harrison"] },
+  { mat: /urgencias/, pats: ["cirugia 1", "harrison"] },
+  { mat: /taller de cardiologia/, pats: ["argente", "bates", "laso", "harrison", "porth"] },
+  { mat: /cardiologia/, pats: ["harrison", "porth", "argente", "bates", "katzung", "goodman"] },
+  { mat: /\bdbp\b/, pats: ["harrison", "argente", "laso", "bates", "porth", "compendio final"] },
+  { mat: /endocrinologia/, pats: ["greenspan", "atlas of diabetes", "harrison", "porth", "katzung"] },
+  { mat: /epidemiologia/, pats: ["harrison", "kumate"] },
+  { mat: /gastroenterologia/, pats: ["harrison", "porth", "argente", "robbins"] },
+  { mat: /hematologia/, pats: ["harrison", "robbins", "porth", "abbas.*inmunolog", "katzung"] },
+  { mat: /infectologia/, pats: ["kumate", "murray", "botero", "harrison", "katzung", "goodman"] },
+  { mat: /nefrologia/, pats: ["harrison", "porth", "guyton", "katzung"] },
+  { mat: /optativa/, pats: ["harrison"] }
+];
+
+function toggleMatBookSub(k) {
+  if (!STATE.expandedMatBookSubs) STATE.expandedMatBookSubs = {};
+  STATE.expandedMatBookSubs[k] = !STATE.expandedMatBookSubs[k];
+  renderMateria();
+}
+
+function getMateriaBooksData(m, temarioUrl) {
+  const clave = m.periodo + "/" + m.materia;
+  const matNorm = normMatBook(m.materia);
+  const archs = m.archivos || [];
+
+  // 1) Libros/manuales propios en la raíz de 03_Libros_y_PDFs (unidad General)
+  const propios = sortFiles(archs.filter(a => {
+    if (a.categoria !== "PDF") return false;
+    const uNorm = normMatBook(a.unidad || "General");
+    if (uNorm && uNorm !== "general") return false;
+    if (temarioUrl && a.url && a.url === temarioUrl) return false;
+    if (/temario|programa\s+de\s+asignatura|carta\s+descriptiva/i.test(normMatBook(a.nombre))) return false;
+    return true;
+  }));
+
+  // 2) Libros vinculados manualmente o por regla desde 00_Libros
+  const rule = MATERIA_BOOK_RULES.find(r => r.mat.test(matNorm));
+  const pats = rule ? rule.pats.map(p => new RegExp(p, "i")) : [];
+
+  const seen = new Set();
+  const bibDirectos = [];
+  const bibSubs = new Map();
+
+  (DATA.librosGenerales || []).forEach(b => {
+    const manual = Array.isArray(b.materiasLibro) && b.materiasLibro.includes(clave);
+    const hay = normMatBook((b.unidad || "") + " " + (b.nombre || "") + " " + (b.alias || ""));
+    const auto = pats.length > 0 && pats.some(re => re.test(hay));
+    if (!manual && !auto) return;
+
+    const key = String(b.id || b.nombre);
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    const parts = String(b.unidad || "").split(" / ").map(s => s.trim()).filter(Boolean);
+    const subName = parts.length > 1 ? parts.slice(1).join(" / ") : "";
+    if (subName) {
+      if (!bibSubs.has(subName)) bibSubs.set(subName, []);
+      bibSubs.get(subName).push(b);
+    } else {
+      bibDirectos.push(b);
+    }
+  });
+
+  const sortedDirectos = sortFiles(bibDirectos);
+  const sortedSubs = new Map();
+  [...bibSubs.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true })).forEach(k => {
+    sortedSubs.set(k, sortFiles(bibSubs.get(k)));
+  });
+
+  const bibTotal = sortedDirectos.length + sortedSubs.size;
+  return {
+    propios,
+    bibDirectos: sortedDirectos,
+    bibSubs: sortedSubs,
+    bibTotal,
+    totalBooks: propios.length + bibTotal
+  };
+}
+
+function renderMateriaBooksCard(m, bd) {
+  let body = "";
+
+  if (!bd.totalBooks) {
+    body = `<div class="empty" style="margin:6px 0;">Aún no hay libros vinculados a esta materia.<br>Sube PDFs a <strong>03_Libros_y_PDFs</strong> o abre tu colección completa en <strong>📖 Libros</strong>.</div>`;
+  } else {
+    if (bd.propios.length) {
+      body += `<div style="margin-bottom:${bd.bibTotal ? "14px" : "0"};">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📕 En la carpeta de esta materia (${bd.propios.length})</div>
+        <div class="unit-box open" style="margin:0;">
+          <div class="unit-list">${bd.propios.map(a => renderFileRow(a, m, false)).join("")}</div>
+        </div>
+      </div>`;
+    }
+
+    if (bd.bibTotal) {
+      let bibHtml = "";
+      if (bd.bibDirectos.length) {
+        bibHtml += `<div class="unit-box open" style="margin:0 0 ${bd.bibSubs.size ? "8px" : "0"};">
+          <div class="unit-list">${bd.bibDirectos.map(b => renderFileRow(b, null, false)).join("")}</div>
+        </div>`;
+      }
+      bd.bibSubs.forEach((tomos, subName) => {
+        const subKey = `${m.periodo}/${m.materia}||${subName}`;
+        const isOpen = !!(STATE.expandedMatBookSubs && STATE.expandedMatBookSubs[subKey]);
+        bibHtml += `<div class="unit-box ${isOpen ? "open" : ""}" style="margin:0 0 8px;">
+          <div class="unit-head" onclick="toggleMatBookSub('${jsArg(subKey)}')">
+            <div class="unit-head-left">
+              <span class="unit-arrow">▸</span>
+              <span>📖 ${esc(subName.replace(/_/g, " "))}</span>
+            </div>
+            <span class="nav-count">${tomos.length} ${tomos.length === 1 ? "tomo" : "tomos"}</span>
+          </div>
+          <div class="unit-list">${tomos.map(b => renderFileRow(b, null, false)).join("")}</div>
+        </div>`;
+      });
+
+      body += `<div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📖 Recomendados de tu Biblioteca general (${bd.bibTotal})</div>
+        ${bibHtml}
+      </div>`;
+    }
+  }
+
+  return `<div class="general-card" style="grid-column:1 / -1;">
+    <div class="general-card-head">
+      <h3>📚 Libros de la materia (${bd.totalBooks})</h3>
+      <button class="btn sm" onclick="goView('books')">📖 Ver toda la Biblioteca</button>
+    </div>
+    ${body}
+  </div>`;
+}
+
 function renderMateria() {
   const m = getMateriaObj(STATE.periodo, STATE.materia);
   if (!m) { renderShelf(); return; }
@@ -1738,10 +1899,12 @@ function renderMateria() {
   const color = getMateriaColor(m);
   const ico = est.icono || "📘";
   const name = est.alias || cleanLabel(m.materia);
-  const clave = m.periodo + "/" + m.materia;
-
-  const linkedBooks = (DATA.librosGenerales || []).filter(b => Array.isArray(b.materiasLibro) && b.materiasLibro.includes(clave));
   const archs = m.archivos || [];
+
+  const temarioUrl = est.temarioUrl || (m.temarioAuto && m.temarioAuto.url) || "";
+  const temarioPreview = est.temarioPreview || (m.temarioAuto && m.temarioAuto.preview) || "";
+  const temarioNombre = est.temarioNombre || (m.temarioAuto && m.temarioAuto.nombre) || "Programa / Temario";
+  const bookData = getMateriaBooksData(m, temarioUrl);
 
   const counts = {
     ALL: archs.length,
@@ -1750,12 +1913,8 @@ function renderMateria() {
     PDF: archs.filter(a => a.categoria === "PDF").length,
     Nota: archs.filter(a => a.categoria === "Nota").length,
     Enlace: archs.filter(a => a.categoria === "Enlace").length,
-    Libros: linkedBooks.length
+    Libros: bookData.totalBooks
   };
-
-  const temarioUrl = est.temarioUrl || (m.temarioAuto && m.temarioAuto.url) || "";
-  const temarioPreview = est.temarioPreview || (m.temarioAuto && m.temarioAuto.preview) || "";
-  const temarioNombre = est.temarioNombre || (m.temarioAuto && m.temarioAuto.nombre) || "Programa / Temario";
 
   let html = `<div class="mat-scope" style="--mat-c:${esc(color)}">
   <div class="mat-hero">
@@ -1790,7 +1949,7 @@ function renderMateria() {
     `<button class="tab ${STATE.tab === k ? "active" : ""}" onclick="setTab('${k}')">${lbl}${c !== null ? ` (${c})` : ""}</button>`
   ).join("")}</div>`;
 
-  // PESTAÑA GENERAL Y TEMARIO INTEGRADO
+  // PESTAÑA GENERAL Y TEMARIO INTEGRADO (INCLUYE LIBROS DE LA MATERIA)
   if (STATE.tab === "GENERAL") {
     html += `<div class="general-grid">
       <div class="general-card">
@@ -1802,6 +1961,8 @@ function renderMateria() {
           ? `<div class="general-resumen">${esc(est.resumen)}</div>`
           : `<div style="font-size:0.84rem;color:var(--muted);">Aún no agregas notas generales (horario, docente, criterios de evaluación o avisos). Toca <strong>Editar General</strong> para añadirlas.</div>`}
       </div>
+
+      ${renderMateriaBooksCard(m, bookData)}
 
       <div class="general-card">
         <div class="general-card-head">
@@ -1823,9 +1984,14 @@ function renderMateria() {
     return;
   }
 
-  let pool = STATE.tab === "Libros"
-    ? linkedBooks
-    : (STATE.tab === "ALL" ? archs : archs.filter(a => a.categoria === STATE.tab));
+  // PESTAÑA LIBROS (MISMA VISTA AGRUPADA)
+  if (STATE.tab === "Libros") {
+    html += `<div class="general-grid">${renderMateriaBooksCard(m, bookData)}</div></div>`;
+    $("content").innerHTML = html;
+    return;
+  }
+
+  let pool = STATE.tab === "ALL" ? archs : archs.filter(a => a.categoria === STATE.tab);
 
   const units = [...new Set(pool.map(a => a.unidad || "General"))]
     .sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
@@ -1908,6 +2074,7 @@ function renderMateria() {
   const btnAll = $("btnToggleAllUnits");
   if (btnAll) btnAll.onclick = () => toggleAllUnits(sortedUnits, m);
 }
+
 
 /* ===== FAVORITOS, LIBROS Y BÚSQUEDA ===== */
 function renderFavorites() {

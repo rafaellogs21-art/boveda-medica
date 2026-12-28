@@ -892,7 +892,8 @@ a:hover { text-decoration: underline; }
       <div id="footStats">0 recursos</div>
       <div style="display:flex;gap:6px;">
         <button class="btn sm" id="btnConfig" style="flex:1;justify-content:center;">⚙ Clave / API</button>
-        <button class="btn sm" id="btnRefreshSide" style="flex:1;justify-content:center;">🔄 Índice</button>
+                <button class="btn sm" id="btnRefreshSide" style="flex:1;justify-content:center;" title="Recargar rápido desde el último índice guardado (sin reescanear Drive)">⚡ Índice</button>
+
       </div>
     </div>
   </aside>
@@ -1413,7 +1414,7 @@ function saveCache() {
   try { localStorage.setItem(LS_CACHE, JSON.stringify(DATA)); } catch (_) {}
 }
 
-async function loadVault(forceRefresh = false) {
+async function loadVault(forceRefresh = false, notify = false) {
   if (!ACCESS_KEY) {
     showAuthModal(false);
     return;
@@ -1421,6 +1422,7 @@ async function loadVault(forceRefresh = false) {
   const btns = [$("btnRefresh"), $("btnRefreshSide")];
   btns.forEach(b => { if (b) b.disabled = true; });
   if (forceRefresh) toast("Escaneando Google Drive...");
+  else if (notify) toast("Recargando índice guardado...");
 
   try {
     const json = await apiGet(forceRefresh ? { refresh: "1" } : {});
@@ -1428,6 +1430,8 @@ async function loadVault(forceRefresh = false) {
     saveCache();
     renderAll();
     if (forceRefresh) toast("Índice actualizado (" + (DATA.actualizado || "ahora") + ")");
+    else if (notify) toast("Índice recargado (" + (DATA.actualizado || "ahora") + ")");
+
   } catch (err) {
     if (/clave incorrecta/i.test(err.message)) {
       showAuthModal(false, "Clave incorrecta. Verifica tu clave de acceso.");
@@ -3178,7 +3182,8 @@ document.querySelectorAll(".nav-btn[data-view]").forEach(b => {
 });
 
 $("btnRefresh").onclick = () => loadVault(true);
-$("btnRefreshSide").onclick = () => { closeDrawer(); loadVault(true); };
+$("btnRefreshSide").onclick = () => { closeDrawer(); loadVault(false, true); };
+
 $("btnConfig").onclick = () => { closeDrawer(); showAuthModal(true); };
 
 $("globalSearch").oninput = (e) => {

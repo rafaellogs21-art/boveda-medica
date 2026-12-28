@@ -1838,58 +1838,73 @@ function getMateriaBooksData(m, temarioUrl) {
   };
 }
 
+function toggleMatBooksCard(matKey) {
+  if (!STATE.expandedMatBooksCard) STATE.expandedMatBooksCard = {};
+  STATE.expandedMatBooksCard[matKey] = !STATE.expandedMatBooksCard[matKey];
+  renderMateria();
+}
+
 function renderMateriaBooksCard(m, bd) {
+  const matKey = m.periodo + "/" + m.materia;
+  const collapsible = STATE.tab === "GENERAL";
+  const isCardOpen = !collapsible || !!(STATE.expandedMatBooksCard && STATE.expandedMatBooksCard[matKey]);
   let body = "";
 
-  if (!bd.totalBooks) {
-    body = `<div class="empty" style="margin:6px 0;">Aún no hay libros vinculados a esta materia.<br>Sube PDFs a <strong>03_Libros_y_PDFs</strong> o abre tu colección completa en <strong>📖 Libros</strong>.</div>`;
-  } else {
-    if (bd.propios.length) {
-      body += `<div style="margin-bottom:${bd.bibTotal ? "14px" : "0"};">
-        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📕 En la carpeta de esta materia (${bd.propios.length})</div>
-        <div class="unit-box open" style="margin:0;">
-          <div class="unit-list">${bd.propios.map(a => renderFileRow(a, m, false)).join("")}</div>
-        </div>
-      </div>`;
-    }
-
-    if (bd.bibTotal) {
-      let bibHtml = "";
-      if (bd.bibDirectos.length) {
-        bibHtml += `<div class="unit-box open" style="margin:0 0 ${bd.bibSubs.size ? "8px" : "0"};">
-          <div class="unit-list">${bd.bibDirectos.map(b => renderFileRow(b, null, false)).join("")}</div>
+  if (isCardOpen) {
+    if (!bd.totalBooks) {
+      body = `<div class="empty" style="margin:6px 0;">Aún no hay libros vinculados a esta materia.<br>Sube PDFs a <strong>03_Libros_y_PDFs</strong> o abre tu colección completa en <strong>📖 Libros</strong>.</div>`;
+    } else {
+      if (bd.propios.length) {
+        body += `<div style="margin-bottom:${bd.bibTotal ? "14px" : "0"};">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📕 En la carpeta de esta materia (${bd.propios.length})</div>
+          <div class="unit-box open" style="margin:0;">
+            <div class="unit-list">${bd.propios.map(a => renderFileRow(a, m, false)).join("")}</div>
+          </div>
         </div>`;
       }
-      bd.bibSubs.forEach((tomos, subName) => {
-        const subKey = `${m.periodo}/${m.materia}||${subName}`;
-        const isOpen = !!(STATE.expandedMatBookSubs && STATE.expandedMatBookSubs[subKey]);
-        bibHtml += `<div class="unit-box ${isOpen ? "open" : ""}" style="margin:0 0 8px;">
-          <div class="unit-head" onclick="toggleMatBookSub('${jsArg(subKey)}')">
-            <div class="unit-head-left">
-              <span class="unit-arrow">▸</span>
-              <span>📖 ${esc(subName.replace(/_/g, " "))}</span>
-            </div>
-            <span class="nav-count">${tomos.length} ${tomos.length === 1 ? "tomo" : "tomos"}</span>
-          </div>
-          <div class="unit-list">${tomos.map(b => renderFileRow(b, null, false)).join("")}</div>
-        </div>`;
-      });
 
-      body += `<div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📖 Recomendados de tu Biblioteca general (${bd.bibTotal})</div>
-        ${bibHtml}
-      </div>`;
+      if (bd.bibTotal) {
+        let bibHtml = "";
+        if (bd.bibDirectos.length) {
+          bibHtml += `<div class="unit-box open" style="margin:0 0 ${bd.bibSubs.size ? "8px" : "0"};">
+            <div class="unit-list">${bd.bibDirectos.map(b => renderFileRow(b, null, false)).join("")}</div>
+          </div>`;
+        }
+        bd.bibSubs.forEach((tomos, subName) => {
+          const subKey = `${matKey}||${subName}`;
+          const isOpen = !!(STATE.expandedMatBookSubs && STATE.expandedMatBookSubs[subKey]);
+          bibHtml += `<div class="unit-box ${isOpen ? "open" : ""}" style="margin:0 0 8px;">
+            <div class="unit-head" onclick="toggleMatBookSub('${jsArg(subKey)}')">
+              <div class="unit-head-left">
+                <span class="unit-arrow">▸</span>
+                <span>📖 ${esc(subName.replace(/_/g, " "))}</span>
+              </div>
+              <span class="nav-count">${tomos.length} ${tomos.length === 1 ? "tomo" : "tomos"}</span>
+            </div>
+            <div class="unit-list">${tomos.map(b => renderFileRow(b, null, false)).join("")}</div>
+          </div>`;
+        });
+
+        body += `<div>
+          <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin:2px 0 6px;">📖 Recomendados de tu Biblioteca general (${bd.bibTotal})</div>
+          ${bibHtml}
+        </div>`;
+      }
     }
   }
 
   return `<div class="general-card" style="grid-column:1 / -1;">
-    <div class="general-card-head">
-      <h3>📚 Libros de la materia (${bd.totalBooks})</h3>
-      <button class="btn sm" onclick="goView('books')">📖 Ver toda la Biblioteca</button>
+    <div class="general-card-head" ${collapsible ? `onclick="toggleMatBooksCard('${jsArg(matKey)}')" style="cursor:pointer;${isCardOpen ? "" : "margin-bottom:0;"}"` : ""}>
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        ${collapsible ? `<span style="font-size:0.85em;color:var(--muted);">${isCardOpen ? "▾" : "▸"}</span>` : ""}
+        <span>📚 Libros de la materia (${bd.totalBooks})</span>
+      </h3>
+      <button class="btn sm" onclick="event.stopPropagation(); goView('books')">📖 Ver toda la Biblioteca</button>
     </div>
     ${body}
   </div>`;
 }
+
 
 function renderMateria() {
   const m = getMateriaObj(STATE.periodo, STATE.materia);

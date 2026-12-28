@@ -882,6 +882,8 @@ a:hover { text-decoration: underline; }
       <button class="nav-btn active" data-view="shelf"><span>📚 Estantería</span><span class="nav-count" id="cntShelf">0</span></button>
       <button class="nav-btn" data-view="favorites"><span>⭐ Favoritos</span><span class="nav-count" id="cntFav">0</span></button>
       <button class="nav-btn" data-view="books"><span>📖 Libros</span><span class="nav-count" id="cntBooks">0</span></button>
+            <button class="nav-btn" data-view="study"><span>🎯 Ruta Pre-6.°</span><span class="nav-count" id="cntStudy">0/12</span></button>
+
     </div>
 
     <div class="nav-sec" id="semNav"></div>
@@ -1483,6 +1485,8 @@ function renderSidebar() {
   $("cntShelf").textContent = mats.length;
   $("cntFav").textContent = favs.length;
   $("cntBooks").textContent = books.length;
+    if ($("cntStudy") && typeof getStudyProgress === "function") $("cntStudy").textContent = getStudyProgress().label;
+
 
   let totalFiles = books.length;
   mats.forEach(m => { totalFiles += (m.archivos || []).length; });
@@ -1542,6 +1546,7 @@ function renderAll() {
   if (STATE.view === "shelf") renderShelf();
   else if (STATE.view === "favorites") renderFavorites();
   else if (STATE.view === "books") renderBooks();
+      else if (STATE.view === "study") renderStudyRoute();
   else if (STATE.view === "materia") renderMateria();
 }
 
@@ -2042,6 +2047,362 @@ function renderBooks() {
       visibleCols.forEach(c => { STATE.expandedBookCols[c] = !anyOpen; });
       if (anyOpen) STATE.expandedBookSubs = {};
       renderBooks();
+    };
+  }
+}
+
+/* ===== MODO ESTUDIO PRE-6.° ===== */
+const STUDY_STORAGE_KEY = "boveda_pre6_done_v1";
+
+const STUDY_BLOCKS = [
+  {
+    id: "b1",
+    title: "Bloque 1 · Bases transversales (se preguntan en todas)",
+    desc: "Domina primero estos 3 temas: son la base diaria de Cardiología, Nefrología, Infectología y DBP II.",
+    steps: [
+      {
+        id: "p01", num: "01",
+        title: "Síndromes generales: Líquidos, electrolitos (Na⁺/K⁺), edema, fiebre y dolor",
+        para: "Cardiología · Nefrología · Infectología · DBP II",
+        libros: "Porth · Harrison · Argente",
+        rules: [{ mat: "fisiopatologia", unit: "1. sindromes generales" }]
+      },
+      {
+        id: "p02", num: "02",
+        title: "Gasometría, equilibrio ácido-base, insuficiencia respiratoria y TEP / cor pulmonar",
+        para: "Nefrología · Cardiología · DBP II",
+        libros: "Porth · Harrison",
+        rules: [{ mat: "fisiopatologia", unit: "2. aparato respiratorio" }]
+      },
+      {
+        id: "p03", num: "03",
+        title: "Quimioterapia antimicrobiana: familias, espectros y mecanismos de resistencia",
+        para: "Infectología · DBP II",
+        libros: "Katzung · Goodman & Gilman · Kumate",
+        rules: [{ per: "quinto", mat: "farmacologia", unit: "5. quimioterapia" }]
+      }
+    ]
+  },
+  {
+    id: "b2",
+    title: "Bloque 2 · Clínicas de mayor carga al inicio (Cardio, Nefro y Endocrino)",
+    desc: "Revisa fisiopatología y farmacología en paralelo para conectar mecanismo + clínica + tratamiento.",
+    steps: [
+      {
+        id: "p04", num: "04",
+        title: "Fisiopatología Cardiovascular, Estado de choque y bases de ECG",
+        para: "Cardiología · Taller de Cardiología Clínica",
+        libros: "Harrison · Porth · Argente · Bates",
+        rules: [
+          { mat: "fisiopatologia", unit: "3. aparato cardiovascular" },
+          { mat: "fisiologia ii", name: "electro|corazon" }
+        ]
+      },
+      {
+        id: "p05", num: "05",
+        title: "Farmacología Cardiovascular (antihipertensivos, antianginosos, antiarrítmicos)",
+        para: "Cardiología · Taller de Cardiología Clínica",
+        libros: "Katzung · Velázquez · Goodman & Gilman",
+        rules: [{ per: "quinto", mat: "farmacologia", unit: "2. farmacologia de sistema cardiovascular" }]
+      },
+      {
+        id: "p06", num: "06",
+        title: "Fisiopatología y Farmacología Renal (LRA, ERC, glomerulopatías y diuréticos)",
+        para: "Nefrología",
+        libros: "Harrison · Porth · Guyton",
+        rules: [
+          { mat: "fisiopatologia", unit: "5. sistema renal" },
+          { per: "quinto", mat: "farmacologia", unit: "4. farmacologia de sistema renal" },
+          { per: "sexto", mat: "nefrologia" }
+        ]
+      },
+      {
+        id: "p07", num: "07",
+        title: "Fisiopatología y Farmacología Endocrina (Diabetes, obesidad y ejes hormonales)",
+        para: "Endocrinología",
+        libros: "Greenspan · Atlas of Diabetes · Harrison",
+        rules: [
+          { mat: "fisiopatologia", unit: "6. sistema endocrino" },
+          { per: "quinto", mat: "farmacologia", unit: "6. endocrino" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b3",
+    title: "Bloque 3 · Clínicas complementarias y método clínico",
+    desc: "Completa el mapa de Medicina Interna y refuerza integración diagnóstica y lectura crítica.",
+    steps: [
+      {
+        id: "p08", num: "08",
+        title: "Fisiopatología Digestiva, Insuficiencia hepática, Hipertensión portal y Páncreas",
+        para: "Gastroenterología",
+        libros: "Harrison · Porth · Argente",
+        rules: [
+          { mat: "fisiopatologia", unit: "4. aparato digestivo" },
+          { mat: "fisiologia ii", name: "digestivo" }
+        ]
+      },
+      {
+        id: "p09", num: "09",
+        title: "Hematología: Anemias, Coagulación y Farmacología Hematopoyética",
+        para: "Hematología",
+        libros: "Harrison · Robbins · Katzung",
+        rules: [
+          { mat: "fisiopatologia", unit: "7. hematologia" },
+          { per: "quinto", mat: "farmacologia", unit: "3. farmacologia de sistema hematopoyetico" }
+        ]
+      },
+      {
+        id: "p10", num: "10",
+        title: "Bases de Infectología: Parasitología e Inmunología aplicada",
+        para: "Infectología",
+        libros: "Kumate · Murray · Botero · Abbas",
+        rules: [
+          { mat: "parasitologia" },
+          { mat: "inmunologia" }
+        ]
+      },
+      {
+        id: "p11", num: "11",
+        title: "Integración Clínica, Semiología, Historia Clínica y Casos Finales",
+        para: "DBP II · Taller de Cardiología Clínica",
+        libros: "Argente · Laso · Bates · Harrison",
+        rules: [
+          { mat: "propedeutica" },
+          { mat: "fisiopatologia", unit: "final" }
+        ]
+      },
+      {
+        id: "p12", num: "12",
+        title: "Salud Pública, Diseño de Protocolo y Lectura de Revistas Indexadas",
+        para: "Epidemiología Clínica",
+        libros: "Protocolo y guías propias",
+        rules: [
+          { mat: "medicina preventiva" },
+          { mat: "taller de investigacion" }
+        ]
+      }
+    ]
+  }
+];
+
+function normStudy(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function getStudyDoneMap() {
+  try { return JSON.parse(localStorage.getItem(STUDY_STORAGE_KEY) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+
+function getStudyProgress() {
+  const done = getStudyDoneMap();
+  const total = STUDY_BLOCKS.reduce((acc, b) => acc + b.steps.length, 0);
+  let count = 0;
+  STUDY_BLOCKS.forEach(b => b.steps.forEach(s => { if (done[s.id]) count++; }));
+  return { count, total, pct: total ? Math.round((count / total) * 100) : 0, label: `${count}/${total}` };
+}
+
+function toggleStudyDone(stepId) {
+  const done = getStudyDoneMap();
+  done[stepId] = !done[stepId];
+  localStorage.setItem(STUDY_STORAGE_KEY, JSON.stringify(done));
+  if ($("cntStudy")) $("cntStudy").textContent = getStudyProgress().label;
+  renderStudyRoute();
+}
+
+function toggleStudyBlock(blockId) {
+  if (!STATE.expandedStudyBlocks) STATE.expandedStudyBlocks = { b1: true };
+  STATE.expandedStudyBlocks[blockId] = !STATE.expandedStudyBlocks[blockId];
+  renderStudyRoute();
+}
+
+function toggleStudyStep(stepId) {
+  if (!STATE.expandedStudySteps) STATE.expandedStudySteps = {};
+  STATE.expandedStudySteps[stepId] = !STATE.expandedStudySteps[stepId];
+  renderStudyRoute();
+}
+
+function setStudyFilter(val) {
+  STATE.studyFilter = val;
+  renderStudyRoute();
+}
+
+function toggleStudyHideDone() {
+  STATE.studyHideDone = !STATE.studyHideDone;
+  renderStudyRoute();
+}
+
+function resetStudyProgress() {
+  if (!confirm("¿Reiniciar todas las casillas de tu Ruta Pre-6.°?")) return;
+  localStorage.removeItem(STUDY_STORAGE_KEY);
+  if ($("cntStudy")) $("cntStudy").textContent = getStudyProgress().label;
+  renderStudyRoute();
+}
+
+function collectStudyFiles(step) {
+  const mats = (DATA && DATA.materias) || [];
+  const seen = new Set();
+  const hits = [];
+
+  (step.rules || []).forEach(r => {
+    mats.forEach(m => {
+      if (r.per && !normStudy(m.periodo).includes(r.per)) return;
+      if (r.mat && !normStudy(m.materia).includes(r.mat)) return;
+      (m.archivos || []).forEach(a => {
+        if (r.unit && !normStudy(a.unidad).includes(r.unit)) return;
+        if (r.name) {
+          const re = new RegExp(r.name, "i");
+          if (!re.test(normStudy(a.nombre) + " " + normStudy(a.alias))) return;
+        }
+        const key = String(a.id || (m.materia + "|" + a.nombre));
+        if (seen.has(key)) return;
+        seen.add(key);
+        hits.push({ item: a, m });
+      });
+    });
+  });
+
+  const rank = (a) => {
+    if (a.resumen) return 1;
+    if (a.transcripcion) return 2;
+    const cat = normStudy(a.categoria);
+    if (cat.includes("nota")) return 3;
+    if (cat.includes("pdf") || cat.includes("libro") || /\.pdf$/i.test(a.nombre || "")) return 4;
+    if (cat.includes("audio")) return 5;
+    return 6;
+  };
+
+  hits.sort((x, y) => {
+    const d = rank(x.item) - rank(y.item);
+    if (d !== 0) return d;
+    return String(x.item.nombre || "").localeCompare(String(y.item.nombre || ""), "es", { numeric: true });
+  });
+
+  return hits;
+}
+
+function filterStudyFiles(allHits, mode) {
+  const isRes = (a) => !!(a.resumen || a.transcripcion);
+  const isPdfNote = (a) => {
+    const cat = normStudy(a.categoria);
+    const nom = String(a.nombre || "");
+    if (cat.includes("diapositiva") || cat.includes("foto") || cat.includes("imagen")) return false;
+    return cat.includes("nota") || cat.includes("pdf") || cat.includes("libro") || /\.(pdf|docx?|md|txt)$/i.test(nom);
+  };
+
+  if (mode === "RESUMEN") return allHits.filter(x => isRes(x.item));
+  if (mode === "PDF_NOTAS") return allHits.filter(x => isPdfNote(x.item));
+  if (mode === "PRIORIDAD") {
+    const prio = allHits.filter(x => isRes(x.item) || isPdfNote(x.item));
+    return prio.length ? prio : allHits;
+  }
+  return allHits;
+}
+
+function renderStudyRoute() {
+  if (!STATE.expandedStudyBlocks) STATE.expandedStudyBlocks = { b1: true };
+  if (!STATE.expandedStudySteps) STATE.expandedStudySteps = {};
+  if (!STATE.studyFilter) STATE.studyFilter = "PRIORIDAD";
+
+  const done = getStudyDoneMap();
+  const prog = getStudyProgress();
+  const anyBlockOpen = STUDY_BLOCKS.some(b => !!STATE.expandedStudyBlocks[b.id]);
+
+  let html = `<div class="shelf-head">
+    <h1>🎯 Ruta de Estudio Pre-6.° Semestre</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn sm" id="btnToggleStudyBlocks">${anyBlockOpen ? "▾ Plegar bloques" : "▸ Abrir bloques"}</button>
+      ${prog.count > 0 ? `<button class="btn sm" onclick="resetStudyProgress()">↺ Reiniciar</button>` : ""}
+    </div>
+  </div>
+
+  <div style="background:var(--card,rgba(128,128,128,.06));border:1px solid var(--border,rgba(128,128,128,.2));border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+      <span style="font-weight:600;">Progreso general: ${prog.count} de ${prog.total} temas (${prog.pct}%)</span>
+      <span style="font-size:0.82rem;color:var(--muted);">Basado en tus clases de 3.°, 4.° y 5.° semestre</span>
+    </div>
+    <div style="height:8px;border-radius:999px;background:var(--border,rgba(128,128,128,.2));overflow:hidden;">
+      <div style="height:100%;width:${prog.pct}%;background:var(--accent,#8b1d3d);transition:width .25s ease;"></div>
+    </div>
+  </div>
+
+  <div class="subbar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <select onchange="setStudyFilter(this.value)">
+      <option value="PRIORIDAD" ${STATE.studyFilter === "PRIORIDAD" ? "selected" : ""}>✨ Prioridad (Resúmenes, PDFs y Notas)</option>
+      <option value="RESUMEN" ${STATE.studyFilter === "RESUMEN" ? "selected" : ""}>📝 Solo clases con Resumen / Transcripción</option>
+      <option value="PDF_NOTAS" ${STATE.studyFilter === "PDF_NOTAS" ? "selected" : ""}>📕 Solo PDFs y Mis Notas</option>
+      <option value="TODOS" ${STATE.studyFilter === "TODOS" ? "selected" : ""}>📂 Todos los recursos (incluye diapositivas y fotos)</option>
+    </select>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;cursor:pointer;color:var(--muted);">
+      <input type="checkbox" ${STATE.studyHideDone ? "checked" : ""} onchange="toggleStudyHideDone()">
+      Ocultar completados
+    </label>
+  </div>`;
+
+  STUDY_BLOCKS.forEach(block => {
+    const isBlockOpen = !!STATE.expandedStudyBlocks[block.id];
+    const doneInBlock = block.steps.filter(s => !!done[s.id]).length;
+    const visSteps = STATE.studyHideDone ? block.steps.filter(s => !done[s.id]) : block.steps;
+
+    let stepsHtml = `<div style="font-size:0.84rem;color:var(--muted);margin:0 2px 10px;">${esc(block.desc)}</div>`;
+
+    if (!visSteps.length) {
+      stepsHtml += `<div class="empty">¡Bloque completado! Desmarca “Ocultar completados” para volver a consultarlo.</div>`;
+    } else {
+      visSteps.forEach(step => {
+        const isDone = !!done[step.id];
+        const isStepOpen = !!STATE.expandedStudySteps[step.id];
+        const allHits = collectStudyFiles(step);
+        const shownHits = filterStudyFiles(allHits, STATE.studyFilter);
+
+        stepsHtml += `<div class="unit-box ${isStepOpen ? "open" : ""}" style="${isDone ? "opacity:0.74;" : ""}">
+          <div class="unit-head" onclick="toggleStudyStep('${jsArg(step.id)}')">
+            <div class="unit-head-left" style="align-items:flex-start;gap:10px;">
+              <input type="checkbox" ${isDone ? "checked" : ""}
+                onclick="event.stopPropagation(); toggleStudyDone('${jsArg(step.id)}')"
+                title="Marcar tema como repasado"
+                style="margin-top:4px;width:16px;height:16px;cursor:pointer;accent-color:var(--accent,#8b1d3d);">
+              <span class="unit-arrow" style="margin-top:2px;">▸</span>
+              <div>
+                <div style="font-weight:600;${isDone ? "text-decoration:line-through;" : ""}">${esc(step.num)}. ${esc(step.title)}</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                  Para 6.°: <b>${esc(step.para)}</b> · 📖 ${esc(step.libros)}
+                </div>
+              </div>
+            </div>
+            <span class="nav-count" title="${allHits.length} archivos totales en este tema">${shownHits.length}${shownHits.length !== allHits.length ? "/" + allHits.length : ""}</span>
+          </div>
+          <div class="unit-list">
+            ${shownHits.length
+              ? shownHits.map(x => renderFileRow(x.item, x.m, true)).join("")
+              : `<div class="empty" style="margin:8px;">No hay archivos con este filtro. Cambia el selector a “Todos los recursos”.</div>`}
+          </div>
+        </div>`;
+      });
+    }
+
+    html += `<div class="sem-acc ${isBlockOpen ? "open" : ""}">
+      <div class="sem-acc-head" onclick="toggleStudyBlock('${jsArg(block.id)}')">
+        <div class="sem-acc-title">
+          <span class="sem-acc-arrow">▸</span>
+          <span>${esc(block.title)}</span>
+        </div>
+        <span class="nav-count">${doneInBlock}/${block.steps.length}</span>
+      </div>
+      <div class="sem-acc-body">${stepsHtml}</div>
+    </div>`;
+  });
+
+  $("content").innerHTML = html;
+
+  const btnT = $("btnToggleStudyBlocks");
+  if (btnT) {
+    btnT.onclick = () => {
+      STUDY_BLOCKS.forEach(b => { STATE.expandedStudyBlocks[b.id] = !anyBlockOpen; });
+      if (anyBlockOpen) STATE.expandedStudySteps = {};
+      renderStudyRoute();
     };
   }
 }
